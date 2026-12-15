@@ -1,49 +1,28 @@
 {
   "intro": {
-    "fa": "من عبدالله زارع هستم؛ توسعه‌دهنده‌ی نرم‌افزار با تمرکز بر ساخت تجربه‌های وب و اپلیکیشن‌هایی که سریع بارگذاری می‌شوند، دقیق کار می‌کنند و برای همه قابل استفاده‌اند.\n\nعلاقه‌ی من به نرم‌افزار از یک سؤال ساده شروع شد: «چرا بعضی چیزها درست کار می‌کنند و بعضی نه؟» همین سؤال مرا به دنیای برنامه‌نویسی کشاند و امروز به یک روش کاری تبدیل شده: فهمیدن مسئله قبل از نوشتن کد، ساده نگه‌داشتن معماری، و احترام به وقت کاربر در هر تصمیم طراحی.\n\nاین سایت، مقر دیجیتال من است؛ جایی که پروژه‌ها، اپلیکیشن‌ها و یادداشت‌هایم را جمع می‌کنم تا هم برای خودم سند باشند و هم برای بقیه شروع یک گفت‌وگو.",
-    "en": "I am Abdullah Zare, a software developer focused on building web experiences and applications that load fast, behave precisely and stay usable for everyone.\n\nMy interest in software started with a simple question: \"why do some things just work while others do not?\" That question pulled me into programming and has since become a working method: understand the problem before writing code, keep the architecture simple, and respect the user's time in every design decision.\n\nThis site is my digital headquarters — a place to collect my projects, applications and notes, both as a personal record and as the start of a conversation."
+    "fa": "من عبدالله زارع هستم؛ دانشجوی مهندسی کامپیوتر و توسعه‌دهنده نرم‌افزار. به دنیای برنامه‌نویسی و ساخت محصولات دیجیتال علاقه دارم و تلاش می‌کنم در کنار تحصیل دانشگاهی، مهارت‌های فنی‌ام را با انجام پروژه‌های عملی تقویت کنم.\n\nتمرکز اصلی من توسعه بک‌اند است؛ در کنار آن به توسعه وب، هوش مصنوعی، امنیت و زیرساخت نرم‌افزار هم علاقه‌مندم. برای من یادگیری زمانی ارزشمندتر می‌شود که بتوانم آموخته‌ها را در یک محصول یا ابزار واقعی به کار بگیرم.\n\nاین وب‌سایت فضای شخصی من برای معرفی خودم، مسیر یادگیری و فعالیت‌هایم است. بخش پروژه‌ها و یادداشت‌ها را زمانی تکمیل می‌کنم که محتوای واقعی و آماده انتشار داشته باشم.",
+    "en": "I am Abdullah Zare, a Computer Engineering student and software developer. I enjoy programming and building digital products, and I work to strengthen my technical skills through practical projects alongside my university studies.\n\nMy primary focus is backend development. I am also interested in web development, artificial intelligence, security, and software infrastructure. I find learning most valuable when I can apply it to a real product or tool.\n\nThis website is my personal space to introduce myself, share my learning journey, and present my work. I will add projects and notes when I have genuine content ready to publish."
   },
   "philosophy": [
     {
-      "title": { "fa": "عملکرد، امکان، زیبایی — به همین ترتیب", "en": "Performance, accessibility, beauty — in that order" },
-      "text": {
-        "fa": "یک رابط کاربری زمانی خوب است که در شبکه‌ی ضعیف هم سریع باشد، با صفحه‌خوان هم درست بخوانده شود و بعد از همه‌ی این‌ها، چشم‌نواز باشد. ترتیب اهمیت هرگز برعکس نمی‌شود.",
-        "en": "An interface is good when it is fast on a weak network, reads correctly with a screen reader, and only then looks beautiful. The priority never flips."
-      }
+      "title": { "fa": "یادگیری همراه با ساختن", "en": "Learn by building" },
+      "text": { "fa": "مفاهیم فنی را با تمرین و ساخت نمونه‌های کاربردی بهتر یاد می‌گیرم؛ هدفم فقط اجرای کد نیست، بلکه فهمیدن دلیل و شیوه کار آن است.", "en": "I learn technical concepts through practice and useful projects. My goal is not just to make code run, but to understand why and how it works." }
     },
     {
-      "title": { "fa": "سادگی، ولی سادگیِ درست", "en": "Simplicity, but the right kind" },
-      "text": {
-        "fa": "ساده‌ترین راه‌حل، ساده‌ترین راه‌حل نیست؛ کارآمدترین است. معماری خوب پیچیدگی را در جایی نگه می‌دارد که مدیریتش ارزان باشد.",
-        "en": "The simplest solution is not the easiest one; it is the most effective. Good architecture keeps complexity where it is cheap to manage."
-      }
+      "title": { "fa": "حل مسئله قبل از ابزار", "en": "Understand the problem first" },
+      "text": { "fa": "قبل از انتخاب فناوری، مسئله و نیاز واقعی را مشخص می‌کنم؛ ابزار باید در خدمت راه‌حل باشد، نه برعکس.", "en": "Before choosing a technology, I try to understand the actual problem and requirements. Tools should serve the solution, not the other way around." }
     },
     {
-      "title": { "fa": "جزئیات، امضای کار است", "en": "Details are the signature" },
-      "text": {
-        "fa": "فاصله‌ی هشت پیکسلی، زمان‌بندی انیمیشن و متن دکمه‌ها هرچند کوچک‌اند، اما مجموعه‌ی آن‌ها تفاوت میان «کار می‌کند» و «حس خوب می‌دهد» است.",
-        "en": "An eight-pixel gap, animation timing and button copy are small things, but together they are the difference between \"it works\" and \"it feels right\"."
-      }
+      "title": { "fa": "پیشرفت پیوسته", "en": "Continuous improvement" },
+      "text": { "fa": "ترجیح می‌دهم قدم‌به‌قدم دانش فنی، کیفیت کد و تجربه کاربری کارهایم را بهتر کنم و درباره چیزهایی که هنوز نمی‌دانم صادق باشم.", "en": "I prefer improving my technical knowledge, code quality, and user experience step by step, while staying honest about what I am still learning." }
     }
   ],
   "interests": {
-    "fa": [
-      "معماری و بهینه‌سازی وب",
-      "تجربه‌های تعاملی و موشن‌دیزاین با احترام به reduced-motion",
-      "سیستم‌های طراحی و ابزارسازی برای تیم‌ها",
-      "مدل‌های زبانی و هوش مصنوعی کاربردی",
-      "امنیت، حریم خصوصی و نرم‌افزار قابل اعتماد"
-    ],
-    "en": [
-      "Web architecture and performance engineering",
-      "Interactive experiences and motion design that respect reduced-motion",
-      "Design systems and tooling for teams",
-      "Applied AI and language models",
-      "Security, privacy and trustworthy software"
-    ]
+    "fa": ["توسعه بک‌اند و طراحی API", "توسعه وب و محصولات فول‌استک", "پایگاه داده و معماری نرم‌افزار", "هوش مصنوعی و عامل‌های هوشمند", "امنیت و زیرساخت", "ابزارهای توسعه و اتوماسیون"],
+    "en": ["Backend development and API design", "Web development and full-stack products", "Databases and software architecture", "Artificial intelligence and AI agents", "Security and infrastructure", "Developer tools and automation"]
   },
   "currentFocus": {
-    "fa": "در حال حاضر روی معماری سایت‌های ایستا با قابلیت مدیریت محتوا، بهبود تجربه‌ی فارسی در وب و چند ابزار کوچک برای استفاده‌ی روزمره کار می‌کنم؛ هر از گاهی هم سراغ آزمایش‌های هوش مصنوعی می‌روم و نتیجه‌ها را در بخش یادداشت‌ها می‌نویسم.",
-    "en": "Right now I am working on static site architecture with proper content management, improving the Persian web experience, and a few small everyday tools; now and then I run AI experiments and write the results in the journal."
+    "fa": "در حال حاضر دانشجوی ترم سوم مهندسی کامپیوتر هستم و تمرکز یادگیری‌ام را روی مبانی قوی برنامه‌نویسی، توسعه بک‌اند، پایگاه داده و ساخت محصولات وب کاربردی گذاشته‌ام. همچنین ابزارهای هوش مصنوعی را برای بهتر کردن فرایند توسعه دنبال می‌کنم.",
+    "en": "I am currently a third-term Computer Engineering student, focusing on strong programming fundamentals, backend development, databases, and building practical web products. I also explore AI tools to improve my development workflow."
   }
 }
