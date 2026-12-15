@@ -1,92 +1,52 @@
 {
   "groups": [
     {
-      "key": "frontend",
-      "name": { "fa": "فرانت‌اند", "en": "Frontend" },
-      "description": {
-        "fa": "ساخت رابط‌های سریع و دقیق با جزئیات تعاملی",
-        "en": "Building fast, precise interfaces with interactive detail"
-      },
+      "key": "web",
+      "name": { "fa": "توسعه وب", "en": "Web Development" },
+      "description": { "fa": "ساخت و توسعه وب‌سایت‌ها و محصولات وب.", "en": "Building and developing websites and web products." },
       "items": [
-        { "name": "HTML5", "level": "expert" },
-        { "name": "CSS3", "level": "expert" },
-        { "name": "JavaScript", "level": "expert" },
-        { "name": "TypeScript", "level": "advanced" },
-        { "name": "Astro", "level": "advanced" },
-        { "name": "React", "level": "advanced" },
-        { "name": "GSAP", "level": "advanced" },
-        { "name": "Tailwind CSS", "level": "advanced" }
+        { "name": "HTML", "level": "intermediate" },
+        { "name": "CSS", "level": "intermediate" },
+        { "name": "JavaScript", "level": "intermediate" },
+        { "name": "TypeScript", "level": "familiar" },
+        { "name": "Next.js", "level": "intermediate" },
+        { "name": "Astro", "level": "familiar" },
+        { "name": "Tailwind CSS", "level": "familiar" }
       ]
     },
     {
       "key": "backend",
-      "name": { "fa": "بک‌اند", "en": "Backend" },
-      "description": {
-        "fa": "APIهای تمیز، داده‌ی منظم و عملکرد قابل اتکا",
-        "en": "Clean APIs, sane data and dependable performance"
-      },
+      "name": { "fa": "بک‌اند و داده", "en": "Backend & Data" },
+      "description": { "fa": "تمرکز اصلی مسیر تخصصی من.", "en": "The primary direction of my technical growth." },
       "items": [
-        { "name": "Node.js", "level": "advanced" },
-        { "name": "Python", "level": "advanced" },
-        { "name": "REST API Design", "level": "advanced" },
-        { "name": "PostgreSQL", "level": "intermediate" },
-        { "name": "Redis", "level": "intermediate" }
-      ]
-    },
-    {
-      "key": "mobile",
-      "name": { "fa": "موبایل", "en": "Mobile" },
-      "description": {
-        "fa": "اپلیکیشن‌های بومی و چندسکویی با تمرکز بر اندروید",
-        "en": "Native and cross-platform apps with an Android focus"
-      },
-      "items": [
-        { "name": "Kotlin", "level": "advanced" },
-        { "name": "Android SDK", "level": "advanced" },
-        { "name": "Flutter", "level": "intermediate" },
-        { "name": "Jetpack Compose", "level": "intermediate" }
-      ]
-    },
-    {
-      "key": "ai",
-      "name": { "fa": "هوش مصنوعی", "en": "AI" },
-      "description": {
-        "fa": "آزمایش‌های کاربردی با مدل‌های زبانی و بینایی",
-        "en": "Applied experiments with language and vision models"
-      },
-      "items": [
-        { "name": "LLM Integration", "level": "intermediate" },
-        { "name": "PyTorch", "level": "intermediate" },
-        { "name": "Prompt Engineering", "level": "advanced" },
-        { "name": "OpenCV", "level": "familiar" }
-      ]
-    },
-    {
-      "key": "devops",
-      "name": { "fa": "دواپس و زیرساخت", "en": "DevOps & Infra" },
-      "description": {
-        "fa": "استقرار خودکار و پایپ‌لاین‌های سبک",
-        "en": "Automated deployment and lightweight pipelines"
-      },
-      "items": [
-        { "name": "Git & GitHub Actions", "level": "expert" },
-        { "name": "Docker", "level": "intermediate" },
-        { "name": "GitHub Pages", "level": "expert" },
-        { "name": "Linux", "level": "advanced" }
+        { "name": "Node.js", "level": "familiar" },
+        { "name": "Python", "level": "familiar" },
+        { "name": "REST APIs", "level": "familiar" },
+        { "name": "PostgreSQL", "level": "familiar" },
+        { "name": "Prisma", "level": "familiar" },
+        { "name": "Neon", "level": "familiar" }
       ]
     },
     {
       "key": "tools",
-      "name": { "fa": "ابزارها", "en": "Tools" },
-      "description": {
-        "fa": "چیزهایی که گردش کار را روان نگه می‌دارند",
-        "en": "Things that keep the workflow smooth"
-      },
+      "name": { "fa": "ابزارها و زیرساخت", "en": "Tools & Infrastructure" },
+      "description": { "fa": "ابزارهایی که در گردش کار توسعه استفاده کرده‌ام.", "en": "Tools I have used in my development workflow." },
       "items": [
-        { "name": "Pages CMS", "level": "advanced" },
-        { "name": "Figma", "level": "intermediate" },
-        { "name": "Vitest / Jest", "level": "intermediate" },
-        { "name": "Lighthouse & WebPageTest", "level": "advanced" }
+        { "name": "Git & GitHub", "level": "intermediate" },
+        { "name": "Docker", "level": "familiar" },
+        { "name": "Vercel", "level": "intermediate" },
+        { "name": "GitHub Pages", "level": "intermediate" },
+        { "name": "VS Code", "level": "intermediate" }
+      ]
+    },
+    {
+      "key": "mobile-ai",
+      "name": { "fa": "موبایل و هوش مصنوعی", "en": "Mobile & AI" },
+      "description": { "fa": "حوزه‌های مکمل مورد علاقه و در حال یادگیری.", "en": "Additional areas of interest and ongoing learning." },
+      "items": [
+        { "name": "Flutter", "level": "familiar" },
+        { "name": "AI-assisted Development", "level": "intermediate" },
+        { "name": "LLM & AI Agents", "level": "familiar" }
       ]
     }
   ]
