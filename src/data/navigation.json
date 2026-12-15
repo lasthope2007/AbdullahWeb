@@ -1,34 +1,7 @@
 {
   "items": [
-    {
-      "key": "home",
-      "path": "/",
-      "label": { "fa": "خانه", "en": "Home" }
-    },
-    {
-      "key": "projects",
-      "path": "/projects/",
-      "label": { "fa": "پروژه‌ها", "en": "Projects" }
-    },
-    {
-      "key": "apps",
-      "path": "/apps/",
-      "label": { "fa": "اپلیکیشن‌ها", "en": "Apps" }
-    },
-    {
-      "key": "blog",
-      "path": "/blog/",
-      "label": { "fa": "یادداشت‌ها", "en": "Journal" }
-    },
-    {
-      "key": "about",
-      "path": "/about/",
-      "label": { "fa": "درباره من", "en": "About" }
-    },
-    {
-      "key": "contact",
-      "path": "/#contact",
-      "label": { "fa": "تماس", "en": "Contact" }
-    }
+    { "key": "home", "path": "/", "label": { "fa": "خانه", "en": "Home" } },
+    { "key": "about", "path": "/about/", "label": { "fa": "درباره من", "en": "About" } },
+    { "key": "contact", "path": "/#contact", "label": { "fa": "ارتباط", "en": "Contact" } }
   ]
 }
