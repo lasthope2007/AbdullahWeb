@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectDetail from '../../components/ProjectDetail.astro';
+import { getCollection } from 'astro:content';
+
+const lang = 'fa' as const;
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({
+    params: { slug: p.data.slug },
+    props: { project: p },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<Base
+  lang={lang}
+  path={`/projects/${project.data.slug}/`}
+  title={`${project.data.title[lang]} — پروژه‌ها | عبدالله زارع`}
+  description={project.data.summary[lang]}
+  image={project.data.cover}
+  tags={project.data.technologies}
+>
+  <ProjectDetail project={project} lang={lang} />
+</Base>

@@ -1,0 +1,16 @@
+{
+  "siteTitle": {
+    "fa": "عبدالله زارع | پلتفرم شخصی دیجیتال",
+    "en": "Abdullah Zare | Personal Digital Platform"
+  },
+  "siteDescription": {
+    "fa": "مقر دیجیتال عبدالله زارع؛ مهندس نرم‌افزار. پروژه‌ها، اپلیکیشن‌ها، یادداشت‌های فنی و مسیر حرفه‌ای.",
+    "en": "The digital headquarters of Abdullah Zare, software engineer. Projects, applications, technical writing and a professional journey."
+  },
+  "keywords": {
+    "fa": ["عبدالله زارع", "مهندس نرم‌افزار", "توسعه‌دهنده وب", "پروژه‌های برنامه‌نویسی", "اپلیکیشن موبایل"],
+    "en": ["Abdullah Zare", "software engineer", "web developer", "programming projects", "mobile apps"]
+  },
+  "ogImage": "/images/og-default.webp",
+  "author": "Abdullah Zare"
+}

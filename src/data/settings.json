@@ -1,0 +1,18 @@
+{
+  "siteName": "Abdullah Zare",
+  "ownerName": {
+    "fa": "عبدالله زارع",
+    "en": "Abdullah Zare"
+  },
+  "role": {
+    "fa": "مهندس نرم‌افزار",
+    "en": "Software Engineer"
+  },
+  "email": "hello@abdullahzare.dev",
+  "emailNote": "Placeholder address — replace with your real email via Pages CMS (Global Settings).",
+  "githubUrl": "https://github.com/lasthope2007",
+  "siteUrl": "https://lasthope2007.github.io",
+  "logo": "/assets/brand/logo.png",
+  "defaultOgImage": "/images/og-default.webp",
+  "defaultTheme": "dark"
+}

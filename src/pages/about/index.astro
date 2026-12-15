@@ -1,0 +1,128 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import { t, group } from '../../i18n/ui';
+import { aboutData } from '../../utils/data';
+import { localizePath } from '../../utils/site';
+import { getCollection } from 'astro:content';
+
+const lang = 'fa' as const;
+const A = aboutData;
+const T = group(lang, 'about');
+
+const timeline = (await getCollection('timeline')).sort((a, b) => a.data.order - b.data.order);
+
+const timelineIcons: Record<string, string> = {
+  education: 'graduation-cap',
+  work: 'briefcase',
+  learning: 'book',
+  milestone: 'rocket',
+  'open-source': 'github',
+};
+
+const introParagraphs = A.intro[lang].split(/\n{2,}/).map((s) => s.trim()).filter(Boolean);
+---
+
+<Base
+  lang={lang}
+  path="/about/"
+  title={`${T.title} — عبدالله زارع`}
+  description="درباره عبدالله زارع؛ فلسفه‌ی کاری، علاقه‌مندی‌های فنی، تمرکز فعلی و مسیر حرفه‌ای."
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">About</span>
+      <h1 style="font-size:var(--fs-800);margin-block:12px 10px;">{T.title}</h1>
+      <div class="prose" style="margin-block-start:8px;">
+        {introParagraphs.map((par) => (
+          <p>{par}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt section--tight">
+    <div class="container">
+      <SectionHead eyebrow="Philosophy" title={T.philosophy} />
+      <div class="grid grid--2">
+        {A.philosophy.map((ph, i) => (
+          <div class="card philosophy-card" data-reveal>
+            <span class="mono" style="color:var(--accent);font-size:var(--fs-300);">۰{['', '۱', '۲', '۳'][i + 1] || i + 1}</span>
+            <h3 style="margin-block:10px 8px;">{ph.title[lang]}</h3>
+            <p class="card-text">{ph.text[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="grid grid--2">
+        <div data-reveal>
+          <SectionHead eyebrow="Interests" title={T.interests} />
+          <div class="card-tags" style="gap:10px;">
+            {A.interests[lang].map((item) => (
+              <span class="chip" style="padding:10px 16px;font-size:var(--fs-300);">{item}</span>
+            ))}
+          </div>
+        </div>
+        <div data-reveal>
+          <SectionHead eyebrow="Now" title={T.focus} />
+          <div class="focus-box">
+            <Icon name="zap" size={20} />
+            <p>{A.currentFocus[lang]}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <SectionHead eyebrow="Journey" title={T.journey} subtitle={lang === 'fa' ? 'به‌ترتیب زمان؛ همه‌ی موارد از طریق Pages CMS قابل ویرایش‌اند.' : undefined} />
+      <div class="timeline">
+        {timeline.map((item) => (
+          <div class="tl-item" data-reveal>
+            <span class="tl-when">{item.data.when}</span>
+            <h3>
+              {item.data.title[lang]}
+              <span class="chip tl-type">{t(lang, `timelineType.${item.data.type}`)}</span>
+            </h3>
+            <p>{item.data.description[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
+      <h2 style="font-size:var(--fs-600);">{T.cta}</h2>
+      <a class="btn btn--accent btn--lg" href={localizePath('/#contact', lang)}>
+        {t(lang, 'contact.title')}
+        <Icon name="arrow-left" size={15} />
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .philosophy-card {
+    padding: 26px 28px;
+  }
+  .focus-box {
+    padding: 24px 26px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    border-radius: var(--radius-lg);
+    color: var(--accent);
+  }
+  .focus-box p {
+    color: var(--text-muted);
+    line-height: 2;
+    margin-block-start: 12px;
+    font-size: var(--fs-300);
+  }
+</style>

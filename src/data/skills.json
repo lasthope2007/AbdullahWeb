@@ -1,0 +1,93 @@
+{
+  "groups": [
+    {
+      "key": "frontend",
+      "name": { "fa": "فرانت‌اند", "en": "Frontend" },
+      "description": {
+        "fa": "ساخت رابط‌های سریع و دقیق با جزئیات تعاملی",
+        "en": "Building fast, precise interfaces with interactive detail"
+      },
+      "items": [
+        { "name": "HTML5", "level": "expert" },
+        { "name": "CSS3", "level": "expert" },
+        { "name": "JavaScript", "level": "expert" },
+        { "name": "TypeScript", "level": "advanced" },
+        { "name": "Astro", "level": "advanced" },
+        { "name": "React", "level": "advanced" },
+        { "name": "GSAP", "level": "advanced" },
+        { "name": "Tailwind CSS", "level": "advanced" }
+      ]
+    },
+    {
+      "key": "backend",
+      "name": { "fa": "بک‌اند", "en": "Backend" },
+      "description": {
+        "fa": "APIهای تمیز، داده‌ی منظم و عملکرد قابل اتکا",
+        "en": "Clean APIs, sane data and dependable performance"
+      },
+      "items": [
+        { "name": "Node.js", "level": "advanced" },
+        { "name": "Python", "level": "advanced" },
+        { "name": "REST API Design", "level": "advanced" },
+        { "name": "PostgreSQL", "level": "intermediate" },
+        { "name": "Redis", "level": "intermediate" }
+      ]
+    },
+    {
+      "key": "mobile",
+      "name": { "fa": "موبایل", "en": "Mobile" },
+      "description": {
+        "fa": "اپلیکیشن‌های بومی و چندسکویی با تمرکز بر اندروید",
+        "en": "Native and cross-platform apps with an Android focus"
+      },
+      "items": [
+        { "name": "Kotlin", "level": "advanced" },
+        { "name": "Android SDK", "level": "advanced" },
+        { "name": "Flutter", "level": "intermediate" },
+        { "name": "Jetpack Compose", "level": "intermediate" }
+      ]
+    },
+    {
+      "key": "ai",
+      "name": { "fa": "هوش مصنوعی", "en": "AI" },
+      "description": {
+        "fa": "آزمایش‌های کاربردی با مدل‌های زبانی و بینایی",
+        "en": "Applied experiments with language and vision models"
+      },
+      "items": [
+        { "name": "LLM Integration", "level": "intermediate" },
+        { "name": "PyTorch", "level": "intermediate" },
+        { "name": "Prompt Engineering", "level": "advanced" },
+        { "name": "OpenCV", "level": "familiar" }
+      ]
+    },
+    {
+      "key": "devops",
+      "name": { "fa": "دواپس و زیرساخت", "en": "DevOps & Infra" },
+      "description": {
+        "fa": "استقرار خودکار و پایپ‌لاین‌های سبک",
+        "en": "Automated deployment and lightweight pipelines"
+      },
+      "items": [
+        { "name": "Git & GitHub Actions", "level": "expert" },
+        { "name": "Docker", "level": "intermediate" },
+        { "name": "GitHub Pages", "level": "expert" },
+        { "name": "Linux", "level": "advanced" }
+      ]
+    },
+    {
+      "key": "tools",
+      "name": { "fa": "ابزارها", "en": "Tools" },
+      "description": {
+        "fa": "چیزهایی که گردش کار را روان نگه می‌دارند",
+        "en": "Things that keep the workflow smooth"
+      },
+      "items": [
+        { "name": "Pages CMS", "level": "advanced" },
+        { "name": "Figma", "level": "intermediate" },
+        { "name": "Vitest / Jest", "level": "intermediate" },
+        { "name": "Lighthouse & WebPageTest", "level": "advanced" }
+      ]
+    }
+  ]
+}

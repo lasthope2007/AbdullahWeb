@@ -1,0 +1,47 @@
+---
+/**
+ * Brand logo — the official artwork supplied by the owner.
+ * Two technically derived variants (same artwork, recolored for contrast):
+ *  - "on-dark": white artwork, transparent background (dark theme)
+ *  - "on-light": ink artwork, transparent background (light theme)
+ */
+import { withBase, type Lang } from '../utils/site';
+
+interface Props {
+  lang?: Lang;
+  size?: number;
+}
+
+const { lang = 'fa', size = 42 } = Astro.props;
+const alt = lang === 'fa' ? 'نشان عبدالله زارع' : 'Abdullah Zare logo';
+---
+
+<img
+  src={withBase('/assets/brand/logo-mark-on-dark.webp')}
+  alt={alt}
+  width={size}
+  height={size}
+  class="logo-on-dark"
+  fetchpriority="high"
+/>
+<img
+  src={withBase('/assets/brand/logo-mark-on-light.webp')}
+  alt=""
+  aria-hidden="true"
+  width={size}
+  height={size}
+  class="logo-on-light"
+  fetchpriority="high"
+/>
+
+<style>
+  .logo-on-light {
+    display: none;
+  }
+  :global(html[data-theme='light']) .logo-on-dark {
+    display: none;
+  }
+  :global(html[data-theme='light']) .logo-on-light {
+    display: block;
+  }
+</style>

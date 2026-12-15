@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostArticle from '../../components/PostArticle.astro';
+import { readingTime } from '../../utils/site';
+import { getCollection } from 'astro:content';
+
+const lang = 'fa' as const;
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', (e) => e.data.lang === 'fa' && !e.data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const minutes = readingTime(post.body || post.data.body || '', lang);
+---
+
+<Base
+  lang={lang}
+  path={`/blog/${post.data.slug}/`}
+  title={`${post.data.title} — یادداشت‌ها | عبدالله زارع`}
+  description={post.data.description}
+  image={post.data.cover}
+  type="article"
+  publishedTime={post.data.date.toISOString()}
+  tags={post.data.tags}
+>
+  <PostArticle post={post} lang={lang} minutes={minutes} />
+</Base>

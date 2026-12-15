@@ -1,0 +1,112 @@
+---
+import Icon from './Icon.astro';
+import { homepage, settings } from '../utils/data';
+import { t } from '../i18n/ui';
+import { localizePath, type Lang } from '../utils/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const h = homepage.hero;
+const tp = homepage.terminalPreview;
+---
+
+<section class="hero" data-hero>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-rings" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="hero-badge" data-hero-el>
+        <span class="dot" aria-hidden="true"></span>
+        {h.badge[lang]}
+      </span>
+
+      <h1 class="hero-title" data-hero-el>
+        {h.title[lang]}
+        <span class="accent-line">{h.accentLine[lang]}</span>
+      </h1>
+
+      <p class="hero-sub" data-hero-el>{h.subtitle[lang]}</p>
+
+      <div class="hero-cta" data-hero-el>
+        <a class="btn btn--accent btn--lg" href={localizePath(h.primaryCta.path, lang)}>
+          {h.primaryCta.label[lang]}
+        </a>
+        <a class="btn btn--ghost btn--lg" href={localizePath(h.secondaryCta.path, lang)}>
+          {h.secondaryCta.label[lang]}
+        </a>
+        <button type="button" class="btn btn--ghost btn--lg" data-terminal-open aria-haspopup="dialog">
+          <Icon name="terminal" size={17} />
+          <span class="mono ltr">{t(lang, 'terminal.hint')}</span>
+        </button>
+      </div>
+
+      <span class="scroll-cue" data-hero-el>{t(lang, 'common.scroll')}</span>
+    </div>
+
+    <div class="hero-term" data-hero-term aria-hidden="true">
+      <div class="term-bar">
+        <span class="term-dot"></span>
+        <span class="term-dot"></span>
+        <span class="term-dot"></span>
+        <span>{tp.title}</span>
+      </div>
+      <div class="term-body">
+        {tp.lines.map((line) => (
+          <div>
+            <div class="t-cmd">{line.cmd}</div>
+            <div class="t-out">{line.out[lang]}</div>
+          </div>
+        ))}
+        <div class="t-cmd">
+          <span class="term-cursor"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+
+  if (hero && !reduced) {
+    const els = hero.querySelectorAll('[data-hero-el]');
+    const term = hero.querySelector<HTMLElement>('[data-hero-term]');
+    const sign = document.documentElement.dir === 'rtl' ? -1 : 1;
+
+    gsap.set(els, { opacity: 0, y: 26 });
+    gsap.set(term, { opacity: 0, y: 34, rotateY: 7 * sign, transformPerspective: 1200 });
+
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.15 });
+    tl.to(els, { opacity: 1, y: 0, duration: 0.9, stagger: 0.11 }).to(
+      term,
+      { opacity: 1, y: 0, rotateY: 4 * sign, duration: 1.1 },
+      '-=0.55'
+    );
+
+    gsap.to(hero.querySelector('.hero-rings'), {
+      yPercent: 12,
+      ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+    });
+
+    gsap.to(term, {
+      y: -26,
+      ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+    });
+  }
+</script>

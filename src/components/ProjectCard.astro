@@ -1,0 +1,83 @@
+---
+import StatusBadge from './StatusBadge.astro';
+import { t } from '../i18n/ui';
+import { localizePath, withBase, type Lang } from '../utils/site';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+  eager?: boolean;
+}
+
+const { project: p, lang, eager = false } = Astro.props;
+const url = localizePath(`/projects/${p.data.slug}/`, lang);
+const cover = p.data.cover ? withBase(p.data.cover) : null;
+const techs = p.data.technologies.slice(0, 4);
+const demoLabel = lang === 'fa' ? 'نمونه' : 'Demo';
+const searchText = `${p.data.title.fa} ${p.data.title.en} ${p.data.tagline[lang]} ${p.data.summary[lang]} ${p.data.technologies.join(' ')}`.toLowerCase();
+---
+
+<article
+  class="card project-card"
+  data-reveal
+  data-filter-item
+  data-cat={p.data.category}
+  data-text={searchText}
+>
+  {p.data.demo && <span class="badge-demo">{demoLabel}</span>}
+  <div class="card-media">
+    {cover ? (
+      <img
+        src={cover}
+        alt={lang === 'fa' ? `تصویر پروژه ${p.data.title[lang]}` : `${p.data.title[lang]} cover image`}
+        width="1200"
+        height="750"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    ) : (
+      <div class="media-fallback" aria-hidden="true"></div>
+    )}
+  </div>
+  <div class="card-body">
+    <div class="card-meta">
+      <StatusBadge status={p.data.status} lang={lang} />
+      <span class="chip chip--accent">{t(lang, `category.${p.data.category}`)}</span>
+      <span class="mono">{p.data.year}</span>
+    </div>
+    <h3 class="card-title">
+      <a href={url}>{p.data.title[lang]}</a>
+    </h3>
+    <p class="card-text">{p.data.tagline[lang]}</p>
+    <div class="card-tags">
+      {techs.map((tech) => (
+        <span class="chip">{tech}</span>
+      ))}
+    </div>
+    <span class="card-link-hint">{t(lang, 'project.explore')}</span>
+  </div>
+</article>
+
+<style>
+  .media-fallback {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 80% at 70% 20%, var(--accent-soft), transparent 70%),
+      linear-gradient(160deg, var(--bg-2), var(--bg-1));
+  }
+  .card-link-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-block-start: 4px;
+    color: var(--accent);
+    font-size: var(--fs-200);
+    font-weight: 700;
+  }
+  .project-card:hover .card-link-hint {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

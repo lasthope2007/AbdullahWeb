@@ -1,0 +1,216 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import Icon from './Icon.astro';
+import JsonLd from './JsonLd.astro';
+import { t, group } from '../i18n/ui';
+import { formatDate, localizePath, withBase, type Lang } from '../utils/site';
+import { settings } from '../utils/data';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  app: CollectionEntry<'apps'>;
+  releases: CollectionEntry<'releases'>[];
+  lang: Lang;
+}
+
+const { app: a, releases, lang } = Astro.props;
+const site = Astro.site ?? new URL('https://lasthope2007.github.io');
+const icon = a.data.icon ? withBase(a.data.icon) : null;
+const hasDownload = Boolean(a.data.downloadUrl);
+const A = group(lang, 'app');
+const platformIcon: Record<string, string> = {
+  android: 'smartphone',
+  ios: 'smartphone',
+  windows: 'monitor',
+  macos: 'app-window',
+  linux: 'terminal',
+  web: 'globe',
+};
+
+const paragraphs = (text?: string) =>
+  (text ?? '')
+    .split(/\n{2,}/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: a.data.name,
+  description: a.data.summary[lang],
+  url: new URL(localizePath(`/apps/${a.data.slug}/`, lang), site).toString(),
+  image: icon ? new URL(icon, site).toString() : undefined,
+  softwareVersion: a.data.version,
+  applicationCategory: a.data.platforms.includes('web') ? 'WebApplication' : 'MobileApplication',
+  operatingSystem: a.data.platforms.join(', '),
+  ...(a.data.downloadUrl ? { downloadUrl: a.data.downloadUrl } : {}),
+  author: { '@type': 'Person', name: settings.ownerName[lang], url: new URL(withBase('/'), site).toString() },
+  ...(a.data.releaseDate ? { datePublished: a.data.releaseDate.toISOString().slice(0, 10) } : {}),
+};
+
+const appReleases = releases
+  .filter((r) => r.data.app === a.data.slug)
+  .sort((r1, r2) => r2.data.date.getTime() - r1.data.date.getTime());
+---
+
+<article class="detail">
+  <div class="container">
+    <Breadcrumbs lang={lang} items={[{ label: A.all, path: '/apps/' }, { label: a.data.name }]} />
+
+    <header class="detail-hero">
+      <div class="app-head">
+        {icon ? (
+          <img class="app-icon" src={icon} alt="" width="92" height="92" fetchpriority="high" decoding="async" />
+        ) : (
+          <span class="app-icon app-icon--empty"><Icon name="box" size={38} /></span>
+        )}
+        <div>
+          {a.data.demo && <span class="chip chip--accent">{lang === 'fa' ? 'محتوای نمونه' : 'Demo content'}</span>}
+          <h1 class="hero-title" style="font-size:var(--fs-800);margin-block:8px 2px;">{a.data.name}</h1>
+          <p class="hero-sub" style="font-size:var(--fs-500);">{a.data.tagline[lang]}</p>
+        </div>
+      </div>
+    </header>
+
+    <dl class="spec-list">
+      <div class="spec">
+        <dt>{A.version}</dt>
+        <dd class="ltr">v{a.data.version}</dd>
+      </div>
+      {a.data.releaseDate && (
+        <div class="spec">
+          <dt>{A.releasedOn}</dt>
+          <dd>{formatDate(a.data.releaseDate, lang)}</dd>
+        </div>
+      )}
+      {a.data.fileSize && (
+        <div class="spec">
+          <dt>{A.fileSize}</dt>
+          <dd class="ltr">{a.data.fileSize}</dd>
+        </div>
+      )}
+      <div class="spec">
+        <dt>{A.platforms}</dt>
+        <dd>{a.data.platforms.map((pl) => t(lang, `platform.${pl}`)).join(' · ')}</dd>
+      </div>
+    </dl>
+
+    <div class="detail-actions">
+      {hasDownload ? (
+        <a class="btn btn--accent btn--lg" href={a.data.downloadUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="download" size={17} />
+          {A.download}
+        </a>
+      ) : (
+        <span class="btn btn--lg" aria-disabled="true" title={A.noDownload}>
+          <Icon name="download" size={17} />
+          {A.comingSoon}
+        </span>
+      )}
+      {a.data.sourceUrl && (
+        <a class="btn btn--ghost btn--lg" href={a.data.sourceUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="github" size={17} />
+          {A.source}
+        </a>
+      )}
+    </div>
+    {!hasDownload && <p class="no-download-note">{A.noDownload}</p>}
+
+    {a.data.screenshots.length > 0 && (
+      <section class="section--tight">
+        <h2>{lang === 'fa' ? 'تصاویر' : 'Screenshots'}</h2>
+        <div class="gallery">
+          {a.data.screenshots.map((img, i) => (
+            <a href={withBase(img)} target="_blank" rel="noopener noreferrer">
+              <img src={withBase(img)} alt={`${a.data.name} — ${i + 1}`} width="1280" height="800" loading="lazy" decoding="async" />
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {paragraphs(a.data.description?.[lang]).length > 0 && (
+      <section class="section--tight">
+        <h2>{A.description}</h2>
+        <div class="prose">
+          {paragraphs(a.data.description?.[lang]).map((par) => (
+            <p>{par}</p>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {paragraphs(a.data.installInstructions?.[lang]).length > 0 && (
+      <section class="section--tight">
+        <h2>{A.install}</h2>
+        <div class="install-box">
+          {paragraphs(a.data.installInstructions?.[lang]).map((par) => (
+            <p>{par}</p>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {appReleases.length > 0 && (
+      <section class="section--tight">
+        <h2>{A.changelog}</h2>
+        {appReleases.map((r) => (
+          <div class="release">
+            <div class="release-head">
+              <span class="ver ltr">v{r.data.version}</span>
+              <span class="text-muted">{formatDate(r.data.date, lang)}</span>
+            </div>
+            {r.data.notes.length > 0 && (
+              <ul role="list">
+                {r.data.notes.map((n) => (
+                  <li>{n}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </section>
+    )}
+  </div>
+</article>
+
+<JsonLd data={ld} />
+
+<style>
+  .detail {
+    padding-block: clamp(2.4rem, 4vw, 4rem) var(--space-section);
+  }
+  .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-start: 24px;
+  }
+  .no-download-note {
+    color: var(--text-faint);
+    font-size: var(--fs-300);
+    margin-block-start: 12px;
+    max-width: 58ch;
+  }
+  .detail section h2 {
+    font-size: var(--fs-600);
+    margin-block: 0 18px;
+  }
+  .install-box {
+    max-width: 68ch;
+    padding: 20px 24px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    border-radius: var(--radius-md);
+  }
+  .install-box p {
+    color: var(--text-muted);
+    line-height: 2;
+    margin-block: 6px;
+  }
+  .app-icon--empty {
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+  }
+</style>

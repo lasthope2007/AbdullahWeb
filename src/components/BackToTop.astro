@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { t, type UI } from '../i18n/ui';
+import type { Lang } from '../utils/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<button type="button" class="back-top" data-back-top aria-label={t(lang, 'a11y.backToTop')}>
+  <Icon name="arrow-up" />
+</button>

@@ -1,0 +1,83 @@
+---
+import JsonLd from './JsonLd.astro';
+import { localizePath, type Lang } from '../utils/site';
+
+export interface Crumb {
+  label: string;
+  path?: string;
+}
+
+interface Props {
+  lang: Lang;
+  items: Crumb[];
+}
+
+const { lang, items } = Astro.props;
+const all: Crumb[] = [{ label: lang === 'fa' ? 'خانه' : 'Home', path: '/' }, ...items];
+const site = Astro.site;
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.path && site ? { item: new URL(localizePath(c.path, lang), site).toString() } : {}),
+  })),
+};
+---
+
+<nav class="breadcrumbs" aria-label={lang === 'fa' ? 'مسیر صفحه' : 'Breadcrumb'}>
+  <ol class="bc-list" role="list">
+    {all.map((c, i) => (
+      <li class="bc-item">
+        {i > 0 && (
+          <span class="bc-sep" aria-hidden="true">
+            {lang === 'fa' ? '›' : '›'}
+          </span>
+        )}
+        {c.path ? (
+          <a href={localizePath(c.path, lang)}>{c.label}</a>
+        ) : (
+          <span aria-current="page">{c.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<JsonLd data={ld} />
+
+<style>
+  .bc-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: var(--fs-200);
+  }
+  .bc-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .bc-sep {
+    color: var(--text-faint);
+    opacity: 0.7;
+  }
+  .bc-item a {
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+  .bc-item a:hover {
+    color: var(--accent);
+  }
+  .bc-item span[aria-current] {
+    color: var(--accent);
+    font-weight: 700;
+  }
+</style>

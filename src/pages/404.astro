@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { t, group } from '../i18n/ui';
+import { localizePath } from '../utils/site';
+
+const lang = 'fa' as const;
+const N = group(lang, 'notFound');
+---
+
+<Base lang={lang} path="/404" title={`${N.title} — عبدالله زارع`} noindex>
+  <section class="section" style="min-height:70vh;display:grid;place-items:center;">
+    <div class="container" style="text-align:center;">
+      <span class="mono" style="font-size:clamp(4rem,14vw,9rem);font-weight:700;color:var(--accent);display:block;line-height:1;">
+        {N.code}
+      </span>
+      <h1 style="font-size:var(--fs-700);margin-block:18px 12px;">{N.title}</h1>
+      <p class="text-muted" style="max-width:52ch;margin-inline:auto;line-height:2;">{N.text}</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-block-start:30px;">
+        <a class="btn btn--accent btn--lg" href={localizePath('/', lang)}>
+          <Icon name="home" size={16} />
+          {N.home}
+        </a>
+        <a class="btn btn--ghost btn--lg" href={localizePath('/projects/', lang)}>{N.projects}</a>
+      </div>
+    </div>
+  </section>
+</Base>

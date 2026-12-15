@@ -1,0 +1,17 @@
+---
+import { t } from '../i18n/ui';
+import type { Lang } from '../utils/site';
+
+interface Props {
+  status: string;
+  lang: Lang;
+}
+
+const { status, lang } = Astro.props;
+const label = t(lang, `status.${status}`);
+---
+
+<span class="status" data-status={status}>
+  <span class="dot" aria-hidden="true" />
+  {label}
+</span>

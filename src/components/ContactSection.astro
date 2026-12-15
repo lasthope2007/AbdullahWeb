@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+import { settings, homepage } from '../utils/data';
+import { t } from '../i18n/ui';
+import type { Lang } from '../utils/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = homepage.sections.contact;
+---
+
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <SectionHead eyebrow={lang === 'fa' ? 'ارتباط' : 'Connect'} title={s.title[lang]} subtitle={s.subtitle[lang]} />
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="c-icon"><Icon name="mail" /></span>
+        <div>
+          <h3>{t(lang, 'contact.email')}</h3>
+          <p class="ltr">{settings.email}</p>
+        </div>
+        <div class="c-actions">
+          <a class="icon-btn" href={`mailto:${settings.email}`} aria-label={t(lang, 'contact.emailAria')}>
+            <Icon name="arrow-right" />
+          </a>
+          <button type="button" class="icon-btn" data-copy-email={settings.email} aria-label={t(lang, 'contact.copy')}>
+            <Icon name="copy" />
+          </button>
+        </div>
+      </div>
+
+      <a class="contact-card" href={settings.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={t(lang, 'contact.githubAria')}>
+        <span class="c-icon"><Icon name="github" /></span>
+        <div>
+          <h3>{t(lang, 'contact.github')}</h3>
+          <p class="ltr">{settings.githubUrl.replace('https://', '')}</p>
+        </div>
+        <span class="c-actions">
+          <span class="icon-btn"><Icon name="external-link" /></span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copyEmail || '';
+      try {
+        await navigator.clipboard.writeText(value);
+        const copiedText = window.__AZ_UI__?.contact?.copied ?? 'Copied';
+        document.dispatchEvent(new CustomEvent('az-toast', { detail: `${copiedText} ✓` }));
+      } catch {
+        /* clipboard unavailable — the mailto action still works */
+      }
+    });
+  });
+</script>

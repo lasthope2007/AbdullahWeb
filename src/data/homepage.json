@@ -1,0 +1,100 @@
+{
+  "hero": {
+    "badge": {
+      "fa": "پلتفرم شخصی دیجیتال",
+      "en": "Personal Digital Platform"
+    },
+    "title": {
+      "fa": "عبدالله زارع",
+      "en": "Abdullah Zare"
+    },
+    "accentLine": {
+      "fa": "دقت در جزئیات، سرعت در اجرا.",
+      "en": "Precision in detail. Speed in delivery."
+    },
+    "subtitle": {
+      "fa": "به مقر دیجیتال من خوش آمدید؛ جایی برای پروژه‌ها، اپلیکیشن‌ها و نوشته‌هایی که از مهندسی نرم‌افزار و طراحی دیجیتال می‌گویند.",
+      "en": "Welcome to my digital headquarters — a curated home for projects, applications and writings on software engineering and digital design."
+    },
+    "primaryCta": { "label": { "fa": "مشاهده پروژه‌ها", "en": "Explore projects" }, "path": "/projects/" },
+    "secondaryCta": { "label": { "fa": "آشنایی بیشتر", "en": "About me" }, "path": "/about/" }
+  },
+  "terminalPreview": {
+    "title": "abdullahzare — zsh",
+    "lines": [
+      {
+        "cmd": "whoami",
+        "out": {
+          "fa": "مهندس نرم‌افزار — سازنده‌ی تجربه‌های دیجیتال",
+          "en": "software engineer — builder of digital experiences"
+        }
+      },
+      {
+        "cmd": "ls ./focus",
+        "out": {
+          "fa": "وب/  اپلیکیشن/  بک‌اند/  هوش مصنوعی/",
+          "en": "web/  apps/  backend/  ai/"
+        }
+      },
+      {
+        "cmd": "cat motto.txt",
+        "out": {
+          "fa": "دقت در جزئیات، سرعت در اجرا.",
+          "en": "Precision in detail. Speed in delivery."
+        }
+      }
+    ]
+  },
+  "sections": {
+    "projects": {
+      "title": { "fa": "پروژه‌های برگزیده", "en": "Featured projects" },
+      "subtitle": {
+        "fa": "گزیده‌ای از کارهایی که با وسواس ساخته‌ام؛ از پلتفرم‌های تجاری تا آزمایش‌های هوش مصنوعی.",
+        "en": "A selection of work crafted with care — from commercial platforms to AI experiments."
+      }
+    },
+    "apps": {
+      "title": { "fa": "اپلیکیشن‌ها", "en": "Applications" },
+      "subtitle": {
+        "fa": "ابزارهایی که برای استفاده‌ی واقعی ساخته می‌شوند؛ با راهنمای نصب و تاریخچه‌ی نسخه‌ها.",
+        "en": "Tools built for real use — with installation guides and full release notes."
+      }
+    },
+    "stack": {
+      "title": { "fa": "پشته فناوری", "en": "Technology stack" },
+      "subtitle": {
+        "fa": "ابزارهایی که روزانه با آن‌ها کار می‌کنم. روی هر دسته بزنید تا جزئیات را ببینید.",
+        "en": "Tools I work with daily. Tap a category to explore the details."
+      }
+    },
+    "about": {
+      "title": { "fa": "درباره من", "en": "About me" },
+      "subtitle": {
+        "fa": "توسعه‌دهنده‌ای که معتقد است نرم‌افزار خوب، هم سریع است و هم صادق.",
+        "en": "A developer who believes good software is both fast and honest."
+      }
+    },
+    "journey": {
+      "title": { "fa": "مسیر حرفه‌ای", "en": "Professional journey" },
+      "subtitle": {
+        "fa": "نقاط عطف یادگیری و ساختن؛ از اولین خط کد تا امروز.",
+        "en": "Milestones of learning and building — from the first line of code to today."
+      }
+    },
+    "articles": {
+      "title": { "fa": "یادداشت‌های فنی", "en": "From the journal" },
+      "subtitle": {
+        "fa": "نوشته‌هایی درباره‌ی چیزهایی که ساخته‌ام، خراب کرده‌ام و دوباره درست کرده‌ام.",
+        "en": "Notes on things I have built, broken and fixed again."
+      }
+    },
+    "contact": {
+      "title": { "fa": "تماس", "en": "Contact" },
+      "subtitle": {
+        "fa": "برای همکاری، سؤال فنی یا حتی یک سلام ساده؛ سریع‌ترین راه‌ها همین دو مورد است.",
+        "en": "For collaboration, a technical question or a simple hello — these two are the fastest ways."
+      }
+    }
+  },
+  "viewAll": { "fa": "مشاهده همه", "en": "View all" }
+}

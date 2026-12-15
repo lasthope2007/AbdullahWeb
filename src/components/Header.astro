@@ -1,0 +1,136 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { navigation, settings } from '../utils/data';
+import { t } from '../i18n/ui';
+import { localizePath, alternatePath, type Lang } from '../utils/site';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const items = navigation.items;
+const targetLang: Lang = lang === 'fa' ? 'en' : 'fa';
+
+const isCurrent = (itemPath: string): boolean => {
+  if (itemPath.includes('#')) return false;
+  return localizePath(itemPath, lang) === localizePath(path, lang);
+};
+---
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href={localizePath('/', lang)} aria-label={`${settings.siteName} — ${t(lang, 'menu.aria')}`}>
+      <Logo lang={lang} />
+      <span class="brand-name">
+        {settings.siteName}
+        <small>{settings.role[lang]}</small>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label={t(lang, 'menu.aria')}>
+      {items.map((item) => (
+        <a href={localizePath(item.path, lang)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
+          {item.label[lang]}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn palette-btn" data-cmdk-open aria-haspopup="dialog" aria-label={t(lang, 'palette.open')}>
+        <Icon name="search" />
+        <span class="kbd">Ctrl K</span>
+      </button>
+
+      <button type="button" class="icon-btn" data-terminal-open aria-haspopup="dialog" aria-label={t(lang, 'a11y.terminalOpen')}>
+        <Icon name="terminal" />
+      </button>
+
+      <button type="button" class="icon-btn" data-theme-toggle aria-label={t(lang, 'theme.aria')}>
+        <span class="theme-icon-sun"><Icon name="sun" /></span>
+        <span class="theme-icon-moon"><Icon name="moon" /></span>
+      </button>
+
+      <a
+        class="icon-btn lang-btn"
+        href={alternatePath(path, targetLang)}
+        hreflang={targetLang}
+        rel="alternate"
+        aria-label={t(lang, 'switchLangAria')}
+      >
+        <Icon name="globe" />
+        <span class="lang-code">{targetLang === 'en' ? 'EN' : 'FA'}</span>
+      </a>
+
+      <button
+        type="button"
+        class="icon-btn menu-toggle"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={t(lang, 'menu.open')}
+      >
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label={t(lang, 'menu.aria')} data-mobile-menu>
+  <div class="mobile-menu-head">
+    <a class="brand" href={localizePath('/', lang)}>
+      <Logo lang={lang} size={38} />
+      <span class="brand-name">{settings.siteName}</span>
+    </a>
+    <button type="button" class="icon-btn" data-menu-close aria-label={t(lang, 'menu.close')}>
+      <Icon name="x" />
+    </button>
+  </div>
+
+  <nav aria-label={t(lang, 'menu.aria')}>
+    <ul role="list">
+      {items.map((item) => (
+        <li>
+          <a href={localizePath(item.path, lang)} data-menu-link>
+            {item.label[lang]}
+            <Icon name={lang === 'fa' ? 'chevron-left' : 'chevron-right'} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="mobile-menu-foot">
+    <span>{settings.siteName}</span>
+    <a class="icon-btn" href={alternatePath(path, targetLang)} hreflang={targetLang} aria-label={t(lang, 'switchLangAria')}>
+      <Icon name="globe" />
+      <span class="lang-code">{targetLang === 'en' ? 'EN' : 'FA'}</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .lang-btn .lang-code {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    font-family: var(--font-en);
+    margin-inline-start: 2px;
+  }
+  .theme-icon-moon {
+    display: none;
+  }
+  :global(html[data-theme='light']) .theme-icon-sun {
+    display: none;
+  }
+  :global(html[data-theme='light']) .theme-icon-moon {
+    display: inline-flex;
+  }
+  @media (max-width: 859px) {
+    .lang-btn .lang-code {
+      display: none;
+    }
+  }
+</style>

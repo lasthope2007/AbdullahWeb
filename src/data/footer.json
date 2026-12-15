@@ -1,0 +1,18 @@
+{
+  "tagline": {
+    "fa": "پلتفرم شخصی دیجیتال؛ جایی که مهندسی نرم‌افزار، طراحی دقیق و وسواس روی جزئیات به هم می‌رسند.",
+    "en": "A personal digital platform where software engineering, precise design and an obsession with detail meet."
+  },
+  "copyright": {
+    "fa": "تمام حقوق مادی و معنوی این سایت متعلق به عبدالله زارع است.",
+    "en": "All rights reserved by Abdullah Zare."
+  },
+  "demoNotice": {
+    "fa": "موارد دارای نشان «نمونه» صرفاً محتوای آزمایشی هستند و از طریق Pages CMS قابل حذف‌اند.",
+    "en": "Items marked \"Demo\" are seeded demonstration content and can be removed via Pages CMS."
+  },
+  "builtWith": {
+    "fa": "ساخته‌شده با Astro و Pages CMS",
+    "en": "Built with Astro + Pages CMS"
+  }
+}
