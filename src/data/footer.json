@@ -1,18 +1,15 @@
 {
   "tagline": {
-    "fa": "پلتفرم شخصی دیجیتال؛ جایی که مهندسی نرم‌افزار، طراحی دقیق و وسواس روی جزئیات به هم می‌رسند.",
-    "en": "A personal digital platform where software engineering, precise design and an obsession with detail meet."
+    "fa": "وب‌سایت شخصی عبدالله زارع؛ دانشجوی مهندسی کامپیوتر و توسعه‌دهنده نرم‌افزار.",
+    "en": "The personal website of Abdullah Zare, Computer Engineering student and software developer."
   },
   "copyright": {
-    "fa": "تمام حقوق مادی و معنوی این سایت متعلق به عبدالله زارع است.",
+    "fa": "تمام حقوق این وب‌سایت متعلق به عبدالله زارع است.",
     "en": "All rights reserved by Abdullah Zare."
   },
-  "demoNotice": {
-    "fa": "موارد دارای نشان «نمونه» صرفاً محتوای آزمایشی هستند و از طریق Pages CMS قابل حذف‌اند.",
-    "en": "Items marked \"Demo\" are seeded demonstration content and can be removed via Pages CMS."
-  },
+  "demoNotice": { "fa": "", "en": "" },
   "builtWith": {
-    "fa": "ساخته‌شده با Astro و Pages CMS",
-    "en": "Built with Astro + Pages CMS"
+    "fa": "ساخته‌شده با Astro",
+    "en": "Built with Astro"
   }
 }
