@@ -1,0 +1,202 @@
+i18n:
+  default: fa
+  locales:
+    - fa
+    - en
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: apps
+    label: Apps
+    type: collection
+    path: src/content/apps
+    filename: "{primary}.md"
+    fields:
+      - name: slug
+        type: string
+      - name: name
+        type: string
+      - name: tagline
+        type: object
+        fields:
+          - name: fa
+            type: string
+          - name: en
+            type: string
+      - name: summary
+        type: object
+        fields:
+          - name: fa
+            type: text
+          - name: en
+            type: text
+      - name: description
+        type: object
+        fields:
+          - name: fa
+            type: text
+          - name: en
+            type: text
+      - name: icon
+        type: image
+      - name: screenshots
+        type: image
+        list: true
+      - name: platforms
+        type: string
+        list: true
+      - name: status
+        type: string
+      - name: version
+        type: string
+      - name: releaseDate
+        type: date
+      - name: fileSize
+        type: string
+      - name: installInstructions
+        type: object
+        fields:
+          - name: fa
+            type: text
+          - name: en
+            type: text
+      - name: downloadUrl
+        type: string
+      - name: sourceUrl
+        type: string
+      - name: featured
+        type: boolean
+      - name: demo
+        type: boolean
+      - name: order
+        type: number
+
+  - name: posts
+    label: Posts
+    type: collection
+    path: src/content/posts
+    filename: "{primary}.md"
+    i18n:
+      scheme: files
+      default: fa
+      locales:
+        - fa
+        - en
+      path:
+        type: folder
+        position: collection
+        default: explicit
+    fields:
+      - name: slug
+        type: string
+      - name: lang
+        type: string
+      - name: title
+        type: string
+      - name: description
+        type: text
+      - name: date
+        type: date
+      - name: category
+        type: string
+      - name: tags
+        type: string
+        list: true
+      - name: cover
+        type: image
+      - name: featured
+        type: boolean
+      - name: draft
+        type: boolean
+      - name: body
+        type: rich-text
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    fields:
+      - name: slug
+        type: string
+      - name: title
+        type: object
+        fields:
+          - name: fa
+            type: string
+          - name: en
+            type: string
+      - name: tagline
+        type: object
+        fields:
+          - name: fa
+            type: string
+          - name: en
+            type: string
+      - name: summary
+        type: object
+        fields:
+          - name: fa
+            type: text
+          - name: en
+            type: text
+      - name: overview
+        type: object
+        fields:
+          - name: fa
+            type: text
+          - name: en
+            type: text
+      - name: problem
+        type: object
+        fields:
+          - name: fa
+            type: text
+          - name: en
+            type: text
+      - name: solution
+        type: object
+        fields:
+          - name: fa
+            type: text
+          - name: en
+            type: text
+      - name: features
+        type: object
+        fields:
+          - name: fa
+            type: string
+            list: true
+          - name: en
+            type: string
+            list: true
+      - name: architecture
+        type: object
+        fields:
+          - name: fa
+            type: text
+          - name: en
+            type: text
+      - name: category
+        type: string
+      - name: status
+        type: string
+      - name: year
+        type: number
+      - name: technologies
+        type: string
+        list: true
+      - name: cover
+        type: image
+      - name: gallery
+        type: image
+        list: true
+      - name: featured
+        type: boolean
+      - name: demo
+        type: boolean
+      - name: order
+        type: number
