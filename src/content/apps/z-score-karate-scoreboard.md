@@ -71,7 +71,15 @@ status: active
 version: 1.0.1
 releaseDate: 2026-12-16
 fileSize: "47.2"
-installInstructions: {}
+installInstructions:
+  fa: >-
+    فایل APK را از لینک دانلود دریافت کنید. پس از پایان دانلود، فایل را در
+    دستگاه اندرویدی باز کنید و در صورت نمایش پیام امنیتی، فقط در صورتی ادامه
+    دهید که فایل را از صفحه رسمی انتشار Z-Score در GitHub دریافت کرده‌اید.
+  en: >-
+    Download the APK using the download link. Once the download is complete,
+    open the file on your Android device. If a security prompt appears, proceed
+    only if you obtained the APK from the official Z-Score GitHub release page.
 downloadUrl: https://github.com/lasthope2007/karate-scoreboard/releases/download/v1.0.1/app-release.apk
 sourceUrl: https://github.com/lasthope2007/karate-scoreboard
 featured: true
