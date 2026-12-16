@@ -1,75 +1,16 @@
 ---
-import Base from '../../layouts/Base.astro';
-import AppCard from '../../components/AppCard.astro';
-import Icon from '../../components/Icon.astro';
-import { t, group } from '../../i18n/ui';
-import { getCollection } from 'astro:content';
-
-const lang = 'fa' as const;
-const apps = (await getCollection('apps')).sort(
-  (a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order
-);
-const categories = ['all', 'web', 'software', 'ai', 'tool', 'business'];
-const A = group(lang, 'app');
+const target = '/projects/';
 ---
-
-<Base
-  lang={lang}
-  path="/apps/"
-  title={`${A.all} — اپلیکیشن‌ها | عبدالله زارع`}
-  description="اپلیکیشن‌های قابل دانلود عبدالله زارع؛ همراه با راهنمای نصب، تاریخچه‌ی نسخه‌ها و لینک‌های رسمی دانلود."
->
-  <section class="section">
-    <div class="container" data-filter-root>
-      <span class="eyebrow">Software</span>
-      <h1 style="font-size:var(--fs-800);margin-block:12px 10px;">{A.all}</h1>
-      <p class="lead text-muted" style="max-width:60ch;">
-        اپلیکیشن‌ها از طریق GitHub Releases توزیع می‌شوند؛ باینری‌ها هرگز داخل مخزن سایت قرار نمی‌گیرند.
-      </p>
-
-      <div class="toolbar" style="margin-block-start:clamp(1.8rem,4vw,2.6rem);">
-        <div class="search-box">
-          <input type="search" placeholder={t(lang, 'search.apps')} aria-label={t(lang, 'search.apps')} data-filter-search />
-          <Icon name="search" />
-        </div>
-        <div class="chip-row" role="group" aria-label={t(lang, 'filters.category')}>
-          {categories.map((p) => (
-            <button
-              type="button"
-              class="filter-chip"
-              data-filter-chip={p}
-              aria-pressed={p === 'all' ? 'true' : 'false'}
-            >
-              {p === 'all' ? t(lang, 'filters.all') : t(lang, `category.${p}`)}
-            </button>
-          ))}
-        </div>
-        <span class="mono" style="color:var(--text-faint);font-size:var(--fs-200);">
-          <span data-filter-count>{apps.length}</span>
-          /
-          {apps.length}
-        </span>
-      </div>
-
-      <div class="grid grid--cards">
-        {apps.map((a, i) => (
-          <AppCard app={a} lang={lang} eager={i < 3} />
-        ))}
-      </div>
-
-      <div class="empty-state" data-filter-empty hidden>
-        {t(lang, 'search.empty')}
-      </div>
-    </div>
-  </section>
-</Base>
-
-<script>
-  import '../../scripts/filters.js';
-</script>
-
-<style>
-  .lead {
-    line-height: 2;
-  }
-</style>
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0;url=/projects/" />
+    <link rel="canonical" href="/projects/" />
+    <title>پروژه‌ها | عبدالله زارع</title>
+  </head>
+  <body>
+    <p>همه پروژه‌ها در <a href="/projects/">صفحه پروژه‌ها</a> نمایش داده می‌شوند.</p>
+    <script>window.location.replace('/projects/');</script>
+  </body>
+</html>
