@@ -78,12 +78,10 @@ export const ui = {
     },
     category: {
       web: 'وب',
-      mobile: 'موبایل',
-      desktop: 'دسکتاپ',
-      backend: 'بک‌اند',
-      ai: 'هوش مصنوعی',
-      tool: 'ابزار',
-      business: 'کسب‌وکار',
+      software: 'اپلیکیشن و نرم‌افزار',
+      ai: 'هوش مصنوعی و داده',
+      tool: 'ابزار و کتابخانه',
+      business: 'کسب‌وکار و محصول',
     },
     platform: {
       android: 'اندروید',
@@ -274,12 +272,10 @@ export const ui = {
     },
     category: {
       web: 'Web',
-      mobile: 'Mobile',
-      desktop: 'Desktop',
-      backend: 'Backend',
-      ai: 'AI',
-      tool: 'Tool',
-      business: 'Business',
+      software: 'Apps & Software',
+      ai: 'AI & Data',
+      tool: 'Tools & Libraries',
+      business: 'Business & Products',
     },
     platform: {
       android: 'Android',
