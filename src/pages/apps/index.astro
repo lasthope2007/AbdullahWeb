@@ -9,7 +9,7 @@ const lang = 'fa' as const;
 const apps = (await getCollection('apps')).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order
 );
-const platforms = ['all', 'android', 'ios', 'windows', 'macos', 'linux', 'web'];
+const categories = ['all', 'web', 'software', 'ai', 'tool', 'business'];
 const A = group(lang, 'app');
 ---
 
@@ -32,15 +32,15 @@ const A = group(lang, 'app');
           <input type="search" placeholder={t(lang, 'search.apps')} aria-label={t(lang, 'search.apps')} data-filter-search />
           <Icon name="search" />
         </div>
-        <div class="chip-row" role="group" aria-label={t(lang, 'filters.platform')}>
-          {platforms.map((p) => (
+        <div class="chip-row" role="group" aria-label={t(lang, 'filters.category')}>
+          {categories.map((p) => (
             <button
               type="button"
               class="filter-chip"
               data-filter-chip={p}
               aria-pressed={p === 'all' ? 'true' : 'false'}
             >
-              {p === 'all' ? t(lang, 'filters.all') : t(lang, `platform.${p}`)}
+              {p === 'all' ? t(lang, 'filters.all') : t(lang, `category.${p}`)}
             </button>
           ))}
         </div>
