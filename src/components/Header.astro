@@ -103,11 +103,23 @@ const isCurrent = (itemPath: string): boolean => {
   </nav>
 
   <div class="mobile-menu-foot">
-    <span>{settings.siteName}</span>
-    <a class="icon-btn" href={alternatePath(path, targetLang)} hreflang={targetLang} aria-label={t(lang, 'switchLangAria')}>
-      <Icon name="globe" />
-      <span class="lang-code">{targetLang === 'en' ? 'EN' : 'FA'}</span>
-    </a>
+    <div class="mobile-menu-tools" aria-label={t(lang, 'menu.aria')}>
+      <button type="button" class="icon-btn" data-cmdk-open data-mobile-action aria-haspopup="dialog" aria-label={t(lang, 'palette.open')}>
+        <Icon name="search" />
+      </button>
+      <button type="button" class="icon-btn" data-terminal-open data-mobile-action aria-haspopup="dialog" aria-label={t(lang, 'a11y.terminalOpen')}>
+        <Icon name="terminal" />
+      </button>
+      <button type="button" class="icon-btn" data-theme-toggle data-mobile-action aria-label={t(lang, 'theme.aria')}>
+        <span class="theme-icon-sun"><Icon name="sun" /></span>
+        <span class="theme-icon-moon"><Icon name="moon" /></span>
+      </button>
+      <a class="icon-btn" href={alternatePath(path, targetLang)} hreflang={targetLang} rel="alternate" aria-label={t(lang, 'switchLangAria')}>
+        <Icon name="globe" />
+        <span class="lang-code">{targetLang === 'en' ? 'EN' : 'FA'}</span>
+      </a>
+    </div>
+    <span class="mobile-menu-meta">{settings.siteName}</span>
   </div>
 </div>
 
@@ -131,6 +143,82 @@ const isCurrent = (itemPath: string): boolean => {
   @media (max-width: 859px) {
     .lang-btn .lang-code {
       display: none;
+    }
+
+    :global(.site-header .header-inner) {
+      gap: 12px;
+    }
+
+    :global(.site-header .header-actions) {
+      flex: 0 0 auto;
+      gap: 0;
+      margin-inline-start: auto;
+    }
+
+    :global(.site-header .header-actions > :not(.menu-toggle)) {
+      display: none;
+    }
+
+    :global(.site-header .menu-toggle) {
+      display: inline-flex;
+      flex: 0 0 42px;
+    }
+
+    :global(.site-header .brand) {
+      flex: 1 1 auto;
+      min-width: 0;
+      gap: 8px;
+    }
+
+    :global(.site-header .brand img) {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+    }
+
+    :global(.site-header .brand-name) {
+      min-width: 0;
+      max-width: calc(100vw - 132px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: clamp(0.9rem, 4vw, 1.05rem);
+      line-height: 1.35;
+    }
+
+    :global(.site-header .brand-name small) {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.58rem;
+      letter-spacing: 0;
+      line-height: 1.5;
+    }
+
+    .mobile-menu-foot {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 18px;
+      padding-block-start: 20px;
+    }
+
+    .mobile-menu-tools {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mobile-menu-tools .icon-btn {
+      width: 48px;
+      height: 48px;
+    }
+
+    .mobile-menu-meta {
+      color: var(--text-faint);
+      font-size: var(--fs-200);
+      text-align: center;
     }
   }
 </style>
