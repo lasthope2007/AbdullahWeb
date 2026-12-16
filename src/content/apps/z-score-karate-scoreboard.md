@@ -66,6 +66,7 @@ icon: /images/z-score-icon.png
 screenshots:
   - /images/z-score-banner.webp
   - /images/Screenshot_2026-12-16-14-55-34-270_com.example.karate_scoreboard-1.jpg
+category: software
 platforms:
   - android
 status: active
