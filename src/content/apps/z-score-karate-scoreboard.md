@@ -64,7 +64,8 @@ description:
     refereeing system.
 icon: /images/z-score-icon.png
 screenshots:
-  - /images/Screenshot_2026-12-16-14-55-34-270_com.example.karate_scoreboard.jpg
+  - /images/z-score-banner.webp
+  - /images/Screenshot_2026-12-16-14-55-34-270_com.example.karate_scoreboard-1.jpg
 platforms:
   - android
 status: active
