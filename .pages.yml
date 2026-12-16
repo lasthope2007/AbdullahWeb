@@ -460,7 +460,7 @@ content:
       - name: category
         type: string
         label: دسته پروژه
-        description: "یکی از این مقادیر را وارد کن: web، mobile، desktop، backend، ai، tool یا business."
+        description: "یکی از این مقادیر را وارد کن: web، software، ai، tool یا business."
       - name: status
         type: string
         label: وضعیت پروژه
@@ -561,6 +561,10 @@ content:
         type: image
         label: تصاویر محیط اپلیکیشن
         list: true
+      - name: category
+        type: string
+        label: دسته‌بندی اصلی
+        description: "یکی از این مقادیر را وارد کن: web، software، ai، tool یا business."
       - name: platforms
         type: string
         label: سیستم‌عامل‌های پشتیبانی‌شده
