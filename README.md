@@ -78,7 +78,7 @@ Push to `main`. The workflow builds the site, **runs the verifier**, and deploys
 Open [pagescms.org](https://pagescms.org), authorize GitHub, pick the repository and edit — every save is a Git commit that triggers the deployment. Guides:
 
 - [`docs/GITHUB-AUTHORIZATION.md`](docs/GITHUB-AUTHORIZATION.md) — connecting Pages CMS, collaborator permissions, keeping the admin private to your account
-- [`docs/CMS-ADMINISTRATION.md`](docs/CMS-ADMINISTRATION.md) — every collection and field explained
+- [`docs/CMS-ADMINISTRATION.md`](docs/CMS-ADMINISTRATION.md) — administration reference\n- [`docs/CMS-FA.md`](docs/CMS-FA.md) — راهنمای فارسی پنل مدیریت محتوا
 - [`docs/CONTENT-EDITING.md`](docs/CONTENT-EDITING.md) — add/edit/remove projects, apps, articles, translations and images
 - [`docs/APP-DOWNLOAD-MANAGEMENT.md`](docs/APP-DOWNLOAD-MANAGEMENT.md) — hosting APKs via GitHub Releases and wiring download URLs
 - [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — build failures, CMS issues, font/image problems
