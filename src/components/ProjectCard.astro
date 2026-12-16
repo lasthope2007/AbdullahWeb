@@ -43,7 +43,6 @@ const searchText = `${p.data.title.fa} ${p.data.title.en} ${p.data.tagline[lang]
   <div class="card-body">
     <div class="card-meta">
       <StatusBadge status={p.data.status} lang={lang} />
-      <span class="chip chip--accent">{t(lang, `category.${p.data.category}`)}</span>
       <span class="mono">{p.data.year}</span>
     </div>
     <h3 class="card-title">
