@@ -62,12 +62,16 @@ description:
 
     Z-Score is intended for training and club use. It is not an official WKF
     refereeing system.
+icon: /images/z-score-icon.png
+screenshots:
+  - /images/Screenshot_2026-12-16-14-55-34-270_com.example.karate_scoreboard.jpg
 platforms:
   - android
 status: active
 version: 1.0.1
 releaseDate: 2026-12-16
 fileSize: "47.2"
+installInstructions: {}
 downloadUrl: https://github.com/lasthope2007/karate-scoreboard/releases/download/v1.0.1/app-release.apk
 sourceUrl: https://github.com/lasthope2007/karate-scoreboard
 featured: true
