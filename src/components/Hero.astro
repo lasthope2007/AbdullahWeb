@@ -48,13 +48,13 @@ const tp = homepage.terminalPreview;
         </button>
       </div>
 
-      <nav class="hero-quick-nav" aria-label={lang === 'fa' ? 'دسترسی سریع به بخش‌های صفحه' : 'Quick page navigation'} data-hero-el>
-        <a href={localizePath('/#projects', lang)}>{lang === 'fa' ? 'پروژه‌ها' : 'Projects'}</a>
-        <a href={localizePath('/#about', lang)}>{lang === 'fa' ? 'درباره من' : 'About'}</a>
-        <a href={localizePath('/#stack', lang)}>{lang === 'fa' ? 'مهارت‌ها' : 'Skills'}</a>
-        <a href={localizePath('/#journey', lang)}>{lang === 'fa' ? 'مسیر من' : 'Journey'}</a>
-        <a href={localizePath('/#articles', lang)}>{lang === 'fa' ? 'مقالات' : 'Articles'}</a>
-        <a href={localizePath('/#contact', lang)}>{lang === 'fa' ? 'ارتباط' : 'Contact'}</a>
+      <nav class="hero-section-links" aria-label={lang === 'fa' ? 'بخش‌های سایت' : 'Site sections'}>
+        <a class="btn btn--ghost" href={localizePath('/#projects', lang)}>{lang === 'fa' ? 'پروژه‌ها' : 'Projects'}</a>
+        <a class="btn btn--ghost" href={localizePath('/#about', lang)}>{lang === 'fa' ? 'درباره من' : 'About'}</a>
+        <a class="btn btn--ghost" href={localizePath('/#stack', lang)}>{lang === 'fa' ? 'مهارت‌ها' : 'Skills'}</a>
+        <a class="btn btn--ghost" href={localizePath('/#journey', lang)}>{lang === 'fa' ? 'مسیر من' : 'Journey'}</a>
+        <a class="btn btn--ghost" href={localizePath('/#articles', lang)}>{lang === 'fa' ? 'مقالات' : 'Articles'}</a>
+        <a class="btn btn--ghost" href={localizePath('/#contact', lang)}>{lang === 'fa' ? 'ارتباط' : 'Contact'}</a>
       </nav>
 
       <span class="scroll-cue" data-hero-el>{t(lang, 'common.scroll')}</span>
@@ -120,28 +120,4 @@ const tp = homepage.terminalPreview;
   }
 </script>
 
-<style>
-  .hero-quick-nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 18px;
-    margin-block-start: 30px;
-  }
-  .hero-quick-nav a {
-    color: var(--text-muted);
-    font-size: var(--fs-200);
-    text-decoration: none;
-    transition: color 180ms ease;
-  }
-  .hero-quick-nav a:hover,
-  .hero-quick-nav a:focus-visible {
-    color: var(--accent);
-  }
-  @media (max-width: 600px) {
-    .hero-quick-nav {
-      gap: 12px 16px;
-      margin-block-start: 24px;
-    }
-  }
-</style>
+
