@@ -16,7 +16,7 @@ const localeString = z.object({ fa: z.string(), en: z.string() });
 const localeText = z.object({ fa: z.string(), en: z.string() });
 const localeList = z.object({ fa: z.array(z.string()).default([]), en: z.array(z.string()).default([]) });
 
-const projectCategories = ['web', 'mobile', 'desktop', 'backend', 'ai', 'tool', 'business'] as const;
+const projectCategories = ['web', 'software', 'ai', 'tool', 'business'] as const;
 const projectStatuses = ['released', 'in-development', 'beta', 'planned', 'archived'] as const;
 
 const projects = defineCollection({
@@ -46,6 +46,7 @@ const projects = defineCollection({
   }),
 });
 
+const appCategories = ['web', 'software', 'ai', 'tool', 'business'] as const;
 const appPlatforms = ['android', 'ios', 'windows', 'macos', 'linux', 'web'] as const;
 const appStatuses = ['active', 'beta', 'coming-soon', 'archived'] as const;
 
@@ -59,6 +60,7 @@ const apps = defineCollection({
     description: localeText.optional(),
     icon: z.string().optional(),
     screenshots: z.array(z.string()).default([]),
+    category: z.enum(appCategories).default('software'),
     platforms: z.array(z.enum(appPlatforms)).default([]),
     status: z.enum(appStatuses).default('active'),
     version: z.string().default('1.0.0'),
