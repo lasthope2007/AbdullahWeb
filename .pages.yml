@@ -15,7 +15,6 @@ content:
     label: تنظیمات اصلی سایت
     type: file
     path: src/data/settings.json
-    icon: Settings
     fields:
       - name: siteName
         type: string
@@ -67,7 +66,6 @@ content:
     label: صفحه اصلی و بخش معرفی
     type: file
     path: src/data/homepage.json
-    icon: Home01
     fields:
       - name: hero
         type: object
@@ -360,7 +358,6 @@ content:
     type: collection
     path: src/content/projects
     filename: "{primary}.md"
-    icon: Briefcase01
     create:
       label: افزودن پروژه جدید
     view:
@@ -507,7 +504,6 @@ content:
     type: collection
     path: src/content/apps
     filename: "{primary}.md"
-    icon: SmartPhone01
     create:
       label: افزودن اپلیکیشن جدید
     view:
@@ -615,7 +611,6 @@ content:
     type: collection
     path: src/content/posts
     filename: "{primary}.md"
-    icon: News01
     i18n:
       scheme: files
       default: fa
@@ -683,7 +678,6 @@ content:
     label: مهارت‌ها و فناوری‌ها
     type: file
     path: src/data/skills.json
-    icon: Code
     fields:
       - name: groups
         type: object
@@ -730,7 +724,6 @@ content:
     label: صفحه درباره من
     type: file
     path: src/data/about.json
-    icon: User
     fields:
       - name: intro
         type: object
@@ -795,7 +788,6 @@ content:
     type: collection
     path: src/content/timeline
     filename: "{primary}.md"
-    icon: Calendar03
     create:
       label: افزودن رویداد جدید
     view:
@@ -856,7 +848,6 @@ content:
     type: collection
     path: src/content/releases
     filename: "{primary}.md"
-    icon: GitBranch
     create:
       label: ثبت نسخه جدید
     view:
@@ -898,7 +889,6 @@ content:
     label: منوی سایت
     type: file
     path: src/data/navigation.json
-    icon: Menu01
     fields:
       - name: items
         type: object
@@ -927,7 +917,6 @@ content:
     label: پابرگ سایت
     type: file
     path: src/data/footer.json
-    icon: LayoutBottom
     fields:
       - name: tagline
         type: object
@@ -974,7 +963,6 @@ content:
     label: تنظیمات سئو و گوگل
     type: file
     path: src/data/seo.json
-    icon: Search01
     fields:
       - name: siteTitle
         type: object
