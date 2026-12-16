@@ -39,11 +39,11 @@ const aboutIntroFirst = aboutData.intro[lang].split(/\n{2,}/)[0];
 <Base lang={lang} path="/">
   <Hero lang={lang} />
 
-  {featuredProjects.length > 0 && (
+  {(featuredProjects.length > 0 || featuredApps.length > 0) && (
     <section class="section" id="projects">
       <div class="container">
         <div class="section-head-row">
-          <SectionHead eyebrow="01 — Portfolio" title={h.sections.projects.title[lang]} subtitle={h.sections.projects.subtitle[lang]} />
+          <SectionHead eyebrow="01 — Portfolio" title="پروژه‌ها" subtitle="مجموعه‌ای از وب‌سایت‌ها، اپلیکیشن‌ها و ابزارهایی که ساخته‌ام." />
           <a class="btn btn--ghost" href={localizePath('/projects/', lang)}>
             {h.viewAll[lang]}
             <Icon name="arrow-left" size={15} />
@@ -53,46 +53,26 @@ const aboutIntroFirst = aboutData.intro[lang].split(/\n{2,}/)[0];
           {featuredProjects.map((p, i) => (
             <ProjectCard project={p} lang={lang} eager={i < 2} />
           ))}
-        </div>
-      </div>
-    </section>
-  
-  
-  )}
-
-  {featuredApps.length > 0 && (
-    <section class="section section-alt" id="apps">
-      <div class="container">
-        <div class="section-head-row">
-          <SectionHead eyebrow="02 — Software" title={h.sections.apps.title[lang]} subtitle={h.sections.apps.subtitle[lang]} />
-          <a class="btn btn--ghost" href={localizePath('/apps/', lang)}>
-            {h.viewAll[lang]}
-            <Icon name="arrow-left" size={15} />
-          </a>
-        </div>
-        <div class="grid grid--cards">
           {featuredApps.map((a, i) => (
             <AppCard app={a} lang={lang} eager={i < 2} />
           ))}
         </div>
       </div>
     </section>
-  
-  
   )}
 
-  <section class="section" id="stack">
+  <section class="section section-alt" id="stack">
     <div class="container">
-      <SectionHead eyebrow="03 — Stack" title={h.sections.stack.title[lang]} subtitle={h.sections.stack.subtitle[lang]} />
+      <SectionHead eyebrow="02 — Stack" title={h.sections.stack.title[lang]} subtitle={h.sections.stack.subtitle[lang]} />
       <TechStack lang={lang} />
     </div>
   </section>
 
-  <section class="section section-alt" id="about">
+  <section class="section" id="about">
     <div class="container">
       <div class="about-preview">
         <div>
-          <SectionHead eyebrow="04 — About" title={h.sections.about.title[lang]} subtitle={h.sections.about.subtitle[lang]} />
+          <SectionHead eyebrow="03 — About" title={h.sections.about.title[lang]} subtitle={h.sections.about.subtitle[lang]} />
           <p class="about-text">{aboutIntroFirst}</p>
           <a class="btn btn--accent" style="margin-block-start:26px;" href={localizePath('/about/', lang)}>
             {t('fa', 'common.learnMore')}
@@ -108,10 +88,10 @@ const aboutIntroFirst = aboutData.intro[lang].split(/\n{2,}/)[0];
   </section>
 
   {timeline.length > 0 && (
-    <section class="section" id="journey">
+    <section class="section section-alt" id="journey">
       <div class="container">
         <div class="section-head-row">
-          <SectionHead eyebrow="05 — Journey" title={h.sections.journey.title[lang]} subtitle={h.sections.journey.subtitle[lang]} />
+          <SectionHead eyebrow="04 — Journey" title={h.sections.journey.title[lang]} subtitle={h.sections.journey.subtitle[lang]} />
           <a class="btn btn--ghost" href={localizePath('/about/', lang)}>
             {h.viewAll[lang]}
             <Icon name="arrow-left" size={15} />
@@ -131,15 +111,13 @@ const aboutIntroFirst = aboutData.intro[lang].split(/\n{2,}/)[0];
         </div>
       </div>
     </section>
-  
-  
   )}
 
   {featuredPosts.length > 0 && (
-    <section class="section section-alt" id="articles">
+    <section class="section" id="articles">
       <div class="container">
         <div class="section-head-row">
-          <SectionHead eyebrow="06 — Journal" title={h.sections.articles.title[lang]} subtitle={h.sections.articles.subtitle[lang]} />
+          <SectionHead eyebrow="05 — Journal" title={h.sections.articles.title[lang]} subtitle={h.sections.articles.subtitle[lang]} />
           <a class="btn btn--ghost" href={localizePath('/blog/', lang)}>
             {h.viewAll[lang]}
             <Icon name="arrow-left" size={15} />
@@ -152,9 +130,7 @@ const aboutIntroFirst = aboutData.intro[lang].split(/\n{2,}/)[0];
         </div>
       </div>
     </section>
-  
   )}
-
 
   <ContactSection lang={lang} />
 </Base>
