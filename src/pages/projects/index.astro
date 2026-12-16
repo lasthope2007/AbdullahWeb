@@ -9,7 +9,7 @@ const lang = 'fa' as const;
 const projects = (await getCollection('projects')).sort(
   (a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order
 );
-const categories = ['all', 'web', 'mobile', 'desktop', 'backend', 'ai', 'tool', 'business'];
+const categories = ['all', 'web', 'software', 'ai', 'tool', 'business'];
 const T = group(lang, 'project');
 ---
 
