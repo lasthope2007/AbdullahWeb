@@ -1,202 +1,1008 @@
 i18n:
   default: fa
   locales:
-    - fa
-    - en
+    - code: fa
+      label: فارسی
+    - code: en
+      label: English
 
 media:
   input: public/images
   output: /images
 
 content:
-  - name: apps
-    label: Apps
+  - name: settings
+    label: تنظیمات اصلی سایت
+    type: file
+    path: src/data/settings.json
+    fields:
+      - name: siteName
+        type: string
+        label: نام سایت
+        required: true
+      - name: ownerName
+        type: object
+        label: نام صاحب سایت
+        fields:
+          - name: fa
+            type: string
+            label: نام فارسی
+          - name: en
+            type: string
+            label: نام انگلیسی
+      - name: role
+        type: object
+        label: عنوان و معرفی کوتاه
+        fields:
+          - name: fa
+            type: string
+            label: عنوان فارسی
+          - name: en
+            type: string
+            label: عنوان انگلیسی
+      - name: email
+        type: string
+        label: ایمیل تماس
+        description: نشانی ایمیلی که در بخش ارتباط با من نمایش داده می‌شود.
+      - name: githubUrl
+        type: string
+        label: نشانی گیت‌هاب
+      - name: siteUrl
+        type: string
+        label: دامنه اصلی سایت
+        description: آدرس کامل سایت همراه با https و بدون اسلش انتهایی.
+      - name: logo
+        type: image
+        label: لوگوی سایت
+      - name: defaultOgImage
+        type: image
+        label: تصویر پیش‌نمایش اشتراک‌گذاری
+      - name: defaultTheme
+        type: string
+        label: پوسته پیش‌فرض
+        description: مقدار مجاز dark یا light است.
+
+  - name: homepage
+    label: صفحه اصلی و بخش معرفی
+    type: file
+    path: src/data/homepage.json
+    fields:
+      - name: hero
+        type: object
+        label: بخش آغازین صفحه
+        fields:
+          - name: badge
+            type: object
+            label: برچسب معرفی
+            fields:
+              - name: fa
+                type: string
+                label: متن فارسی
+              - name: en
+                type: string
+                label: متن انگلیسی
+          - name: title
+            type: object
+            label: عنوان اصلی
+            fields:
+              - name: fa
+                type: string
+                label: عنوان فارسی
+              - name: en
+                type: string
+                label: عنوان انگلیسی
+          - name: accentLine
+            type: object
+            label: جمله شاخص
+            fields:
+              - name: fa
+                type: string
+                label: متن فارسی
+              - name: en
+                type: string
+                label: متن انگلیسی
+          - name: subtitle
+            type: object
+            label: توضیحات معرفی
+            fields:
+              - name: fa
+                type: text
+                label: توضیح فارسی
+              - name: en
+                type: text
+                label: توضیح انگلیسی
+          - name: primaryCta
+            type: object
+            label: دکمه اصلی
+            fields:
+              - name: label
+                type: object
+                label: متن دکمه
+                fields:
+                  - name: fa
+                    type: string
+                    label: فارسی
+                  - name: en
+                    type: string
+                    label: انگلیسی
+              - name: path
+                type: string
+                label: مقصد دکمه
+          - name: secondaryCta
+            type: object
+            label: دکمه دوم
+            fields:
+              - name: label
+                type: object
+                label: متن دکمه
+                fields:
+                  - name: fa
+                    type: string
+                    label: فارسی
+                  - name: en
+                    type: string
+                    label: انگلیسی
+              - name: path
+                type: string
+                label: مقصد دکمه
+      - name: terminalPreview
+        type: object
+        label: پیش‌نمایش ترمینال
+        fields:
+          - name: title
+            type: string
+            label: عنوان ترمینال
+          - name: lines
+            type: object
+            label: خط‌های نمایشی ترمینال
+            list: true
+            fields:
+              - name: cmd
+                type: string
+                label: دستور
+              - name: out
+                type: object
+                label: خروجی دستور
+                fields:
+                  - name: fa
+                    type: string
+                    label: خروجی فارسی
+                  - name: en
+                    type: string
+                    label: خروجی انگلیسی
+      - name: sections
+        type: object
+        label: عنوان و توضیح بخش‌های صفحه
+        fields:
+          - name: projects
+            type: object
+            label: بخش پروژه‌ها
+            fields:
+              - name: title
+                type: object
+                label: عنوان
+                fields:
+                  - name: fa
+                    type: string
+                    label: فارسی
+                  - name: en
+                    type: string
+                    label: انگلیسی
+              - name: subtitle
+                type: object
+                label: توضیح
+                fields:
+                  - name: fa
+                    type: text
+                    label: فارسی
+                  - name: en
+                    type: text
+                    label: انگلیسی
+          - name: apps
+            type: object
+            label: بخش اپلیکیشن‌ها
+            fields:
+              - name: title
+                type: object
+                label: عنوان
+                fields:
+                  - name: fa
+                    type: string
+                    label: فارسی
+                  - name: en
+                    type: string
+                    label: انگلیسی
+              - name: subtitle
+                type: object
+                label: توضیح
+                fields:
+                  - name: fa
+                    type: text
+                    label: فارسی
+                  - name: en
+                    type: text
+                    label: انگلیسی
+          - name: stack
+            type: object
+            label: بخش مهارت‌ها
+            fields:
+              - name: title
+                type: object
+                label: عنوان
+                fields:
+                  - name: fa
+                    type: string
+                    label: فارسی
+                  - name: en
+                    type: string
+                    label: انگلیسی
+              - name: subtitle
+                type: object
+                label: توضیح
+                fields:
+                  - name: fa
+                    type: text
+                    label: فارسی
+                  - name: en
+                    type: text
+                    label: انگلیسی
+          - name: about
+            type: object
+            label: بخش درباره من
+            fields:
+              - name: title
+                type: object
+                label: عنوان
+                fields:
+                  - name: fa
+                    type: string
+                    label: فارسی
+                  - name: en
+                    type: string
+                    label: انگلیسی
+              - name: subtitle
+                type: object
+                label: توضیح
+                fields:
+                  - name: fa
+                    type: text
+                    label: فارسی
+                  - name: en
+                    type: text
+                    label: انگلیسی
+          - name: journey
+            type: object
+            label: بخش مسیر من
+            fields:
+              - name: title
+                type: object
+                label: عنوان
+                fields:
+                  - name: fa
+                    type: string
+                    label: فارسی
+                  - name: en
+                    type: string
+                    label: انگلیسی
+              - name: subtitle
+                type: object
+                label: توضیح
+                fields:
+                  - name: fa
+                    type: text
+                    label: فارسی
+                  - name: en
+                    type: text
+                    label: انگلیسی
+          - name: articles
+            type: object
+            label: بخش یادداشت‌ها
+            fields:
+              - name: title
+                type: object
+                label: عنوان
+                fields:
+                  - name: fa
+                    type: string
+                    label: فارسی
+                  - name: en
+                    type: string
+                    label: انگلیسی
+              - name: subtitle
+                type: object
+                label: توضیح
+                fields:
+                  - name: fa
+                    type: text
+                    label: فارسی
+                  - name: en
+                    type: text
+                    label: انگلیسی
+          - name: contact
+            type: object
+            label: بخش ارتباط
+            fields:
+              - name: title
+                type: object
+                label: عنوان
+                fields:
+                  - name: fa
+                    type: string
+                    label: فارسی
+                  - name: en
+                    type: string
+                    label: انگلیسی
+              - name: subtitle
+                type: object
+                label: توضیح
+                fields:
+                  - name: fa
+                    type: text
+                    label: فارسی
+                  - name: en
+                    type: text
+                    label: انگلیسی
+      - name: viewAll
+        type: object
+        label: متن دکمه مشاهده همه
+        fields:
+          - name: fa
+            type: string
+            label: فارسی
+          - name: en
+            type: string
+            label: انگلیسی
+
+  - name: projects
+    label: مدیریت پروژه‌ها
     type: collection
-    path: src/content/apps
+    path: src/content/projects
     filename: "{primary}.md"
+    create:
+      label: افزودن پروژه جدید
+    view:
+      fields: [title.fa, category, status, year, featured, demo]
+      primary: title.fa
+      sort: [order, year]
+      search: [title.fa, title.en, technologies, category]
+      default:
+        sort: order
+        order: asc
     fields:
       - name: slug
         type: string
-      - name: name
-        type: string
+        label: شناسه آدرس (Slug)
+        description: فقط حروف انگلیسی کوچک، عدد و خط تیره؛ پس از انتشار تغییرش نده.
+        required: true
+        pattern: '^[a-z0-9-]+$'
+      - name: title
+        type: object
+        label: نام پروژه
+        fields:
+          - name: fa
+            type: string
+            label: عنوان فارسی
+          - name: en
+            type: string
+            label: عنوان انگلیسی
       - name: tagline
         type: object
+        label: شعار کوتاه پروژه
         fields:
           - name: fa
             type: string
+            label: فارسی
           - name: en
             type: string
+            label: انگلیسی
       - name: summary
         type: object
+        label: خلاصه پروژه
         fields:
           - name: fa
             type: text
+            label: خلاصه فارسی
           - name: en
             type: text
+            label: خلاصه انگلیسی
+      - name: overview
+        type: object
+        label: معرفی کامل
+        fields:
+          - name: fa
+            type: text
+            label: فارسی
+          - name: en
+            type: text
+            label: انگلیسی
+      - name: problem
+        type: object
+        label: مسئله‌ای که حل می‌کند
+        fields:
+          - name: fa
+            type: text
+            label: فارسی
+          - name: en
+            type: text
+            label: انگلیسی
+      - name: solution
+        type: object
+        label: راه‌حل ارائه‌شده
+        fields:
+          - name: fa
+            type: text
+            label: فارسی
+          - name: en
+            type: text
+            label: انگلیسی
+      - name: features
+        type: object
+        label: امکانات پروژه
+        fields:
+          - name: fa
+            type: string
+            label: امکانات فارسی
+            list: true
+          - name: en
+            type: string
+            label: امکانات انگلیسی
+            list: true
+      - name: architecture
+        type: object
+        label: معماری و توضیحات فنی
+        fields:
+          - name: fa
+            type: text
+            label: فارسی
+          - name: en
+            type: text
+            label: انگلیسی
+      - name: category
+        type: string
+        label: دسته پروژه
+        description: "یکی از این مقادیر را وارد کن: web، mobile، desktop، backend، ai، tool یا business."
+      - name: status
+        type: string
+        label: وضعیت پروژه
+        description: "یکی از این مقادیر: released، in-development، beta، planned یا archived."
+      - name: year
+        type: number
+        label: سال پروژه
+      - name: technologies
+        type: string
+        label: فناوری‌های استفاده‌شده
+        list: true
+      - name: cover
+        type: image
+        label: تصویر اصلی پروژه
+      - name: gallery
+        type: image
+        label: گالری تصاویر پروژه
+        list: true
+      - name: demoUrl
+        type: string
+        label: لینک پیش‌نمایش زنده
+        description: اگر پروژه نسخه نمایشی ندارد خالی بگذار.
+      - name: repoUrl
+        type: string
+        label: لینک مخزن کد
+        description: فقط مخزنی را وارد کن که نمایش عمومی آن مجاز است.
+      - name: featured
+        type: boolean
+        label: نمایش در صفحه اصلی
+      - name: demo
+        type: boolean
+        label: محتوای نمونه است؟
+        description: برای محتوای واقعی خاموش و برای محتوای آزمایشی روشن باشد.
+      - name: order
+        type: number
+        label: ترتیب نمایش
+        description: عدد کمتر یعنی نمایش زودتر.
+
+  - name: apps
+    label: مدیریت اپلیکیشن‌ها
+    type: collection
+    path: src/content/apps
+    filename: "{primary}.md"
+    create:
+      label: افزودن اپلیکیشن جدید
+    view:
+      fields: [name, status, version, featured, demo]
+      primary: name
+      sort: [order, name]
+      search: [name, slug, status, platforms]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: slug
+        type: string
+        label: شناسه آدرس (Slug)
+        required: true
+        pattern: '^[a-z0-9-]+$'
+      - name: name
+        type: string
+        label: نام اپلیکیشن
+        required: true
+      - name: tagline
+        type: object
+        label: شعار کوتاه
+        fields:
+          - name: fa
+            type: string
+            label: فارسی
+          - name: en
+            type: string
+            label: انگلیسی
+      - name: summary
+        type: object
+        label: خلاصه اپلیکیشن
+        fields:
+          - name: fa
+            type: text
+            label: فارسی
+          - name: en
+            type: text
+            label: انگلیسی
       - name: description
         type: object
+        label: توضیحات کامل
         fields:
           - name: fa
             type: text
+            label: فارسی
           - name: en
             type: text
+            label: انگلیسی
       - name: icon
         type: image
+        label: آیکون اپلیکیشن
       - name: screenshots
         type: image
+        label: تصاویر محیط اپلیکیشن
         list: true
       - name: platforms
         type: string
+        label: سیستم‌عامل‌های پشتیبانی‌شده
         list: true
+        description: "مقادیر مجاز: android، ios، windows، macos، linux، web."
       - name: status
         type: string
+        label: وضعیت انتشار
+        description: "مقادیر مجاز: active، beta، coming-soon، archived."
       - name: version
         type: string
+        label: شماره نسخه
       - name: releaseDate
         type: date
+        label: تاریخ انتشار
       - name: fileSize
         type: string
+        label: حجم فایل
       - name: installInstructions
         type: object
+        label: راهنمای نصب
         fields:
           - name: fa
             type: text
+            label: راهنمای فارسی
           - name: en
             type: text
+            label: راهنمای انگلیسی
       - name: downloadUrl
         type: string
+        label: لینک دانلود
+        description: لینک مستقیم فایل در GitHub Releases یا سرویس دانلود معتبر؛ فایل اجرایی را در این مخزن قرار نده.
       - name: sourceUrl
         type: string
+        label: لینک کد منبع
       - name: featured
         type: boolean
+        label: نمایش در صفحه اصلی
       - name: demo
         type: boolean
+        label: محتوای نمونه است؟
       - name: order
         type: number
+        label: ترتیب نمایش
 
   - name: posts
-    label: Posts
+    label: مدیریت مقالات و یادداشت‌ها
     type: collection
     path: src/content/posts
     filename: "{primary}.md"
     i18n:
       scheme: files
       default: fa
-      locales:
-        - fa
-        - en
+      locales: [fa, en]
       path:
         type: folder
         position: collection
         default: explicit
+    create:
+      label: نوشتن مقاله جدید
+    view:
+      fields: [title, date, category, lang, draft, featured]
+      primary: title
+      sort: [date, title]
+      search: [title, description, category, tags]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: slug
         type: string
+        label: شناسه آدرس مقاله
+        required: true
+        pattern: '^[a-z0-9-]+$'
       - name: lang
         type: string
+        label: زبان مقاله
+        description: برای نسخه فارسی fa و برای نسخه انگلیسی en.
       - name: title
         type: string
+        label: عنوان مقاله
+        required: true
       - name: description
         type: text
+        label: خلاصه و توضیحات کوتاه
       - name: date
         type: date
+        label: تاریخ انتشار
+        required: true
+      - name: updated
+        type: date
+        label: تاریخ آخرین ویرایش
       - name: category
         type: string
+        label: دسته‌بندی مقاله
       - name: tags
         type: string
+        label: برچسب‌ها
         list: true
       - name: cover
         type: image
+        label: تصویر شاخص مقاله
       - name: featured
         type: boolean
+        label: مقاله ویژه
       - name: draft
         type: boolean
+        label: پیش‌نویس (منتشر نشود)
       - name: body
         type: rich-text
+        label: متن کامل مقاله
+        description: متن مقاله را اینجا بنویس؛ برای تیتر، لینک، تصویر و کد از ابزارهای ویرایشگر استفاده کن.
 
-  - name: projects
-    label: Projects
+  - name: skills
+    label: مهارت‌ها و فناوری‌ها
+    type: file
+    path: src/data/skills.json
+    fields:
+      - name: groups
+        type: object
+        label: گروه‌های مهارتی
+        list: true
+        fields:
+          - name: key
+            type: string
+            label: شناسه گروه
+          - name: name
+            type: object
+            label: نام گروه
+            fields:
+              - name: fa
+                type: string
+                label: فارسی
+              - name: en
+                type: string
+                label: انگلیسی
+          - name: description
+            type: object
+            label: توضیح گروه
+            fields:
+              - name: fa
+                type: text
+                label: فارسی
+              - name: en
+                type: text
+                label: انگلیسی
+          - name: items
+            type: object
+            label: مهارت‌های این گروه
+            list: true
+            fields:
+              - name: name
+                type: string
+                label: نام فناوری
+              - name: level
+                type: string
+                label: سطح آشنایی
+                description: یکی از مقادیر beginner، familiar یا intermediate؛ فقط سطح واقعی را ثبت کن.
+
+  - name: about
+    label: صفحه درباره من
+    type: file
+    path: src/data/about.json
+    fields:
+      - name: intro
+        type: object
+        label: معرفی کامل
+        fields:
+          - name: fa
+            type: text
+            label: متن فارسی
+          - name: en
+            type: text
+            label: متن انگلیسی
+      - name: philosophy
+        type: object
+        label: اصول و رویکردهای من
+        list: true
+        fields:
+          - name: title
+            type: object
+            label: عنوان
+            fields:
+              - name: fa
+                type: string
+                label: فارسی
+              - name: en
+                type: string
+                label: انگلیسی
+          - name: text
+            type: object
+            label: توضیح
+            fields:
+              - name: fa
+                type: text
+                label: فارسی
+              - name: en
+                type: text
+                label: انگلیسی
+      - name: interests
+        type: object
+        label: علایق و حوزه‌های مورد توجه
+        fields:
+          - name: fa
+            type: string
+            label: فهرست فارسی
+            list: true
+          - name: en
+            type: string
+            label: فهرست انگلیسی
+            list: true
+      - name: currentFocus
+        type: object
+        label: تمرکز فعلی
+        fields:
+          - name: fa
+            type: text
+            label: توضیح فارسی
+          - name: en
+            type: text
+            label: توضیح انگلیسی
+
+  - name: timeline
+    label: مسیر تحصیلی و حرفه‌ای
     type: collection
-    path: src/content/projects
+    path: src/content/timeline
     filename: "{primary}.md"
+    create:
+      label: افزودن رویداد جدید
+    view:
+      fields: [title.fa, when, type, order, demo]
+      primary: title.fa
+      sort: [order, when]
+      search: [title.fa, title.en, description.fa, description.en, type]
+      default:
+        sort: order
+        order: asc
     fields:
       - name: slug
         type: string
+        label: شناسه آدرس
+        required: true
+        pattern: '^[a-z0-9-]+$'
+      - name: when
+        type: string
+        label: زمان یا بازه زمانی
+        description: مانند ۱۴۰۴ یا 2025 – اکنون؛ متن دقیقاً همان‌طور نمایش داده می‌شود.
+        required: true
       - name: title
         type: object
+        label: عنوان رویداد
         fields:
           - name: fa
             type: string
+            label: فارسی
           - name: en
             type: string
-      - name: tagline
+            label: انگلیسی
+      - name: description
         type: object
-        fields:
-          - name: fa
-            type: string
-          - name: en
-            type: string
-      - name: summary
-        type: object
+        label: توضیحات رویداد
         fields:
           - name: fa
             type: text
+            label: فارسی
           - name: en
             type: text
-      - name: overview
-        type: object
-        fields:
-          - name: fa
-            type: text
-          - name: en
-            type: text
-      - name: problem
-        type: object
-        fields:
-          - name: fa
-            type: text
-          - name: en
-            type: text
-      - name: solution
-        type: object
-        fields:
-          - name: fa
-            type: text
-          - name: en
-            type: text
-      - name: features
-        type: object
-        fields:
-          - name: fa
-            type: string
-            list: true
-          - name: en
-            type: string
-            list: true
-      - name: architecture
-        type: object
-        fields:
-          - name: fa
-            type: text
-          - name: en
-            type: text
-      - name: category
+            label: انگلیسی
+      - name: type
         type: string
-      - name: status
+        label: نوع رویداد
+        description: "مقادیر مجاز: education، work، learning، milestone، open-source."
+      - name: url
         type: string
-      - name: year
-        type: number
-      - name: technologies
-        type: string
-        list: true
-      - name: cover
-        type: image
-      - name: gallery
-        type: image
-        list: true
-      - name: featured
-        type: boolean
-      - name: demo
-        type: boolean
+        label: لینک مرتبط
       - name: order
         type: number
+        label: ترتیب نمایش
+      - name: demo
+        type: boolean
+        label: محتوای نمونه است؟
+
+  - name: releases
+    label: تاریخچه نسخه اپلیکیشن‌ها
+    type: collection
+    path: src/content/releases
+    filename: "{primary}.md"
+    create:
+      label: ثبت نسخه جدید
+    view:
+      fields: [app, version, date, demo]
+      primary: version
+      sort: [date, version]
+      search: [app, version, notes]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: slug
+        type: string
+        label: شناسه آدرس نسخه
+        required: true
+        pattern: '^[a-z0-9-]+$'
+      - name: app
+        type: string
+        label: شناسه اپلیکیشن
+        description: باید دقیقاً با slug اپلیکیشن در بخش اپلیکیشن‌ها یکسان باشد.
+        required: true
+      - name: version
+        type: string
+        label: شماره نسخه
+        required: true
+      - name: date
+        type: date
+        label: تاریخ انتشار
+        required: true
+      - name: notes
+        type: string
+        label: فهرست تغییرات این نسخه
+        list: true
+      - name: demo
+        type: boolean
+        label: محتوای نمونه است؟
+
+  - name: navigation
+    label: منوی سایت
+    type: file
+    path: src/data/navigation.json
+    fields:
+      - name: items
+        type: object
+        label: لینک‌های منو
+        list: true
+        fields:
+          - name: key
+            type: string
+            label: شناسه داخلی
+          - name: path
+            type: string
+            label: مسیر یا لینک
+            description: برای صفحه داخلی از مسیرهایی مثل /about/ و برای بخش صفحه اصلی از /#contact استفاده کن.
+          - name: label
+            type: object
+            label: عنوان لینک
+            fields:
+              - name: fa
+                type: string
+                label: فارسی
+              - name: en
+                type: string
+                label: انگلیسی
+
+  - name: footer
+    label: پابرگ سایت
+    type: file
+    path: src/data/footer.json
+    fields:
+      - name: tagline
+        type: object
+        label: متن معرفی کوتاه
+        fields:
+          - name: fa
+            type: text
+            label: فارسی
+          - name: en
+            type: text
+            label: انگلیسی
+      - name: copyright
+        type: object
+        label: متن حق نشر
+        fields:
+          - name: fa
+            type: text
+            label: فارسی
+          - name: en
+            type: text
+            label: انگلیسی
+      - name: demoNotice
+        type: object
+        label: پیام محتوای نمونه
+        fields:
+          - name: fa
+            type: text
+            label: فارسی
+          - name: en
+            type: text
+            label: انگلیسی
+      - name: builtWith
+        type: object
+        label: متن ساخته‌شده با
+        fields:
+          - name: fa
+            type: string
+            label: فارسی
+          - name: en
+            type: string
+            label: انگلیسی
+
+  - name: seo
+    label: تنظیمات سئو و گوگل
+    type: file
+    path: src/data/seo.json
+    fields:
+      - name: siteTitle
+        type: object
+        label: عنوان پیش‌فرض صفحات
+        fields:
+          - name: fa
+            type: string
+            label: عنوان فارسی
+          - name: en
+            type: string
+            label: عنوان انگلیسی
+      - name: siteDescription
+        type: object
+        label: توضیحات پیش‌فرض سایت
+        fields:
+          - name: fa
+            type: text
+            label: توضیح فارسی
+          - name: en
+            type: text
+            label: توضیح انگلیسی
+      - name: keywords
+        type: object
+        label: کلیدواژه‌های سایت
+        fields:
+          - name: fa
+            type: string
+            label: کلیدواژه‌های فارسی
+            list: true
+          - name: en
+            type: string
+            label: کلیدواژه‌های انگلیسی
+            list: true
+      - name: ogImage
+        type: image
+        label: تصویر اشتراک‌گذاری شبکه‌های اجتماعی
+      - name: author
+        type: string
+        label: نام نویسنده و صاحب سایت
+
+settings:
+  content:
+    merge: true
