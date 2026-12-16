@@ -114,7 +114,11 @@
   if (menuToggle) menuToggle.addEventListener('click', openMenu);
   menu &&
     menu.addEventListener('click', function (e) {
-      if (e.target.closest('[data-menu-close]') || e.target.closest('[data-menu-link]')) closeMenu();
+      if (
+        e.target.closest('[data-menu-close]') ||
+        e.target.closest('[data-menu-link]') ||
+        e.target.closest('[data-mobile-action]')
+      ) closeMenu();
     });
 
   /* ---------- Command palette events ---------- */
