@@ -460,11 +460,11 @@ content:
       - name: category
         type: string
         label: دسته پروژه
-        description: یکی از این مقادیر را وارد کن: web، mobile، desktop، backend، ai، tool یا business.
+        description: "یکی از این مقادیر را وارد کن: web، mobile، desktop، backend، ai، tool یا business."
       - name: status
         type: string
         label: وضعیت پروژه
-        description: یکی از این مقادیر: released، in-development، beta، planned یا archived.
+        description: "یکی از این مقادیر: released، in-development، beta، planned یا archived."
       - name: year
         type: number
         label: سال پروژه
@@ -565,11 +565,11 @@ content:
         type: string
         label: سیستم‌عامل‌های پشتیبانی‌شده
         list: true
-        description: مقادیر مجاز: android، ios، windows، macos، linux، web.
+        description: "مقادیر مجاز: android، ios، windows، macos، linux، web."
       - name: status
         type: string
         label: وضعیت انتشار
-        description: مقادیر مجاز: active، beta، coming-soon، archived.
+        description: "مقادیر مجاز: active، beta، coming-soon، archived."
       - name: version
         type: string
         label: شماره نسخه
@@ -832,7 +832,7 @@ content:
       - name: type
         type: string
         label: نوع رویداد
-        description: مقادیر مجاز: education، work، learning، milestone، open-source.
+        description: "مقادیر مجاز: education، work، learning، milestone، open-source."
       - name: url
         type: string
         label: لینک مرتبط
