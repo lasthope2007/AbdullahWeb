@@ -590,7 +590,6 @@ content:
       - name: platforms
         type: select
         label: سیستم‌عامل‌های پشتیبانی‌شده
-        list: true
         options:
           values: [android, ios, windows, macos, linux, web]
           multiple: true
