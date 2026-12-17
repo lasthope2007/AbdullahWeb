@@ -52,14 +52,24 @@ function checkField(field, ctx) {
   if (!FIELD_TYPES.has(field.type)) {
     errors.push(`${ctx}:${field.name}: unknown field type "${field.type}"`);
   }
-  if (field.type === 'select' && field.options) {
-    const opts = Array.isArray(field.options) ? field.options : null;
-    if (!opts) {
-      errors.push(`${ctx}:${field.name}: select options must be a list`);
+  if (field.type === 'select') {
+    const rawOptions = field.options;
+    const opts = Array.isArray(rawOptions)
+      ? rawOptions
+      : Array.isArray(rawOptions?.values)
+        ? rawOptions.values
+        : null;
+    if (!opts || opts.length === 0) {
+      errors.push(`${ctx}:${field.name}: select options.values must be a non-empty list`);
     } else {
-      for (const o of opts) {
-        if (typeof o !== 'object' || !('value' in o)) {
-          errors.push(`${ctx}:${field.name}: each select option needs a "value" (and a "label")`);
+      for (const option of opts) {
+        const valid = typeof option === 'string' || (
+          option &&
+          typeof option === 'object' &&
+          (typeof option.value === 'string' || typeof option.name === 'string')
+        );
+        if (!valid) {
+          errors.push(`${ctx}:${field.name}: each select option must be a string or an object with value/name`);
           break;
         }
       }
