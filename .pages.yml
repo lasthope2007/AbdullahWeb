@@ -458,13 +458,28 @@ content:
             type: text
             label: انگلیسی
       - name: category
-        type: string
+        type: select
         label: دسته پروژه
-        description: "یکی از این مقادیر را وارد کن: web، software، ai، tool یا business."
+        required: true
+        default: web
+        options:
+          values:
+            - { value: web, label: وب‌سایت و وب‌اپلیکیشن }
+            - { value: software, label: نرم‌افزار و اپلیکیشن }
+            - { value: ai, label: هوش مصنوعی و داده }
+            - { value: tool, label: ابزار و کتابخانه }
+            - { value: business, label: محصول و کسب‌وکار }
       - name: status
-        type: string
+        type: select
         label: وضعیت پروژه
-        description: "یکی از این مقادیر: released، in-development، beta، planned یا archived."
+        default: in-development
+        options:
+          values:
+            - { value: released, label: منتشر شده }
+            - { value: in-development, label: در حال توسعه }
+            - { value: beta, label: نسخه آزمایشی }
+            - { value: planned, label: برنامه‌ریزی شده }
+            - { value: archived, label: بایگانی شده }
       - name: year
         type: number
         label: سال پروژه
@@ -562,18 +577,33 @@ content:
         label: تصاویر محیط اپلیکیشن
         list: true
       - name: category
-        type: string
+        type: select
         label: دسته‌بندی اصلی
-        description: "یکی از این مقادیر را وارد کن: web، software، ai، tool یا business."
+        default: software
+        options:
+          values:
+            - { value: web, label: وب‌سایت و وب‌اپلیکیشن }
+            - { value: software, label: نرم‌افزار و اپلیکیشن }
+            - { value: ai, label: هوش مصنوعی و داده }
+            - { value: tool, label: ابزار و کتابخانه }
+            - { value: business, label: محصول و کسب‌وکار }
       - name: platforms
-        type: string
+        type: select
         label: سیستم‌عامل‌های پشتیبانی‌شده
         list: true
-        description: "مقادیر مجاز: android، ios، windows، macos، linux، web."
+        options:
+          values: [android, ios, windows, macos, linux, web]
+          multiple: true
       - name: status
-        type: string
+        type: select
         label: وضعیت انتشار
-        description: "مقادیر مجاز: active، beta، coming-soon، archived."
+        default: active
+        options:
+          values:
+            - { value: active, label: فعال }
+            - { value: beta, label: نسخه آزمایشی }
+            - { value: coming-soon, label: به‌زودی }
+            - { value: archived, label: بایگانی شده }
       - name: version
         type: string
         label: شماره نسخه
