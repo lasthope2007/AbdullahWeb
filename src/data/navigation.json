@@ -25,10 +25,34 @@
       }
     },
     {
+      "key": "skills",
+      "path": "/#stack",
+      "label": {
+        "fa": "مهارت‌ها",
+        "en": "Skills"
+      }
+    },
+    {
+      "key": "journey",
+      "path": "/#journey",
+      "label": {
+        "fa": "مسیر من",
+        "en": "My Journey"
+      }
+    },
+    {
+      "key": "articles",
+      "path": "/#articles",
+      "label": {
+        "fa": "مقالات",
+        "en": "Articles"
+      }
+    },
+    {
       "key": "contact",
       "path": "/#contact",
       "label": {
-        "fa": "ارتباط",
+        "fa": "ارتباط با من",
         "en": "Contact"
       }
     }
