@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import Icon from '../../components/Icon.astro'
+import Tags from '../../components/Tags.astro'
+import Cover from '../../components/Cover.astro'
+import { href, portfolio, format, home } from '../../lib/site'
+import type { CollectionEntry } from 'astro:content'
+export async function getStaticPaths() {
+  const { projects } = await portfolio()
+  return projects.map(({ data: p }) => ({ params: { slug: p.slug }, props: { p } }))
+}
+interface Props {
+  p: CollectionEntry<'projects'>['data']
+}
+const { p } = Astro.props
+---
+
+<Layout title={p.title} description={p.summary} cover={p.cover}>
+  <article class="reading wrap">
+    <a class="inline" href={href('#projects')}>
+      <Icon name="right" />
+      {home.projects.label}
+    </a>
+    <h1>{p.title}</h1>
+    <small>
+      {[p.category, p.status, p.start && format(p.start), p.end && format(p.end)]
+        .filter(Boolean)
+        .join(' · ')}
+    </small>
+    <p>{p.summary}</p>
+    <Cover project={p} />
+    <p class="prose">{p.description}</p>
+    <Tags items={p.technologies} />
+    {p.gallery.map((item) => (
+      <img loading="lazy" src={href(item.image)} alt={item.alt} />
+    ))}
+    <div class="buttons">
+      {p.live && (
+        <a class="btn primary" href={href(p.live)}>
+          مشاهده سایت <Icon name="open" />
+        </a>
+      )}
+      {p.github && (
+        <a class="btn" href={href(p.github)}>
+          <Icon name="github" />
+          مخزن گیت‌هاب
+        </a>
+      )}
+    </div>
+  </article>
+</Layout>

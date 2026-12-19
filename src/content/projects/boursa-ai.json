@@ -1,0 +1,19 @@
+{
+  "slug": "boursa-ai",
+  "title": "بورسا",
+  "category": "وب",
+  "summary": "فضایی فارسی برای بررسی روند بازار سرمایه و مقایسهٔ نمادها.",
+  "description": "در بورسا، داده‌های بازار، نمودارها و نتیجهٔ تحلیل تکنیکال در یک داشبورد راست‌به‌چپ کنار هم قرار می‌گیرند. هدف پروژه، روشن کردن دلیل هر تحلیل است. این برنامه برای بررسی داده‌ها طراحی شده و امکان اجرای سفارش ندارد.",
+  "technologies": [
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL"
+  ],
+  "cover": "",
+  "alt": "",
+  "gallery": [],
+  "github": "https://github.com/lasthope2007/boursa-ai",
+  "featured": true,
+  "order": 1,
+  "visible": true
+}

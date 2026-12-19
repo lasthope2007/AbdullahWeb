@@ -1,0 +1,166 @@
+---
+import '@fontsource-variable/vazirmatn'
+import '../styles/site.css'
+import { site, profile, home, href, portfolio, fa } from '../lib/site'
+import Icon from '../components/Icon.astro'
+import Social from '../components/Social.astro'
+interface Props {
+  title?: string
+  description?: string
+  cover?: string
+  article?: boolean
+}
+const { title, description = site.description, cover, article } = Astro.props
+const { nav } = await portfolio()
+const fullTitle = title ? title + ' | ' + profile.name : site.title
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const image = new URL(href(cover || site.share || site.ocean), Astro.site)
+const person = {
+  '@type': 'Person',
+  name: profile.name,
+  url: new URL(href(''), Astro.site),
+  sameAs: profile.social?.map((s) => s.url),
+}
+const structured = article
+  ? { '@type': 'BlogPosting', headline: title, description, image, author: person, url: canonical }
+  : person
+const accent = /^#[0-9a-f]{6}$/i.test(site.accent) ? site.accent : '#47deed'
+---
+
+<!doctype html>
+<html lang="fa" dir="rtl" style={'--accent:' + accent}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={href('/favicon.ico')} sizes="any" />
+    <link rel="icon" href={href('/favicon-32x32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+    <meta name="theme-color" content="#030d1c" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:image" content={image} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({ '@context': 'https://schema.org', ...structured }).replace(
+        /</g,
+        '\\u003c',
+      )}
+    />
+  </head>
+  <body id="top" class:list={{ detail: !!title }}>
+    <a class="skip" href="#main">
+      رفتن به محتوای اصلی
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a
+          class="logo"
+          style={{ '--mark': 'url(' + JSON.stringify(href(site.logo)) + ')' }}
+          href={href('#home')}
+          aria-label={profile.name}
+        >
+          <img src={href(site.logo)} alt={profile.name} width="70" height="70" />
+        </a>
+        <button id="toggle" aria-label="فهرست" aria-controls="nav" aria-expanded="false">
+          <Icon name="menu" size={27} />
+          <Icon name="close" size={27} />
+        </button>
+        <nav id="nav" aria-label="فهرست اصلی">
+          <a href={href('#home')} aria-current={!title ? 'location' : undefined}>
+            {home.home}
+          </a>
+          {nav
+            .filter((s) => s !== 'contact')
+            .map((s) => (
+              <a href={href('#' + s)}>{home[s].label}</a>
+            ))}
+        </nav>
+        {nav.includes('contact') ? (
+          <a class="connect btn" href={href('#contact')}>
+            {home.contact.label}
+            <Icon name="plane" size={18} />
+          </a>
+        ) : (
+          <span />
+        )}
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <div class="row">
+        <a
+          class="logo"
+          style={{ '--mark': 'url(' + JSON.stringify(href(site.logo)) + ')' }}
+          href={href('#home')}
+        >
+          <img src={href(site.logo)} alt={profile.name} height="64" width="64" />
+        </a>
+        <p>{site.footer}</p>
+        <a class="top" href="#top" aria-label="بازگشت به بالا">
+          <Icon name="up" />
+        </a>
+      </div>
+      <div class="row footnav">
+        {nav.map((s) => (
+          <a href={href('#' + s)}>{home[s].label}</a>
+        ))}
+      </div>
+      <div class="row small">
+        <span>
+          © {fa(new Date().getFullYear())} {profile.name}
+        </span>
+        <Social />
+      </div>
+    </footer>
+    <script>
+      const header = document.querySelector('header')!
+      const toggle = document.querySelector<HTMLButtonElement>('#toggle')!
+      const links = [...header.querySelectorAll<HTMLAnchorElement>('a:not(.logo)')]
+      function menu(open: boolean) {
+        toggle.setAttribute('aria-expanded', String(open))
+        header.classList.toggle('open', open)
+      }
+      toggle.onclick = () => menu(!header.classList.contains('open'))
+      document.addEventListener('click', (e) => {
+        if (!toggle.contains(e.target as Node)) menu(false)
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && header.classList.contains('open')) {
+          menu(false)
+          toggle.focus()
+        }
+      })
+      header.addEventListener('focusout', (e) => {
+        if (!header.contains(e.relatedTarget as Node)) menu(false)
+      })
+      function track() {
+        header.classList.toggle('solid', window.scrollY > 35)
+        if (!document.querySelector('#home')) return
+        const current = links
+          .filter(
+            (a) =>
+              (document.querySelector(a.hash)?.getBoundingClientRect().top ?? Infinity) <=
+              innerHeight * 0.35,
+          )
+          .pop()
+        for (const a of links)
+          if (a === current) a.setAttribute('aria-current', 'location')
+          else a.removeAttribute('aria-current')
+      }
+      track()
+      window.addEventListener('scroll', track, { passive: true })
+    </script>
+  </body>
+</html>

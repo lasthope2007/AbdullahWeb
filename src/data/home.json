@@ -1,0 +1,53 @@
+{
+  "home": "خانه",
+  "greeting": "سلام، من",
+  "headline": "",
+  "subtitle": "",
+  "intro": "دانشجوی مهندسی کامپیوترم و برای وب و موبایل نرم‌افزار می‌سازم. اینجا از پروژه‌هایم و چیزهایی که در مسیر ساختشان یاد می‌گیرم می‌نویسم.",
+  "primary": "مشاهده پروژه‌ها",
+  "primaryUrl": "#projects",
+  "secondary": "بیشتر درباره من",
+  "secondaryUrl": "#about",
+  "about": {
+    "label": "درباره من",
+    "title": "درباره من",
+    "visible": true,
+    "description": ""
+  },
+  "projects": {
+    "label": "پروژه‌ها",
+    "title": "پروژه‌های منتخب",
+    "visible": true,
+    "description": ""
+  },
+  "skills": {
+    "label": "مهارت‌ها",
+    "title": "مهارت‌ها و ابزارها",
+    "visible": true,
+    "description": ""
+  },
+  "experience": {
+    "label": "تجربه‌ها",
+    "title": "تجربه‌ها",
+    "visible": false,
+    "description": ""
+  },
+  "posts": {
+    "label": "نوشته‌ها",
+    "title": "یادداشت‌های فنی",
+    "visible": true,
+    "description": ""
+  },
+  "achievements": {
+    "label": "دستاوردها",
+    "title": "دستاوردها",
+    "visible": false,
+    "description": ""
+  },
+  "contact": {
+    "label": "ارتباط با من",
+    "title": "در تماس باشیم",
+    "visible": true,
+    "description": "برای گفت‌وگو دربارهٔ پروژه‌ها یا همکاری، به من ایمیل بزنید."
+  }
+}

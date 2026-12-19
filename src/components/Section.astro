@@ -1,0 +1,14 @@
+---
+import { home, type Section } from '../lib/site'
+interface Props {
+  id: Section
+}
+const { id } = Astro.props
+const { title, description } = home[id]
+---
+
+<section class="section wrap" id={id} aria-labelledby={id + '-title'}>
+  <h2 id={id + '-title'}>{title}</h2>
+  {description && <p class="lead">{description}</p>}
+  <slot />
+</section>

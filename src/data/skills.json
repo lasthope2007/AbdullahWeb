@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "title": "زبان‌ها",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Dart"
+      ]
+    },
+    {
+      "title": "وب و رابط کاربری",
+      "items": [
+        "Next.js",
+        "Astro",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "title": "موبایل",
+      "items": [
+        "Flutter",
+        "Android"
+      ]
+    },
+    {
+      "title": "داده و ابزارها",
+      "items": [
+        "PostgreSQL",
+        "Prisma",
+        "Git",
+        "GitHub Actions"
+      ]
+    }
+  ]
+}

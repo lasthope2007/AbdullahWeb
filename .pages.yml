@@ -1,0 +1,227 @@
+media:
+  - name: uploads
+    label: کتابخانه تصاویر
+    input: public/assets/uploads
+    output: /assets/uploads
+  - name: brand
+    label: نشان‌ها
+    input: public/assets/brand
+    output: /assets/brand
+settings:
+  content:
+    merge: true
+components:
+  section:
+    type: object
+    required: true
+    fields:
+      - {name: visible, label: نمایش بخش, type: boolean, default: true}
+      - {name: label, label: متن فهرست, type: string, required: true}
+      - {name: title, label: عنوان بخش, type: string, required: true}
+      - {name: description, label: معرفی کوتاه, type: text}
+  mediaImage:
+    type: image
+    options: {media: uploads}
+  slug:
+    type: string
+    label: نامک
+    required: true
+    pattern:
+      regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+      message: از حروف کوچک انگلیسی و عدد با خط تیره بین کلمات استفاده کنید.
+  url:
+    type: string
+    pattern:
+      regex: '^https?://[^\s]+$'
+      message: نشانی کامل سایت را با پروتکل وارد کنید.
+  tech:
+    label: فناوری‌ها
+    type: string
+    list: true
+  visible:
+    label: نمایش در سایت
+    type: boolean
+    default: true
+  featured:
+    label: نمایش در ابتدای فهرست
+    type: boolean
+    default: false
+content:
+  - name: basics
+    label: اطلاعات اصلی سایت
+    type: group
+    items:
+      - name: profile
+        type: file
+        label: درباره من و راه‌های ارتباط
+        path: src/data/profile.json
+        fields:
+          - {name: name, label: نام و نام خانوادگی, type: string, required: true}
+          - {name: role, label: عنوان حرفه‌ای, type: string, required: true}
+          - {name: photo, label: تصویر شخصی, component: mediaImage}
+          - {name: location, label: محل زندگی, type: string}
+          - {name: bio, label: بندهای زندگی‌نامه, type: text, list: true}
+          - {name: focus, label: تمرکز فعلی, type: string}
+          - {name: interests, label: علایق حرفه‌ای, type: string}
+          - {name: learning, label: موضوعات در حال یادگیری, type: string}
+          - name: email
+            label: ایمیل
+            type: string
+            pattern: {regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$', message: نشانی ایمیل معتبر وارد کنید.}
+          - name: social
+            label: شبکه‌های اجتماعی
+            type: object
+            list: true
+            fields:
+              - {name: label, label: نام شبکه, type: string, required: true}
+              - {name: url, label: نشانی, component: url, required: true}
+              - name: icon
+                label: نماد
+                type: select
+                default: link
+                options:
+                  values:
+                    - {value: github, label: گیت‌هاب}
+                    - {value: linkedin, label: لینکدین}
+                    - {value: instagram, label: اینستاگرام}
+                    - {value: link, label: پیوند}
+      - name: site
+        label: تنظیمات ظاهری و سئو
+        type: file
+        path: src/data/site.json
+        fields:
+          - {name: title, type: string, label: عنوان سایت, required: true}
+          - {name: description, type: text, label: توضیح نتایج جست‌وجو, required: true}
+          - {name: share, component: mediaImage, label: تصویر اشتراک‌گذاری}
+          - {name: logo, type: image, label: نشان روشن, required: true, options: {media: brand}}
+          - {name: ocean, component: mediaImage, label: تصویر اصلی, required: true}
+          - name: accent
+            type: select
+            label: رنگ تأکیدی
+            required: true
+            options:
+              values:
+                - {value: '#47deed', label: فیروزه‌ای}
+                - {value: '#74c7ff', label: آبی آسمانی}
+                - {value: '#89f2ce', label: سبز دریایی}
+          - {name: footer, type: text, label: توضیح پابرگ}
+  - name: home
+    type: file
+    path: src/data/home.json
+    label: صفحه اصلی و فهرست
+    fields:
+      - {name: home, type: string, label: نام خانه در فهرست, required: true}
+      - {name: greeting, type: string, label: خوشامد کوتاه}
+      - {name: headline, type: string, label: تیتر اصلی, description: در صورت خالی بودن از نام استفاده می‌شود.}
+      - {name: subtitle, type: string, label: زیرعنوان, description: در صورت خالی بودن از عنوان حرفه‌ای استفاده می‌شود.}
+      - {name: intro, type: text, label: معرفی, required: true}
+      - {name: primary, type: string, label: متن دکمهٔ اول, required: true}
+      - {name: primaryUrl, type: string, label: مقصد دکمهٔ اول, description: 'مثلاً ‎#projects یا نشانی کامل سایت'}
+      - {name: secondary, type: string, label: متن دکمهٔ دوم, required: true}
+      - {name: secondaryUrl, type: string, label: مقصد دکمهٔ دوم, description: 'مثلاً ‎#about یا نشانی کامل سایت'}
+      - {name: about, component: section, label: درباره من}
+      - {name: projects, component: section, label: پروژه‌ها}
+      - {name: skills, component: section, label: مهارت‌ها}
+      - {name: experience, component: section, label: تجربه‌ها}
+      - {name: posts, component: section, label: نوشته‌ها}
+      - {name: achievements, component: section, label: دستاوردها}
+      - {name: contact, component: section, label: ارتباط با من}
+  - name: projects
+    type: collection
+    label: پروژه‌ها
+    path: src/content/projects
+    filename: '{fields.slug}.json'
+    format: json
+    subfolders: false
+    view: {fields: [title, category, visible, order], primary: title}
+    fields:
+      - {name: title, type: string, label: نام پروژه, required: true}
+      - {name: slug, component: slug}
+      - {name: summary, type: text, label: معرفی کوتاه, required: true}
+      - {name: description, type: text, label: شرح کامل, required: true}
+      - {name: category, type: string, label: دسته, required: true}
+      - {name: cover, component: mediaImage, label: تصویر جلد}
+      - {name: alt, type: string, label: شرح تصویر جلد}
+      - name: gallery
+        label: گالری
+        type: object
+        list: true
+        fields:
+          - {name: image, component: mediaImage, label: تصویر, required: true}
+          - {name: alt, type: string, label: متن جایگزین, required: true}
+      - {name: technologies, component: tech}
+      - {name: status, type: string, label: وضعیت پروژه}
+      - {name: start, type: date, label: آغاز}
+      - {name: end, type: date, label: پایان}
+      - {name: live, component: url, label: نشانی نمایش زنده}
+      - {name: github, component: url, label: نشانی مخزن}
+      - {name: featured, component: featured}
+      - {name: visible, component: visible}
+      - {name: order, type: number, label: ترتیب نمایش, default: 100}
+  - name: skills
+    type: file
+    label: مهارت‌ها
+    path: src/data/skills.json
+    fields:
+      - name: groups
+        type: object
+        list: true
+        label: گروه‌های مهارت به ترتیب نمایش
+        fields:
+          - {name: title, type: string, label: عنوان گروه, required: true}
+          - {name: items, type: string, label: مهارت‌ها به ترتیب نمایش, list: true}
+  - name: experience
+    type: collection
+    label: سوابق و تجربیات
+    path: src/content/experience
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    subfolders: false
+    view: {primary: organization, fields: [organization, position, start, visible]}
+    fields:
+      - {name: organization, type: string, label: سازمان, required: true}
+      - {name: position, type: string, label: سمت, required: true}
+      - {name: description, type: text, label: شرح فعالیت, required: true}
+      - {name: start, type: date, label: آغاز, required: true}
+      - {name: end, type: date, label: پایان}
+      - {name: current, type: boolean, label: ادامه دارد, default: false}
+      - {name: technologies, component: tech}
+      - {name: visible, component: visible}
+  - name: posts
+    type: collection
+    label: وبلاگ و مقالات
+    path: src/content/posts
+    filename: '{fields.slug}.md'
+    subfolders: false
+    view: {primary: title, fields: [title, category, date, draft]}
+    fields:
+      - {name: title, type: string, label: عنوان, required: true}
+      - {name: slug, component: slug}
+      - {name: summary, type: text, label: خلاصه, required: true}
+      - {name: category, type: string, label: دسته, required: true}
+      - {name: cover, component: mediaImage, label: تصویر جلد}
+      - {name: alt, type: string, label: شرح تصویر جلد}
+      - {name: date, type: date, label: تاریخ انتشار, required: true}
+      - {name: updated, type: date, label: آخرین ویرایش}
+      - {name: tags, type: string, label: برچسب‌ها, list: true}
+      - {name: minutes, type: number, label: زمان مطالعه به دقیقه, description: برای محاسبهٔ خودکار خالی بگذارید.}
+      - {name: seo, type: text, label: توضیح جست‌وجو}
+      - {name: featured, component: featured}
+      - {name: draft, type: boolean, label: پیش‌نویس, default: true}
+      - {name: body, type: rich-text, label: متن نوشته, required: true, options: {media: uploads}}
+  - name: achievements
+    type: collection
+    label: دستاوردها
+    path: src/content/achievements
+    format: json
+    filename: '{primary}.json'
+    subfolders: false
+    fields:
+      - {name: title, type: string, label: عنوان, required: true}
+      - {name: description, type: text, label: توضیح, required: true}
+      - {name: date, type: date, label: تاریخ, required: true}
+      - {name: category, type: string, label: دسته, required: true}
+      - {name: cover, component: mediaImage, label: تصویر}
+      - {name: alt, type: string, label: توضیح تصویر}
+      - {name: certificate, component: url, label: پیوند گواهی}
+      - {name: visible, component: visible}

@@ -1,0 +1,19 @@
+{
+  "slug": "karate-scoreboard",
+  "title": "امتیازشمار کاراته",
+  "category": "موبایل",
+  "summary": "ثبت امتیاز، زمان و جریمه‌های مسابقهٔ کومیته در اندروید.",
+  "description": "در Z-Score هر ورزشکار پنل امتیاز جداگانه دارد. داور می‌تواند زمان مبارزه را متوقف کند، آخرین تغییر را برگرداند و نتیجه را در تاریخچهٔ مسابقات نگه دارد.",
+  "technologies": [
+    "Flutter",
+    "Dart",
+    "Android"
+  ],
+  "cover": "/assets/uploads/z-score-banner.webp",
+  "alt": "نمای برنامهٔ امتیازشمار کاراته",
+  "gallery": [],
+  "github": "https://github.com/lasthope2007/karate-scoreboard",
+  "featured": true,
+  "order": 2,
+  "visible": true
+}

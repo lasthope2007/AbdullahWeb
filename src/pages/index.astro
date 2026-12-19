@@ -1,0 +1,182 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Hero from '../components/Hero.astro'
+import Section from '../components/Section.astro'
+import Icon from '../components/Icon.astro'
+import Tags from '../components/Tags.astro'
+import Cover from '../components/Cover.astro'
+import { profile, portfolio, href, groups, socials, format, minutes } from '../lib/site'
+const { nav, projects, posts, experience, achievements } = await portfolio()
+const categories = [...new Set(projects.map((p) => p.data.category))]
+---
+
+<Layout>
+  <Hero />
+  {nav.includes('about') && (
+    <Section id="about">
+      <div class="bio">
+        <div>
+          {profile.photo && (
+            <img
+              class="portrait"
+              loading="lazy"
+              width="108"
+              height="108"
+              alt={profile.name}
+              src={href(profile.photo)}
+            />
+          )}
+          {profile.bio.map((p: string) => (
+            <p>{p}</p>
+          ))}
+        </div>
+        <dl>
+          {[
+            ['محل زندگی', profile.location],
+            ['تمرکز فعلی', profile.focus],
+            ['علایق حرفه‌ای', profile.interests],
+            ['در حال یادگیری', profile.learning],
+          ].map(
+            ([label, value]) =>
+              value && (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ),
+          )}
+        </dl>
+      </div>
+    </Section>
+  )}
+  {nav.includes('projects') && (
+    <Section id="projects">
+      {categories.length > 1 && (
+        <div class="filters" role="group" aria-label="دسته‌بندی پروژه‌ها">
+          {['', ...categories].map((c) => (
+            <button aria-pressed={String(c === '') as 'true' | 'false'} data-filter={c}>
+              {c || 'همه'}
+            </button>
+          ))}
+        </div>
+      )}
+      <div class="grid" aria-live="polite">
+        {projects.map(({ data: p }) => (
+          <a data-category={p.category} class="card" href={href('projects/' + p.slug + '/')}>
+            <Cover project={p} />
+            <div class="pad">
+              <h3>
+                {p.title}
+                <Icon name="open" />
+              </h3>
+              <p>{p.summary}</p>
+              <Tags items={p.technologies} />
+            </div>
+          </a>
+        ))}
+      </div>
+    </Section>
+  )}
+  {nav.includes('skills') && (
+    <Section id="skills">
+      <div class="grid skills">
+        {groups.map((g, i) => (
+          <div class="card pad">
+            <Icon name={['code', 'web', 'mobile', 'database'][i] || 'code'} size={28} />
+            <h3>{g.title}</h3>
+            <Tags items={g.items} />
+          </div>
+        ))}
+      </div>
+    </Section>
+  )}
+  {nav.includes('experience') && (
+    <Section id="experience">
+      {experience.map(({ data: e }) => (
+        <div class="timeline">
+          <small>
+            {format(e.start)} {e.current ? ' تا امروز' : e.end ? ' تا ' + format(e.end) : ''}
+          </small>
+          <h3>
+            {e.position} در {e.organization}
+          </h3>
+          <p>{e.description}</p>
+          <Tags items={e.technologies} />
+        </div>
+      ))}
+    </Section>
+  )}
+  {nav.includes('posts') && (
+    <Section id="posts">
+      {posts.map((post) => (
+        <a class="note" href={href('posts/' + post.data.slug + '/')}>
+          {post.data.cover && (
+            <img
+              width="180"
+              height="112"
+              loading="lazy"
+              src={href(post.data.cover)}
+              alt={post.data.alt || post.data.title}
+            />
+          )}
+          <div>
+            <small>
+              {post.data.category} · {format(post.data.date)} · {minutes(post)} دقیقه مطالعه
+            </small>
+            <h3>{post.data.title}</h3>
+            <p>{post.data.summary}</p>
+          </div>
+          <Icon name="open" size={26} />
+        </a>
+      ))}
+    </Section>
+  )}
+  {nav.includes('achievements') && (
+    <Section id="achievements">
+      <div class="grid">
+        {achievements.map(({ data: a }) => (
+          <article class="card pad">
+            {a.cover && <img class="cover" src={href(a.cover)} loading="lazy" alt={a.alt || a.title} />}
+            <small>
+              {format(a.date)} · {a.category}
+            </small>
+            <h3>{a.title}</h3>
+            <p>{a.description}</p>
+            {a.certificate && (
+              <a class="inline" href={href(a.certificate)}>
+                مشاهده گواهی
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </Section>
+  )}
+  {nav.includes('contact') && (
+    <Section id="contact">
+      <div class="buttons">
+        {[...socials].reverse().map((s) => (
+          <a class="btn" href={href(s.url)} rel="noopener noreferrer">
+            <Icon name={s.icon} />
+            <bdi>{s.icon === 'mail' ? profile.email : s.label}</bdi>
+          </a>
+        ))}
+      </div>
+    </Section>
+  )}
+</Layout>
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]')
+  filters.forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        filters.forEach((item) => item.setAttribute('aria-pressed', String(item === btn)))
+        document
+          .querySelectorAll<HTMLElement>('[data-category]')
+          .forEach(
+            (card) =>
+              (card.hidden = !!btn.dataset.filter && card.dataset.category !== btn.dataset.filter),
+          )
+      }),
+  )
+</script>

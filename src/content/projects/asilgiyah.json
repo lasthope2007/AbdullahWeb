@@ -1,0 +1,19 @@
+{
+  "slug": "asilgiyah",
+  "title": "اصیل گیاه",
+  "category": "وب",
+  "summary": "فروشگاه فارسی برای معرفی و فروش محصولات گیاهی.",
+  "description": "در این فروشگاه، ویترین فارسی و لایهٔ داده با TypeScript پیاده‌سازی شده‌اند. رابط وب از Next.js استفاده می‌کند و ارتباط با پایگاه دادهٔ PostgreSQL از طریق Prisma انجام می‌شود.",
+  "technologies": [
+    "Next.js",
+    "Prisma",
+    "TypeScript"
+  ],
+  "cover": "",
+  "alt": "",
+  "gallery": [],
+  "github": "https://github.com/lasthope2007/asilgiyah",
+  "featured": true,
+  "order": 3,
+  "visible": true
+}

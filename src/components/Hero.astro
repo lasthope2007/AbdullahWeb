@@ -1,0 +1,84 @@
+---
+import { profile, home, site, href, portfolio } from '../lib/site'
+import Icon from './Icon.astro'
+import Social from './Social.astro'
+const { nav } = await portfolio()
+const show = (link: string) => link && (!link.startsWith('#') || nav.some((s) => link === '#' + s))
+---
+
+<section id="home" class="hero">
+  <img class="ocean" src={href(site.ocean)} width="1821" height="864" alt="" fetchpriority="high" />
+  <div class="wrap stage">
+    <div class="copy">
+      <div class="greeting">{home.greeting}</div>
+      <h1>
+        {home.headline || profile.name}
+        <span>.</span>
+      </h1>
+      <div class="role">{home.subtitle || profile.role}</div>
+      <p>{home.intro}</p>
+      <div class="buttons">
+        {show(home.primaryUrl) && (
+          <a class="btn primary" href={href(home.primaryUrl)}>
+            {home.primary}
+            <Icon name="arrow" />
+          </a>
+        )}
+        {show(home.secondaryUrl) && (
+          <a class="btn" href={href(home.secondaryUrl)}>
+            <Icon name="user" size={19} />
+            {home.secondary}
+          </a>
+        )}
+      </div>
+    </div>
+    <div class="bottom">
+      <Social />
+      {nav.length > 0 && (
+        <a href={'#' + nav[0]} class="dive" aria-label="رفتن به بخش بعدی">
+          <span></span>
+          <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12">
+            <path d="M3 3l6 5 6-5" stroke="currentColor" stroke-width="1.6" fill="none" />
+          </svg>
+        </a>
+      )}
+      <button id="sound" aria-pressed="false">
+        <span class="soundicon">
+          <Icon name="sound" size={20} />
+        </span>
+        صدای اقیانوس
+      </button>
+    </div>
+  </div>
+</section>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#sound')!
+  let ctx: AudioContext
+  // Filtered noise with a slow swell, initialized only on user input.
+  button.onclick = async () => {
+    if (!ctx) {
+      ctx = new AudioContext()
+      const waves = ctx.createBuffer(1, ctx.sampleRate * 8, ctx.sampleRate)
+      const data = waves.getChannelData(0)
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
+      const source = ctx.createBufferSource()
+      source.buffer = waves
+      source.loop = true
+      const low = ctx.createBiquadFilter()
+      low.frequency.value = 460
+      const volume = ctx.createGain()
+      volume.gain.value = 0.18
+      const motion = ctx.createOscillator()
+      motion.frequency.value = 0.105
+      const range = ctx.createGain()
+      range.gain.value = 0.11
+      motion.connect(range).connect(volume.gain)
+      source.connect(low).connect(volume).connect(ctx.destination)
+      motion.start()
+      source.start()
+      await ctx.resume()
+    } else if (ctx.state === 'running') await ctx.suspend()
+    else await ctx.resume()
+    button.setAttribute('aria-pressed', String(ctx.state === 'running'))
+  }
+</script>
