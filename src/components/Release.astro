@@ -1,0 +1,91 @@
+---
+import { type Release, size } from '../lib/products'
+import { format } from '../lib/site'
+import Icon from './Icon.astro'
+interface Props {
+  release: Release
+  product: string
+}
+const { release: r, product } = Astro.props
+---
+
+<div class="release">
+  <div class="release-meta">
+    <bdi dir="ltr" class="version">
+      v{r.version}
+    </bdi>
+    <span class="status">{r.status === 'beta' ? 'آزمایشی' : 'پایدار'}</span>
+    <time datetime={r.date.toISOString()}>{format(r.date)}</time>
+    {r.source && (
+      <a class="inline" href={r.source}>
+        صفحهٔ انتشار <Icon name="open" size={16} />
+      </a>
+    )}
+  </div>
+  {r.notes && <p class="prose">{r.notes}</p>}
+  <div class="file-list">
+    {r.files.map((f) => (
+      <div class="file-card">
+        <div class="file-info">
+          <h3>
+            <bdi>{f.format}</bdi>
+            <bdi>{f.platform}</bdi>
+          </h3>
+          {f.description && <p>{f.description}</p>}
+          <div class="source">
+            منبع{' '}
+            <bdi>
+              {new URL(f.url).hostname === 'github.com' && f.url.includes('/releases/download/')
+                ? 'GitHub Releases'
+                : new URL(f.url).hostname}
+            </bdi>{' '}
+            {f.bytes && (
+              <bdi dir="ltr" title={f.bytes + ' bytes'}>
+                {size(f.bytes)}
+              </bdi>
+            )}
+          </div>
+        </div>
+        <a
+          class:list={['btn', { primary: f.format.toUpperCase() === 'APK' }]}
+          href={f.url}
+          aria-label={'دانلود ' + product + ' ' + r.version + ' ' + f.platform + ' ' + f.format}
+        >
+          <Icon name="download" size={20} />
+          دانلود <bdi>{f.format}</bdi>
+        </a>
+        {f.sha256 && (
+          <details class="checksum">
+            <summary>
+              نمایش <bdi>SHA-256</bdi>
+            </summary>
+            <div>
+              <code dir="ltr">{f.sha256}</code>
+              <button class="inline" data-copy hidden>
+                <Icon name="copy" size={17} />
+                <span aria-live="polite">کپی</span>
+              </button>
+            </div>
+          </details>
+        )}
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  if (navigator.clipboard)
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+      button.hidden = false
+      button.onclick = async () => {
+        const text = button.parentElement!.querySelector('code')!.textContent!
+        const feedback = button.querySelector('span')!
+        try {
+          await navigator.clipboard.writeText(text)
+          feedback.textContent = 'کپی شد'
+        } catch {
+          feedback.textContent = 'متن را دستی کپی کنید'
+        }
+        setTimeout(() => (feedback.textContent = 'کپی'), 3000)
+      }
+    })
+</script>

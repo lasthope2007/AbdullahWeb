@@ -2,7 +2,9 @@
 import { profile, home, site, href, portfolio } from '../lib/site'
 import Icon from './Icon.astro'
 import Social from './Social.astro'
-const { nav } = await portfolio()
+import { latest, downloadPage } from '../lib/products'
+const { nav, downloads } = await portfolio()
+const spotlight = downloads.sort((a, b) => +latest(b.data).date - +latest(a.data).date)[0]?.data
 const show = (link: string) => link && (!link.startsWith('#') || nav.some((s) => link === '#' + s))
 ---
 
@@ -13,7 +15,7 @@ const show = (link: string) => link && (!link.startsWith('#') || nav.some((s) =>
       <div class="greeting">{home.greeting}</div>
       <h1>
         {home.headline || profile.name}
-        <span>.</span>
+        <span aria-hidden="true">.</span>
       </h1>
       <div class="role">{home.subtitle || profile.role}</div>
       <p>{home.intro}</p>
@@ -26,14 +28,27 @@ const show = (link: string) => link && (!link.startsWith('#') || nav.some((s) =>
         )}
         {show(home.secondaryUrl) && (
           <a class="btn" href={href(home.secondaryUrl)}>
-            <Icon name="user" size={19} />
+            <Icon name={home.secondaryUrl === '#contact' ? 'mail' : 'user'} size={19} />
             {home.secondary}
           </a>
         )}
       </div>
     </div>
     <div class="bottom">
-      <Social />
+      {spotlight ? (
+        <a class="latest" href={downloadPage(spotlight)}>
+          {spotlight.icon && <img src={href(spotlight.icon)} alt="" width="43" height="43" />}
+          <div>
+            دریافت نسخه
+            <bdi dir="ltr">
+              {spotlight.name || spotlight.title} · v{latest(spotlight).version}
+            </bdi>
+          </div>
+          <Icon name="open" size={16} />
+        </a>
+      ) : (
+        <Social />
+      )}
       {nav.length > 0 && (
         <a href={'#' + nav[0]} class="dive" aria-label="رفتن به بخش بعدی">
           <span></span>

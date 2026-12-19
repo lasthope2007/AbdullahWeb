@@ -9,9 +9,14 @@ interface Props {
   description?: string
   cover?: string
   article?: boolean
+  kind?: 'SoftwareApplication' | 'CreativeWork' | 'CollectionPage'
+  meta?: Record<string, unknown>
 }
 const { title, description = site.description, cover, article } = Astro.props
-const { nav } = await portfolio()
+const { nav, downloads } = await portfolio()
+const { kind, meta } = Astro.props
+const onDownloads = Astro.url.pathname === href('downloads/')
+const github = profile.social.find((s) => s.icon === 'github')
 const fullTitle = title ? title + ' | ' + profile.name : site.title
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const image = new URL(href(cover || site.share || site.ocean), Astro.site)
@@ -22,8 +27,18 @@ const person = {
   sameAs: profile.social?.map((s) => s.url),
 }
 const structured = article
-  ? { '@type': 'BlogPosting', headline: title, description, image, author: person, url: canonical }
-  : person
+  ? {
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      image,
+      author: person,
+      url: canonical,
+      ...meta,
+    }
+  : kind
+    ? { '@type': kind, name: title, description, image, url: canonical, author: person, ...meta }
+    : person
 const accent = /^#[0-9a-f]{6}$/i.test(site.accent) ? site.accent : '#47deed'
 ---
 
@@ -80,20 +95,36 @@ const accent = /^#[0-9a-f]{6}$/i.test(site.accent) ? site.accent : '#47deed'
             {home.home}
           </a>
           {nav
-            .filter((s) => s !== 'contact')
+            .filter((s) => ['projects', 'products', 'about', 'skills', 'posts'].includes(s))
             .map((s) => (
               <a href={href('#' + s)}>{home[s].label}</a>
             ))}
         </nav>
-        {nav.includes('contact') ? (
-          <a class="connect btn" href={href('#contact')}>
-            {home.contact.label}
-            <Icon name="plane" size={18} />
-          </a>
-        ) : (
-          <span />
-        )}
+        <div class="quick">
+          {github && (
+            <a href={href(github.url)} aria-label="گیت‌هاب" class="gh">
+              <Icon name="github" size={22} />
+            </a>
+          )}
+          {downloads.length > 0 ? (
+            <a
+              class="btn connect"
+              aria-current={onDownloads ? 'page' : undefined}
+              href={href('downloads/')}
+            >
+              <Icon name="download" size={18} />
+              {home.downloads}
+            </a>
+          ) : (
+            nav.includes('contact') && (
+              <a class="btn connect" href={href('#contact')}>
+                {home.contact.label}
+              </a>
+            )
+          )}
+        </div>
       </div>
+      {article && <div class="progress" aria-hidden="true"></div>}
     </header>
     <main id="main">
       <slot />
@@ -113,6 +144,7 @@ const accent = /^#[0-9a-f]{6}$/i.test(site.accent) ? site.accent : '#47deed'
         </a>
       </div>
       <div class="row footnav">
+        {downloads.length > 0 && <a href={href('downloads/')}>{home.downloads}</a>}
         {nav.map((s) => (
           <a href={href('#' + s)}>{home[s].label}</a>
         ))}
@@ -127,7 +159,7 @@ const accent = /^#[0-9a-f]{6}$/i.test(site.accent) ? site.accent : '#47deed'
     <script>
       const header = document.querySelector('header')!
       const toggle = document.querySelector<HTMLButtonElement>('#toggle')!
-      const links = [...header.querySelectorAll<HTMLAnchorElement>('a:not(.logo)')]
+      const links = [...header.querySelectorAll<HTMLAnchorElement>('nav a')]
       function menu(open: boolean) {
         toggle.setAttribute('aria-expanded', String(open))
         header.classList.toggle('open', open)
@@ -145,8 +177,15 @@ const accent = /^#[0-9a-f]{6}$/i.test(site.accent) ? site.accent : '#47deed'
       header.addEventListener('focusout', (e) => {
         if (!header.contains(e.relatedTarget as Node)) menu(false)
       })
+      const article = document.querySelector<HTMLElement>('.reading .article')
+      const progress = document.querySelector<HTMLElement>('.progress')
       function track() {
         header.classList.toggle('solid', window.scrollY > 35)
+        if (article && progress) {
+          const bottom = article.getBoundingClientRect().bottom + scrollY
+          progress.style.transform =
+            'scaleX(' + Math.min(1, scrollY / Math.max(1, bottom - innerHeight)) + ')'
+        }
         if (!document.querySelector('#home')) return
         const current = links
           .filter(
@@ -161,6 +200,7 @@ const accent = /^#[0-9a-f]{6}$/i.test(site.accent) ? site.accent : '#47deed'
       }
       track()
       window.addEventListener('scroll', track, { passive: true })
+      window.addEventListener('resize', track)
     </script>
   </body>
 </html>

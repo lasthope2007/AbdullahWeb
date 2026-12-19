@@ -1,0 +1,57 @@
+{
+  "title": "وب‌سایت شخصی",
+  "slug": "abdullah-web",
+  "category": "وب",
+  "name": "AbdullahWeb",
+  "status": "در حال توسعه",
+  "productType": "web",
+  "language": "Astro",
+  "repository": true,
+  "repositoryStatus": "عمومی",
+  "building": true,
+  "progress": "توسعهٔ صفحه‌های معرفی محصول و مرکز دانلود با داده‌های قابل ویرایش در Pages CMS",
+  "summary": "یک وب‌سایت فارسی برای معرفی پروژه‌ها، انتشار یادداشت‌های فنی و توزیع نسخه‌های نرم‌افزار.",
+  "description": "این سایت با Astro به صفحه‌های ایستا تبدیل می‌شود. محتوای پروژه‌ها در فایل‌های JSON و نوشته‌ها در Markdown نگهداری می‌شوند. تصاویر زیر نسخهٔ نخست سایت را روی دسکتاپ و موبایل نشان می‌دهند.",
+  "technologies": [
+    "Astro",
+    "TypeScript",
+    "Pages CMS"
+  ],
+  "cover": "/assets/uploads/portfolio-desktop.webp",
+  "alt": "صفحهٔ اصلی نسخهٔ نخست وب‌سایت عبدالله زارع",
+  "gallery": [
+    {
+      "image": "/assets/uploads/portfolio-desktop.webp",
+      "alt": "نسخهٔ نخست در نمایشگر دسکتاپ"
+    },
+    {
+      "image": "/assets/uploads/portfolio-mobile.webp",
+      "alt": "چیدمان نسخهٔ نخست در گوشی"
+    }
+  ],
+  "github": "https://github.com/lasthope2007/AbdullahWeb",
+  "live": "https://abdullahzare.ir/",
+  "featured": false,
+  "visible": true,
+  "order": 2,
+  "architecture": [
+    {
+      "title": "ساخت صفحات",
+      "value": "Astro 7 و TypeScript"
+    },
+    {
+      "title": "مدیریت محتوا",
+      "value": "Pages CMS، فایل‌های JSON و Markdown"
+    },
+    {
+      "title": "انتشار",
+      "value": "GitHub Actions و GitHub Pages"
+    }
+  ],
+  "story": [
+    {
+      "title": "آزمون فیلترها با تغییر محتوا",
+      "description": "با کاهش تعداد دسته‌ها به یک مورد، سایت فیلترها را پنهان کرد. آزمون مرورگر همچنان به دنبال دکمهٔ موبایل می‌گشت. در نسخهٔ دوم، آزمون بر اساس دسته‌های موجود اجرا می‌شود و حالت تک‌دسته‌ای را هم بررسی می‌کند."
+    }
+  ]
+}

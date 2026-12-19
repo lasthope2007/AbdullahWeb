@@ -3,49 +3,168 @@ import Layout from '../../layouts/Layout.astro'
 import Icon from '../../components/Icon.astro'
 import Tags from '../../components/Tags.astro'
 import Cover from '../../components/Cover.astro'
+import Media from '../../components/Media.astro'
+import Gallery from '../../components/Gallery.astro'
+import ProjectList from '../../components/ProjectList.astro'
 import { href, portfolio, format, home } from '../../lib/site'
-import type { CollectionEntry } from 'astro:content'
+import { related, downloadPage, latest, type Project } from '../../lib/products'
+import '../../styles/case.css'
 export async function getStaticPaths() {
   const { projects } = await portfolio()
   return projects.map(({ data: p }) => ({ params: { slug: p.slug }, props: { p } }))
 }
 interface Props {
-  p: CollectionEntry<'projects'>['data']
+  p: Project
 }
 const { p } = Astro.props
+const { projects } = await portfolio()
+const more = related(p, projects)
+const release = latest(p)
+const actions = [
+  [p.live, 'نمایش زنده', 'open'],
+  [p.github, 'گیت‌هاب', 'github'],
+  [p.documentation, 'راهنما', 'book'],
+  [p.website, 'وب‌سایت محصول', 'web'],
+  [p.video, 'ویدیو', 'open'],
+] as const
+const overview = [
+  ['مسئله', p.overview?.problem],
+  ['هدف', p.overview?.purpose],
+  ['مخاطبان', p.overview?.audience],
+  ['وجه تمایز', p.overview?.difference],
+].filter(([, v]) => v)
+const meta = p.product
+  ? {
+      alternateName: p.name,
+      softwareVersion: release?.version,
+      operatingSystem: p.platforms,
+      downloadUrl: release?.files[0]?.url,
+      applicationCategory: p.category,
+    }
+  : { alternateName: p.name }
 ---
 
-<Layout title={p.title} description={p.summary} cover={p.cover}>
-  <article class="reading wrap">
-    <a class="inline" href={href('#projects')}>
-      <Icon name="right" />
+<Layout
+  title={p.title}
+  description={p.summary}
+  cover={p.cover}
+  kind={p.product ? 'SoftwareApplication' : 'CreativeWork'}
+  meta={meta}
+>
+  <article class="wrap case">
+    <a class="back inline" href={href('#projects')}>
+      <Icon name="right" size={18} />
       {home.projects.label}
     </a>
-    <h1>{p.title}</h1>
-    <small>
-      {[p.category, p.status, p.start && format(p.start), p.end && format(p.end)]
-        .filter(Boolean)
-        .join(' · ')}
-    </small>
-    <p>{p.summary}</p>
-    <Cover project={p} />
-    <p class="prose">{p.description}</p>
-    <Tags items={p.technologies} />
-    {p.gallery.map((item) => (
-      <img loading="lazy" src={href(item.image)} alt={item.alt} />
-    ))}
-    <div class="buttons">
-      {p.live && (
-        <a class="btn primary" href={href(p.live)}>
-          مشاهده سایت <Icon name="open" />
-        </a>
-      )}
-      {p.github && (
-        <a class="btn" href={href(p.github)}>
-          <Icon name="github" />
-          مخزن گیت‌هاب
-        </a>
-      )}
+    <div class="case-intro">
+      <div>
+        <div class="eyebrow">
+          {p.featured && (
+            <span class="highlight">
+              <Icon name="spark" size={16} />
+              منتخب
+            </span>
+          )}{' '}
+          {p.category} {p.status && <span class="status">{p.status}</span>}
+        </div>
+        <h1>{p.title}</h1>
+        {p.name && <bdi class="product-name">{p.name}</bdi>}
+        <p>{p.summary}</p>
+        <Tags items={p.technologies} />
+        <div class="buttons">
+          {release && (
+            <a href={downloadPage(p)} class="btn primary">
+              <Icon name="download" />
+              دریافت نسخهٔ <bdi>{release.version}</bdi>
+            </a>
+          )}
+          {actions.map(
+            ([url, label, icon]) =>
+              url && (
+                <a href={href(url)} class:list={['btn', { primary: !release && url === p.live }]}>
+                  <Icon name={icon} size={19} />
+                  {label}
+                </a>
+              ),
+          )}
+        </div>
+        {(p.start || p.end) && (
+          <small>
+            {[p.start && format(p.start), p.end && format(p.end)].filter(Boolean).join(' تا ')}
+          </small>
+        )}
+      </div>
+      <div class="frame">
+        <Cover project={p} eager />
+      </div>
     </div>
+    <section class="case-section overview">
+      <div>
+        <h2>دربارهٔ پروژه</h2>
+        <p class="prose">{p.description}</p>
+      </div>
+      {overview.length > 0 && (
+        <dl>
+          {overview.map(([title, value]) => (
+            <div>
+              <dt>{title}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </section>
+    {p.gallery.length > 0 && <Gallery items={p.gallery} />}
+    {p.features.length > 0 && (
+      <section class="case-section">
+        <h2>امکانات</h2>
+        <div class="features">
+          {p.features.map((f) => (
+            <div>
+              {f.icon && <Icon name={f.icon} size={26} />}
+              <h3>{f.title}</h3>
+              {f.description && <p>{f.description}</p>}
+              {f.image && (
+                <a href={href(f.image)}>
+                  <Media src={f.image} alt={f.alt || f.title} />
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+    {p.architecture.length > 0 && (
+      <section class="case-section architecture">
+        <h2>معماری فنی</h2>
+        <dl>
+          {p.architecture.map((a) => (
+            <div>
+              <dt>{a.title}</dt>
+              <dd>{a.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+    {p.story.length > 0 && (
+      <section class="case-section story">
+        <h2>روایت توسعه</h2>
+        <div>
+          {p.story.map((s) => (
+            <div>
+              <h3>{s.title}</h3>
+              <p class="prose">{s.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+    {more.length > 0 && (
+      <section class="case-section">
+        <h2>پروژه‌های مرتبط</h2>
+        <ProjectList projects={more} />
+      </section>
+    )}
   </article>
 </Layout>

@@ -2,8 +2,8 @@
   "slug": "karate-scoreboard",
   "title": "امتیازشمار کاراته",
   "category": "موبایل",
-  "summary": "ثبت امتیاز، زمان و جریمه‌های مسابقهٔ کومیته در اندروید.",
-  "description": "در Z-Score هر ورزشکار پنل امتیاز جداگانه دارد. داور می‌تواند زمان مبارزه را متوقف کند، آخرین تغییر را برگرداند و نتیجه را در تاریخچهٔ مسابقات نگه دارد.",
+  "summary": "کنترل زمان، امتیاز و جریمه‌های مبارزهٔ کومیته، روی یک صفحهٔ افقی در اندروید.",
+  "description": "در Z-Score هر ورزشکار یک پنل جداگانه دارد. داور از وسط صفحه زمان را کنترل می‌کند و بدون خروج از مسابقه می‌تواند آخرین تغییر را برگرداند یا رویدادهای مبارزه را مرور کند.",
   "technologies": [
     "Flutter",
     "Dart",
@@ -11,9 +11,105 @@
   ],
   "cover": "/assets/uploads/z-score-banner.webp",
   "alt": "نمای برنامهٔ امتیازشمار کاراته",
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "/assets/uploads/z-score-match.webp",
+      "alt": "پنل‌های قرمز و آبی ثبت امتیاز و زمان‌سنج مرکزی در شروع مسابقه"
+    },
+    {
+      "image": "/assets/uploads/z-score-splash.webp",
+      "alt": "صفحهٔ آغازین برنامه با نشان Z-Score"
+    }
+  ],
   "github": "https://github.com/lasthope2007/karate-scoreboard",
   "featured": true,
-  "order": 2,
-  "visible": true
+  "order": 1,
+  "visible": true,
+  "name": "Z-Score",
+  "icon": "/assets/uploads/z-score-icon.webp",
+  "status": "منتشر شده",
+  "productType": "mobile",
+  "platforms": [
+    "Android"
+  ],
+  "product": true,
+  "featuredProduct": true,
+  "language": "Dart",
+  "repository": true,
+  "repositoryStatus": "عمومی",
+  "documentation": "https://github.com/lasthope2007/karate-scoreboard#readme",
+  "overview": {
+    "problem": "در جریان مبارزه، جابه‌جایی بین زمان‌سنج و برگهٔ امتیاز می‌تواند تمرکز داور را به هم بزند.",
+    "purpose": "ثبت نتیجه و مدیریت زمان از یک دستگاه، کنار تاتامی.",
+    "audience": "داوران کومیته، مربیان و باشگاه‌های کاراته",
+    "difference": "رنگ هر طرف، دکمه‌های امتیاز و جریمهٔ همان ورزشکار را از پنل حریف جدا می‌کند."
+  },
+  "features": [
+    {
+      "title": "امتیاز و جریمه",
+      "description": "برای هر طرف، یک، دو یا سه امتیاز ثبت کنید و اخطارها را جداگانه نگه دارید.",
+      "icon": "score"
+    },
+    {
+      "title": "زمان‌سنج مبارزه",
+      "description": "زمان را متوقف کنید و از همان ثانیه ادامه دهید. صدای هشدار، ۱۵ ثانیهٔ پایانی و پایان مبارزه را اعلام می‌کند.",
+      "icon": "clock"
+    },
+    {
+      "title": "مرور و اصلاح",
+      "description": "رویدادها را به‌ترتیب زمان مرور کنید یا با یک لمس، تغییر اخیر را به حالت قبل برگردانید.",
+      "icon": "history"
+    }
+  ],
+  "architecture": [
+    {
+      "title": "رابط کاربری",
+      "value": "Flutter و Dart، با چیدمان افقی برای اندروید"
+    },
+    {
+      "title": "مدیریت وضعیت",
+      "value": "ثبت وضعیت پیش از هر تغییر در ScoreSnapshot برای بازگردانی عملیات"
+    },
+    {
+      "title": "زمان و صدا",
+      "value": "Timer.periodic برای شمارش معکوس و audioplayers برای پخش فایل‌های صوتی محلی"
+    },
+    {
+      "title": "ساخت و انتشار",
+      "value": "GitHub Actions برای آزمون و ساخت فایل‌های APK و AAB"
+    }
+  ],
+  "story": [
+    {
+      "title": "چرا دو نوع تاریخچه؟",
+      "description": "برای اصلاح یک امتیاز اشتباه، برنامه باید وضعیت قبلی را بازسازی کند. برای مرور مسابقه، داور به فهرستی خوانا از رویدادها و زمان آن‌ها نیاز دارد. به همین دلیل، وضعیت‌های قابل بازگردانی و رویدادهای قابل نمایش در دو فهرست جدا ذخیره می‌شوند."
+    }
+  ],
+  "releases": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-16",
+      "status": "stable",
+      "source": "https://github.com/lasthope2007/karate-scoreboard/releases/tag/v1.0.1",
+      "notes": "اولین انتشار رسمی اندروید با دو خروجی امضاشده برای نصب مستقیم و انتشار در فروشگاه.",
+      "files": [
+        {
+          "format": "APK",
+          "platform": "Android",
+          "description": "نصب مستقیم روی گوشی یا تبلت اندرویدی",
+          "bytes": 49509218,
+          "url": "https://github.com/lasthope2007/karate-scoreboard/releases/download/v1.0.1/app-release.apk",
+          "sha256": "42b71e90e62f81342d14dc499d767bafd1424fd2037efa800cc4534ba90fe5bc"
+        },
+        {
+          "format": "AAB",
+          "platform": "Android",
+          "description": "بستهٔ انتشار در گوگل‌پلی، بدون امکان نصب مستقیم",
+          "bytes": 49639955,
+          "url": "https://github.com/lasthope2007/karate-scoreboard/releases/download/v1.0.1/app-release.aab",
+          "sha256": "4d8614c64a4b2e17e0f82ba0fba2514d09b7b3725218d2c20ad900bcf7c63d0e"
+        }
+      ]
+    }
+  ]
 }

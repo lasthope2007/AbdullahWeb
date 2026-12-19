@@ -1,0 +1,83 @@
+---
+import Media from './Media.astro'
+import Icon from './Icon.astro'
+import { href } from '../lib/site'
+import type { Project } from '../lib/products'
+interface Props {
+  items: Project['gallery']
+}
+const { items } = Astro.props
+---
+
+<section class="case-section" id="gallery">
+  <h2>تصاویر پروژه</h2>
+  <div class="gallery">
+    {items.map((item) => (
+      <a href={href(item.image)} class="shot" aria-label={'بزرگ‌نمایی ' + item.alt}>
+        <Media src={item.image} alt={item.alt} />
+        <span>
+          <Icon name="zoom" size={18} />
+          {item.alt}
+        </span>
+      </a>
+    ))}
+  </div>
+  <dialog aria-label="نمایش تصویر کامل">
+    <div class="viewer">
+      <button autofocus aria-label="بستن تصویر" class="round-icon" data-close>
+        <Icon name="close" />
+      </button>
+      <a target="_blank" rel="noopener" class="inline" data-original>
+        اندازهٔ اصلی <Icon name="open" size={17} />
+      </a>
+    </div>
+    <img alt="" data-photo />
+    <div class="viewer">
+      {items.length > 1 && (
+        <button class="round-icon" aria-label="تصویر قبلی" data-prev>
+          <Icon name="right" />
+        </button>
+      )}
+      <span aria-live="polite"></span>
+      {items.length > 1 && (
+        <button class="round-icon" aria-label="تصویر بعدی" data-next>
+          <Icon name="arrow" />
+        </button>
+      )}
+    </div>
+  </dialog>
+</section>
+<script>
+  const modal = document.querySelector<HTMLDialogElement>('#gallery dialog')
+  if (modal) {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.shot')]
+    let current = 0
+    function show(i: number) {
+      current = (i + links.length) % links.length
+      const link = links[current]
+      const image = modal!.querySelector('img')!
+      image.src = link.href
+      image.alt = link.querySelector('img')!.alt
+      modal!.querySelector<HTMLAnchorElement>('[data-original]')!.href = link.href
+      modal!.querySelector('span')!.textContent = image.alt
+    }
+    links.forEach((link, i) =>
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return
+        e.preventDefault()
+        show(i)
+        modal.showModal()
+      }),
+    )
+    modal.querySelector('[data-close]')?.addEventListener('click', () => modal.close())
+    modal.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1))
+    modal.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1))
+    modal.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(current + 1)
+      if (e.key === 'ArrowRight') show(current - 1)
+    })
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close()
+    })
+  }
+</script>

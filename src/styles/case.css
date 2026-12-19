@@ -1,0 +1,206 @@
+.case {
+  padding-top: calc(var(--header) + 35px);
+  overflow-wrap: anywhere;
+}
+.case-intro {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 5%;
+  padding-block: 40px 72px;
+}
+.case h1 {
+  font-size: clamp(36px, 3.8vw, 60px);
+  margin: 14px 0 0;
+}
+.product-name {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 23px;
+}
+.case-intro p {
+  font-size: 18px;
+  margin-block: 16px 8px;
+  line-height: 2;
+}
+.case-intro .btn {
+  font-size: 15px;
+  min-height: 48px;
+  gap: 9px;
+  padding-inline: 16px;
+}
+.case-intro .buttons {
+  gap: 10px;
+  margin-top: 24px;
+}
+.case-intro .frame {
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.case-section {
+  border-top: 1px solid var(--line);
+  padding-block: 62px;
+}
+.case-section h2 {
+  font-size: clamp(26px, 2.4vw, 36px);
+  margin-bottom: 28px;
+}
+.case-section p {
+  line-height: 2.2;
+  font-size: 17px;
+}
+.overview:has(dl),
+.story,
+.architecture {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 7%;
+}
+.case-section dl div {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  gap: 16px;
+  padding: 15px 0;
+}
+.case-section dl div:first-child {
+  padding-top: 0;
+}
+.case-section dl div:last-child {
+  border: 0;
+}
+.case-section dd {
+  text-align: right;
+}
+.features,
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 22px;
+}
+.features > div {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 26px;
+  border-radius: var(--radius);
+}
+.features svg {
+  color: var(--accent);
+}
+.features h3,
+.story h3 {
+  margin: 8px 0;
+}
+.features img {
+  margin-top: 20px;
+  height: auto;
+}
+.story > div > div + div {
+  margin-top: 30px;
+}
+.gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.shot {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.shot img {
+  aspect-ratio: 2/1;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #010609;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  transition: border-color 0.25s;
+}
+.shot:hover img {
+  border-color: var(--accent);
+}
+.shot span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.shot svg {
+  color: var(--accent);
+  flex: none;
+}
+dialog {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  width: min(94vw, 1500px);
+  padding: 12px 20px;
+}
+dialog::backdrop {
+  background: #01060de8;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog img {
+  width: 100%;
+  height: 65dvh;
+  object-fit: contain;
+}
+.viewer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-block: 10px;
+}
+.viewer span {
+  font-size: 14px;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .case-intro,
+  .overview:has(dl),
+  .story,
+  .architecture {
+    grid-template-columns: 100%;
+    gap: 24px;
+  }
+  .case-intro {
+    padding-block: 24px 38px;
+  }
+  .case-section {
+    padding-block: 38px;
+  }
+  .case-intro .buttons {
+    justify-content: flex-start;
+  }
+  .case-intro p,
+  .case-section p {
+    font-size: 16px;
+  }
+  .case-section h2 {
+    margin-bottom: 8px;
+  }
+  .case-section dl div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .gallery {
+    grid-template-columns: 1fr;
+    margin-top: 20px;
+  }
+  .features {
+    margin-top: 20px;
+  }
+  .case {
+    padding-top: calc(var(--header) + 18px);
+  }
+  dialog {
+    padding: 10px;
+  }
+  dialog img {
+    height: 55dvh;
+  }
+}

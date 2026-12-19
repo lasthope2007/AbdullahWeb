@@ -3,11 +3,11 @@
   "greeting": "سلام، من",
   "headline": "",
   "subtitle": "",
-  "intro": "دانشجوی مهندسی کامپیوترم و برای وب و موبایل نرم‌افزار می‌سازم. اینجا از پروژه‌هایم و چیزهایی که در مسیر ساختشان یاد می‌گیرم می‌نویسم.",
+  "intro": "برای وب و موبایل نرم‌افزار می‌سازم. اینجا می‌توانید پروژه‌هایم را ببینید، برنامه‌ها را دانلود کنید و دربارهٔ تصمیم‌های فنی پشت هر محصول بخوانید.",
   "primary": "مشاهده پروژه‌ها",
   "primaryUrl": "#projects",
-  "secondary": "بیشتر درباره من",
-  "secondaryUrl": "#about",
+  "secondary": "ارتباط با من",
+  "secondaryUrl": "#contact",
   "about": {
     "label": "درباره من",
     "title": "درباره من",
@@ -16,9 +16,9 @@
   },
   "projects": {
     "label": "پروژه‌ها",
-    "title": "پروژه‌های منتخب",
     "visible": true,
-    "description": ""
+    "description": "",
+    "title": "پروژه‌ها"
   },
   "skills": {
     "label": "مهارت‌ها",
@@ -49,5 +49,30 @@
     "title": "در تماس باشیم",
     "visible": true,
     "description": "برای گفت‌وگو دربارهٔ پروژه‌ها یا همکاری، به من ایمیل بزنید."
+  },
+  "downloads": "مرکز دانلود",
+  "products": {
+    "label": "محصولات",
+    "title": "نرم‌افزارهای منتشرشده",
+    "visible": true,
+    "description": ""
+  },
+  "building": {
+    "label": "در دست ساخت",
+    "title": "در دست ساخت",
+    "visible": true,
+    "description": ""
+  },
+  "repositories": {
+    "label": "مخزن‌ها",
+    "title": "مخزن‌های منتخب گیت‌هاب",
+    "visible": true,
+    "description": ""
+  },
+  "cv": {
+    "label": "رزومه",
+    "title": "دریافت رزومه",
+    "visible": true,
+    "description": ""
   }
 }

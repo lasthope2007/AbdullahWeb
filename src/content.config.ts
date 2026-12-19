@@ -15,6 +15,30 @@ const url = z
   .regex(/^https?:\/\//)
   .or(z.literal(''))
   .optional()
+const optionalText = z.string().trim().optional()
+const https = z.url({ protocol: /^https$/ }).regex(/^https:\/\/[^\s]+$/)
+const release = z.object({
+  version: text.regex(/^[a-zA-Z0-9][a-zA-Z0-9.+_-]{0,47}$/),
+  date: z.iso.date().transform((value) => new Date(value)),
+  status: z.enum(['stable', 'beta']),
+  source: https.optional(),
+  notes: optionalText,
+  files: z
+    .array(
+      z.object({
+        format: text.regex(/^[a-zA-Z0-9][a-zA-Z0-9.-]{0,15}$/),
+        platform: text,
+        description: optionalText,
+        url: https,
+        bytes: z.number().int().positive().optional(),
+        sha256: z
+          .string()
+          .regex(/^[a-fA-F0-9]{64}$/)
+          .optional(),
+      }),
+    )
+    .min(1),
+})
 const cover = z.string().optional()
 const alt = z.string().optional()
 const common = { title: text, slug, summary: text, cover, alt, category: text, featured }
@@ -30,6 +54,46 @@ export const collections = {
     schema: z.object({
       ...common,
       visible,
+      name: optionalText,
+      icon: cover,
+      platforms: tech,
+      productType: z.enum(['mobile', 'web', 'software', 'experiment', 'open-source']).optional(),
+      product: z.boolean().default(false),
+      featuredProduct: featured,
+      repository: z.boolean().default(false),
+      repositoryStatus: optionalText,
+      language: optionalText,
+      building: z.boolean().default(false),
+      progress: optionalText,
+      documentation: url,
+      website: url,
+      video: url,
+      overview: z
+        .object({
+          problem: optionalText,
+          purpose: optionalText,
+          audience: optionalText,
+          difference: optionalText,
+        })
+        .optional(),
+      features: z
+        .array(
+          z
+            .object({ title: text, description: optionalText, icon: optionalText, image: cover, alt })
+            .refine((f) => !f.image || !!f.alt?.trim(), 'برای تصویر ویژگی، توضیح لازم است.'),
+        )
+        .default([]),
+      architecture: z.array(z.object({ title: text, value: text })).default([]),
+      story: z.array(z.object({ title: text, description: text })).default([]),
+      relatedProjects: z.array(slug).default([]),
+      releases: z
+        .array(release)
+        .default([])
+        .refine(
+          (rows) => new Set(rows.map((r) => r.version)).size === rows.length,
+          'شمارهٔ نسخه تکراری است.',
+        )
+        .transform((rows) => rows.sort((a, b) => +b.date - +a.date)),
       description: text,
       technologies: tech,
       status: z.string().optional(),

@@ -1,0 +1,36 @@
+---
+import { href } from '../lib/site'
+import { variants } from '../lib/images'
+interface Props {
+  src: string
+  alt: string
+  sizes?: string
+  class?: string
+  eager?: boolean
+}
+const {
+  src,
+  alt,
+  sizes = '(max-width: 820px) 90vw, 560px',
+  class: className,
+  eager = false,
+} = Astro.props
+const image =
+  /^\/assets\/uploads\/.*\.(webp|png|jpe?g|avif)$/.test(src) && !src.includes('..')
+    ? await variants(src)
+    : null
+const sources = image?.files.map(({ w, id }) => href('previews/' + id + '.webp') + ' ' + w + 'w') ?? []
+if (image && image.width <= 1600) sources.push(href(src) + ' ' + image.width + 'w')
+---
+
+<img
+  class={className}
+  src={href(src)}
+  alt={alt}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  width={image?.width}
+  height={image?.height}
+  srcset={sources.length ? sources.join(', ') : undefined}
+  sizes={sources.length ? sizes : undefined}
+/>

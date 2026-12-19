@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Release from '../components/Release.astro'
+import Icon from '../components/Icon.astro'
+import { portfolio, href, home } from '../lib/site'
+import { latest, details } from '../lib/products'
+import '../styles/downloads.css'
+const { downloads } = await portfolio()
+const description = 'نسخه‌های منتشرشده، فایل‌های نصب و یادداشت‌های انتشار نرم‌افزارهای عبدالله زارع'
+---
+
+<Layout title={home.downloads} description={description} kind="CollectionPage">
+  <div class="wrap library">
+    <a class="back inline" href={href('#home')}>
+      <Icon name="right" size={18} />
+      {home.home}
+    </a>
+    <h1>{home.downloads}</h1>
+    <p>{description}</p>
+    {downloads.length === 0 && <p>هنوز فایلی برای دانلود منتشر نشده است.</p>}
+    {downloads.length > 1 && (
+      <nav class="filters" aria-label="انتخاب محصول">
+        {downloads.map(({ data: p }) => (
+          <a href={'#' + p.slug}>{p.name || p.title}</a>
+        ))}
+      </nav>
+    )}
+    {downloads.map(({ data: p }) => {
+      const current = latest(p)
+      const others = p.releases.filter((r) => r.version !== current.version)
+      return (
+        <article class="download" id={p.slug}>
+          <div class="product-head">
+            {p.icon && <img src={href(p.icon)} alt="" width="76" height="76" />}
+            <div>
+              <h2>
+                {p.title} {p.name && <bdi>{p.name}</bdi>}
+              </h2>
+              <p>{p.summary}</p>
+            </div>
+            <a class="inline" href={details(p)}>
+              معرفی پروژه <Icon name="arrow" size={18} />
+            </a>
+          </div>
+          <Release release={current} product={p.title} />
+          {others.length > 0 && (
+            <details class="history">
+              <summary>نسخه‌های دیگر</summary>
+              {others.map((r) => (
+                <Release release={r} product={p.title} />
+              ))}
+            </details>
+          )}
+        </article>
+      )
+    })}
+  </div>
+</Layout>

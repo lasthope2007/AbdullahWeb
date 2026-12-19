@@ -3,6 +3,11 @@ media:
     label: کتابخانه تصاویر
     input: public/assets/uploads
     output: /assets/uploads
+  - name: documents
+    label: رزومه‌های پی‌دی‌اف
+    input: public/assets/documents
+    output: /assets/documents
+    extensions: [pdf]
   - name: brand
     label: نشان‌ها
     input: public/assets/brand
@@ -34,6 +39,11 @@ components:
     pattern:
       regex: '^https?://[^\s]+$'
       message: نشانی کامل سایت را با پروتکل وارد کنید.
+  secureUrl:
+    type: string
+    pattern:
+      regex: '^https://[^\s]+$'
+      message: نشانی کامل را با https وارد کنید.
   tech:
     label: فناوری‌ها
     type: string
@@ -68,6 +78,20 @@ content:
             label: ایمیل
             type: string
             pattern: {regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$', message: نشانی ایمیل معتبر وارد کنید.}
+          - name: resumes
+            label: نسخه‌های رزومه
+            type: object
+            list: true
+            fields:
+              - {name: title, type: string, label: عنوان سند, required: true}
+              - name: language
+                label: زبان
+                type: select
+                required: true
+                options:
+                  values: [{value: fa, label: فارسی}, {value: en, label: انگلیسی}]
+              - {name: file, type: file, label: فایل پی‌دی‌اف, required: true, options: {media: documents}}
+              - {name: updated, type: date, label: تاریخ ویرایش}
           - name: social
             label: شبکه‌های اجتماعی
             type: object
@@ -119,6 +143,11 @@ content:
       - {name: primaryUrl, type: string, label: مقصد دکمهٔ اول, description: 'مثلاً ‎#projects یا نشانی کامل سایت'}
       - {name: secondary, type: string, label: متن دکمهٔ دوم, required: true}
       - {name: secondaryUrl, type: string, label: مقصد دکمهٔ دوم, description: 'مثلاً ‎#about یا نشانی کامل سایت'}
+      - {name: downloads, type: string, label: عنوان مرکز دانلود, default: مرکز دانلود}
+      - {name: products, component: section, required: false, label: محصولات}
+      - {name: building, component: section, required: false, label: در دست ساخت}
+      - {name: repositories, component: section, required: false, label: مخزن‌ها}
+      - {name: cv, component: section, required: false, label: رزومه}
       - {name: about, component: section, label: درباره من}
       - {name: projects, component: section, label: پروژه‌ها}
       - {name: skills, component: section, label: مهارت‌ها}
@@ -158,6 +187,112 @@ content:
       - {name: featured, component: featured}
       - {name: visible, component: visible}
       - {name: order, type: number, label: ترتیب نمایش, default: 100}
+      - {name: name, type: string, label: نام تجاری یا انگلیسی}
+      - {name: icon, component: mediaImage, label: نماد محصول}
+      - name: productType
+        label: نوع پروژه
+        type: select
+        options:
+          values:
+            - {value: software, label: نرم‌افزار}
+            - {value: web, label: برنامهٔ وب}
+            - {value: mobile, label: برنامهٔ موبایل}
+            - {value: experiment, label: آزمایشی}
+            - {value: open-source, label: متن‌باز}
+      - {name: platforms, type: string, list: true, label: سکوهای پشتیبانی‌شده}
+      - {name: product, type: boolean, default: false, label: نمایش در محصولات}
+      - {name: featuredProduct, type: boolean, default: false, label: اولویت در فهرست محصولات}
+      - {name: building, type: boolean, default: false, label: نمایش در بخش در دست ساخت}
+      - {name: progress, type: text, label: گزارش فعلی توسعه}
+      - {name: repository, type: boolean, default: false, label: نمایش در مخزن‌های منتخب}
+      - {name: language, type: string, label: زبان اصلی مخزن}
+      - {name: repositoryStatus, type: string, label: وضعیت مخزن}
+      - {name: website, component: url, label: وب‌سایت محصول}
+      - {name: documentation, component: url, label: مستندات}
+      - {name: video, component: url, label: ویدیو}
+      - {name: relatedProjects, component: slug, required: false, list: true, label: نامک پروژه‌های مرتبط}
+      - name: overview
+        label: معرفی محصول
+        type: object
+        fields:
+          - {name: problem, type: text, label: مسئله}
+          - {name: purpose, type: text, label: هدف}
+          - {name: audience, type: text, label: مخاطبان}
+          - {name: difference, type: text, label: وجه تمایز}
+      - name: features
+        label: امکانات
+        type: object
+        list: true
+        fields:
+          - {name: title, type: string, label: عنوان, required: true}
+          - {name: description, type: text, label: شرح}
+          - name: icon
+            type: select
+            label: نماد
+            options:
+              values:
+                - {value: score, label: امتیاز}
+                - {value: history, label: تاریخچه}
+                - {value: clock, label: زمان}
+                - {value: code, label: کد}
+                - {value: spark, label: نوآوری}
+                - {value: mobile, label: موبایل}
+                - {value: web, label: وب}
+          - {name: image, component: mediaImage, label: تصویر واقعی}
+          - {name: alt, type: string, label: توضیح ضروری برای تصویر}
+      - name: architecture
+        type: object
+        list: true
+        label: اجزای معماری
+        fields:
+          - {name: title, type: string, label: بخش فنی, required: true}
+          - {name: value, type: text, label: توضیح و فناوری, required: true}
+      - name: story
+        type: object
+        list: true
+        label: روایت توسعه
+        fields:
+          - {name: title, type: string, label: تصمیم یا چالش, required: true}
+          - {name: description, type: text, label: توضیح, required: true}
+      - name: releases
+        label: نسخه‌های عمومی قابل دانلود
+        type: object
+        list: true
+        fields:
+          - name: version
+            type: string
+            label: شمارهٔ نسخه بدون پیشوند
+            required: true
+            pattern: {regex: '^[a-zA-Z0-9][a-zA-Z0-9.+_-]{0,47}$', message: شمارهٔ نسخهٔ معتبر مانند 1.0.1 وارد کنید.}
+          - {name: date, type: date, label: تاریخ انتشار, required: true}
+          - name: status
+            label: وضعیت انتشار
+            type: select
+            required: true
+            options:
+              values: [{value: stable, label: پایدار}, {value: beta, label: آزمایشی}]
+          - {name: source, component: secureUrl, label: صفحهٔ انتشار}
+          - {name: notes, type: text, label: یادداشت انتشار}
+          - name: files
+            label: فایل‌های منتشرشده
+            type: object
+            required: true
+            list: {min: 1}
+            fields:
+              - name: format
+                label: قالب فایل
+                type: string
+                required: true
+                pattern: {regex: '^[a-zA-Z0-9][a-zA-Z0-9.-]{0,15}$', message: قالب فایل مانند APK یا PDF را بنویسید.}
+              - {name: platform, type: string, label: سیستم عامل یا سکو, required: true}
+              - {name: description, type: text, label: کاربرد این فایل}
+              - {name: bytes, type: number, label: حجم دقیق به بایت, options: {min: 1}}
+              - {name: url, component: secureUrl, label: نشانی مستقیم دانلود, required: true}
+              - name: sha256
+                type: string
+                label: مقدار SHA-256
+                description: فقط در صورت دسترسی به مقدار واقعی وارد کنید.
+                pattern: {regex: '^[a-fA-F0-9]{64}$', message: مقدار باید دقیقاً ۶۴ رقم هگزادسیمال باشد.}
   - name: skills
     type: file
     label: مهارت‌ها
@@ -169,6 +304,17 @@ content:
         label: گروه‌های مهارت به ترتیب نمایش
         fields:
           - {name: title, type: string, label: عنوان گروه, required: true}
+          - name: icon
+            type: select
+            label: نماد
+            options:
+              values:
+                - {value: web, label: وب}
+                - {value: code, label: کد}
+                - {value: mobile, label: موبایل}
+                - {value: database, label: داده}
+                - {value: tools, label: زیرساخت}
+                - {value: spark, label: نوآوری}
           - {name: items, type: string, label: مهارت‌ها به ترتیب نمایش, list: true}
   - name: experience
     type: collection

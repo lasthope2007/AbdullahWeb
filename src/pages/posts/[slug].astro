@@ -26,13 +26,24 @@ const index = posts.findIndex((i) => i.id === post.id)
 const url = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href)
 ---
 
-<Layout title={p.title} description={p.seo || p.summary} cover={p.cover} article>
+<Layout
+  title={p.title}
+  description={p.seo || p.summary}
+  cover={p.cover}
+  article
+  meta={{
+    datePublished: p.date.toISOString(),
+    dateModified: (p.updated || p.date).toISOString(),
+    keywords: p.tags,
+  }}
+>
   <article class="reading wrap">
     <a class="inline" href={href('#posts')}>
       <Icon name="right" />
       {home.posts.label}
     </a>
     <h1>{p.title}</h1>
+    <p class="standfirst">{p.summary}</p>
     <small>
       {p.category} · {format(p.date)} · {minutes(post)} دقیقه مطالعه{' '}
       {p.updated && ' · ویرایش ' + format(p.updated)}

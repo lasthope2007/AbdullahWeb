@@ -1,36 +1,54 @@
 {
   "groups": [
     {
-      "title": "زبان‌ها",
+      "title": "رابط کاربری",
+      "icon": "web",
       "items": [
-        "TypeScript",
-        "JavaScript",
-        "Dart"
-      ]
-    },
-    {
-      "title": "وب و رابط کاربری",
-      "items": [
-        "Next.js",
         "Astro",
+        "Next.js",
         "HTML",
         "CSS"
       ]
     },
     {
-      "title": "موبایل",
+      "title": "برنامه‌نویسی و بک‌اند",
+      "icon": "code",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Prisma"
+      ]
+    },
+    {
+      "title": "توسعهٔ موبایل",
+      "icon": "mobile",
       "items": [
         "Flutter",
+        "Dart",
         "Android"
       ]
     },
     {
-      "title": "داده و ابزارها",
+      "title": "پایگاه داده",
+      "icon": "database",
       "items": [
-        "PostgreSQL",
-        "Prisma",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "title": "ابزار و زیرساخت",
+      "icon": "tools",
+      "items": [
         "Git",
-        "GitHub Actions"
+        "GitHub Actions",
+        "GitHub Pages"
+      ]
+    },
+    {
+      "title": "حوزهٔ یادگیری",
+      "icon": "spark",
+      "items": [
+        "تحلیل داده با هوش مصنوعی"
       ]
     }
   ]

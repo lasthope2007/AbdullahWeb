@@ -1,0 +1,63 @@
+---
+import { href } from '../lib/site'
+import { type Project, details, downloadPage, latest, types } from '../lib/products'
+import Icon from './Icon.astro'
+interface Props {
+  p: Project
+  mode: 'product' | 'building' | 'repo'
+}
+const { p, mode } = Astro.props
+const repo = mode === 'repo'
+const version = latest(p)
+---
+
+<div class="product-line">
+  {mode === 'product' && p.icon ? (
+    <img class="app-icon" loading="lazy" src={href(p.icon)} alt="" width="68" height="68" />
+  ) : (
+    <span class="round-icon">
+      <Icon name={repo ? 'github' : mode === 'building' ? 'code' : 'mobile'} size={26} />
+    </span>
+  )}
+  <div class="info">
+    <h3>
+      <a href={repo ? p.github! : details(p)}>
+        <bdi>
+          {repo ? new URL(p.github!).pathname.split('/').filter(Boolean).pop() : p.name || p.title}
+        </bdi>
+      </a>
+      {mode === 'product' && version && (
+        <bdi class="version" dir="ltr">
+          v{version.version}
+        </bdi>
+      )}
+    </h3>
+    <p>{mode === 'building' ? p.progress || p.summary : p.summary}</p>
+  </div>
+  <div class="spec">
+    {(repo
+      ? [p.language, p.category, p.repositoryStatus]
+      : mode === 'product'
+        ? [p.productType && types[p.productType], ...p.platforms]
+        : [p.status]
+    )
+      .filter(Boolean)
+      .map((v) => (
+        <bdi>{v}</bdi>
+      ))}
+  </div>
+  {mode === 'product' && version ? (
+    <a class="btn" href={downloadPage(p)}>
+      <Icon name="download" size={18} />
+      دریافت
+    </a>
+  ) : (
+    <a
+      class="round-icon"
+      href={repo ? p.github! : details(p)}
+      aria-label={(repo ? 'مشاهدهٔ مخزن ' : 'مشاهدهٔ پروژهٔ ') + p.title}
+    >
+      <Icon name={repo ? 'open' : 'arrow'} />
+    </a>
+  )}
+</div>

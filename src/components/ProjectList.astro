@@ -1,0 +1,68 @@
+---
+import type { Project } from '../lib/products'
+import { details } from '../lib/products'
+import Icon from './Icon.astro'
+import Cover from './Cover.astro'
+import Tags from './Tags.astro'
+interface Props {
+  projects: Project[]
+  filters?: boolean
+}
+const { projects, filters } = Astro.props
+const categories = [...new Set(projects.map((p) => p.category))]
+---
+
+{filters && categories.length > 1 && (
+  <div class="filters" role="group" aria-label="دسته‌بندی پروژه‌ها">
+    {['', ...categories].map((c) => (
+      <button aria-pressed={c ? 'false' : 'true'} data-filter={c}>
+        {c || 'همه'}
+      </button>
+    ))}
+  </div>
+)}
+<div class="showcase" aria-live="polite">
+  {projects.map((p) => (
+    <a
+      href={details(p)}
+      data-category={p.category}
+      class:list={['showpiece', { featured: p.featured && filters }]}
+    >
+      <div class="frame">
+        <Cover project={p} />
+      </div>
+      <div class="project-copy">
+        <div class="eyebrow">
+          {p.featured && (
+            <span class="highlight">
+              <Icon name="spark" size={16} />
+              منتخب
+            </span>
+          )}{' '}
+          {p.category} {p.status && <span class="status">{p.status}</span>}
+        </div>
+        <h3>{p.title}</h3>
+        <p>{p.summary}</p>
+        <Tags items={p.technologies} />
+        <span class="inline">
+          بررسی پروژه <Icon name="arrow" size={19} />
+        </span>
+      </div>
+    </a>
+  ))}
+</div>
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]')
+  filters.forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        filters.forEach((item) => item.setAttribute('aria-pressed', String(item === btn)))
+        document
+          .querySelectorAll<HTMLElement>('#projects [data-category]')
+          .forEach(
+            (card) =>
+              (card.hidden = !!btn.dataset.filter && card.dataset.category !== btn.dataset.filter),
+          )
+      }),
+  )
+</script>

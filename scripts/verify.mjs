@@ -15,7 +15,12 @@ function scan(node, ids, url) {
     assert(!ids.has(a.id))
     ids.add(a.id)
   }
-  if (node.tagName === 'img') assert('alt' in a)
+  if (node.tagName === 'img') {
+    assert('alt' in a)
+    if (a.srcset)
+      for (const entry of a.srcset.split(', ')) refs.push(new URL(entry.replace(/ [0-9]+w$/, ''), url))
+  }
+  if (a.type === 'application/ld+json') assert(JSON.parse(node.childNodes[0].value)['@type'])
   for (const k of ['href', 'src']) if (a[k]) refs.push(new URL(a[k], url))
   for (const child of node.childNodes || []) scan(child, ids, url)
 }
@@ -26,6 +31,7 @@ for (const path of globSync('**/*.html', { cwd: 'dist' })) {
   pages.set(url.pathname, ids)
   scan(parse(html), ids, url)
   assert(html.includes('lang="fa"') && html.includes('dir="rtl"'))
+  assert.equal(html.match(/rel="canonical"/g)?.length, 1)
   assert.equal(html.match(/<h1\b/g)?.length, 1)
   assert(html.includes('rel="canonical" href="' + url.href + '"'), url.href)
   assert(sitemap.includes('<loc>' + url.href + '</loc>'))
@@ -45,6 +51,21 @@ for (const file of globSync('src/content/posts/*.md')) {
     pages.has(base + 'posts/' + post.slug + '/'),
     Boolean(home.posts.visible) && post.draft === false,
   )
+}
+assert(pages.has(base + 'downloads/'))
+const downloads = read('dist/downloads/index.html')
+for (const file of globSync('src/content/projects/*.json')) {
+  const p = JSON.parse(read(file))
+  const shown = Boolean(home.projects.visible) && p.visible !== false
+  assert.equal(pages.has(base + 'projects/' + p.slug + '/'), shown)
+  for (const release of p.releases ?? [])
+    for (const asset of release.files) {
+      assert.equal(
+        refs.some((url) => url.href === new URL(asset.url).href),
+        shown,
+      )
+      if (shown && asset.sha256) assert(downloads.includes(asset.sha256))
+    }
 }
 assert(read('dist/robots.txt').includes(new URL(base + 'sitemap-index.xml', site).href))
 assert(existsSync('dist/sitemap-index.xml'))
