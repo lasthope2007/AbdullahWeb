@@ -9,8 +9,10 @@ interface Props {
   description?: string
   cover?: string
   article?: boolean
+  publishedTime?: Date
+  modifiedTime?: Date
 }
-const { title, description = site.description, cover, article } = Astro.props
+const { title, description = site.description, cover, article, publishedTime, modifiedTime } = Astro.props
 const { nav } = await portfolio()
 const fullTitle = title ? title + ' | ' + profile.name : site.title
 const canonical = new URL(Astro.url.pathname, Astro.site)
@@ -20,9 +22,21 @@ const person = {
   name: profile.name,
   url: new URL(href(''), Astro.site),
   sameAs: profile.social?.map((s) => s.url),
+  jobTitle: profile.role,
+  description: profile.bio.join(' '),
+  knowsAbout: [profile.focus, profile.interests, profile.learning].filter(Boolean),
 }
 const structured = article
-  ? { '@type': 'BlogPosting', headline: title, description, image, author: person, url: canonical }
+  ? {
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      image,
+      author: person,
+      url: canonical,
+      datePublished: publishedTime?.toISOString(),
+      dateModified: (modifiedTime || publishedTime)?.toISOString(),
+    }
   : person
 const accent = /^#[0-9a-f]{6}$/i.test(site.accent) ? site.accent : '#47deed'
 ---
@@ -34,6 +48,7 @@ const accent = /^#[0-9a-f]{6}$/i.test(site.accent) ? site.accent : '#47deed'
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <link rel="icon" href={href('/favicon.ico')} sizes="any" />
@@ -43,6 +58,8 @@ const accent = /^#[0-9a-f]{6}$/i.test(site.accent) ? site.accent : '#47deed'
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
+    {article && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {article && (modifiedTime || publishedTime) && <meta property="article:modified_time" content={(modifiedTime || publishedTime)!.toISOString()} />}
     <meta property="og:locale" content="fa_IR" />
     <meta property="og:image" content={image} />
     <meta property="og:url" content={canonical} />
