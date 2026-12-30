@@ -1,0 +1,185 @@
+{
+  "reports": [
+    {
+      "id": "live-mobile",
+      "version": "13.9.1",
+      "fetchTime": "2026-12-30T01:41:37.832Z",
+      "formFactor": "mobile",
+      "throttle": "simulate",
+      "scores": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 92
+      },
+      "metrics": {
+        "largest-contentful-paint": 2630.205,
+        "cumulative-layout-shift": 0.002734835648769846,
+        "total-byte-weight": 754577,
+        "total-blocking-time": 26
+      }
+    },
+    {
+      "id": "live-desktop",
+      "version": "13.9.1",
+      "fetchTime": "2026-12-30T01:41:53.436Z",
+      "formFactor": "desktop",
+      "throttle": "simulate",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 667.762,
+        "cumulative-layout-shift": 0.09839647586143963,
+        "total-byte-weight": 2271229,
+        "total-blocking-time": 0
+      }
+    },
+    {
+      "id": "final-mobile",
+      "version": "13.9.1",
+      "fetchTime": "2026-12-30T02:01:48.683Z",
+      "formFactor": "mobile",
+      "throttle": "simulate",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2405.316,
+        "cumulative-layout-shift": 0.006986452404058219,
+        "total-byte-weight": 588953,
+        "total-blocking-time": 44
+      }
+    },
+    {
+      "id": "final-desktop",
+      "version": "13.9.1",
+      "fetchTime": "2026-12-30T02:01:57.882Z",
+      "formFactor": "desktop",
+      "throttle": "simulate",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 783.7003990575706,
+        "cumulative-layout-shift": 0.0008570448784584654,
+        "total-byte-weight": 821717,
+        "total-blocking-time": 0
+      }
+    }
+  ],
+  "axe": {
+    "issues": [],
+    "measures": [
+      {
+        "id": "chrome-fa-390",
+        "passes": 25,
+        "violations": []
+      },
+      {
+        "id": "chrome-fa-390-light",
+        "passes": 25,
+        "violations": []
+      },
+      {
+        "id": "chrome-fa-390projects/karate-scoreboard/",
+        "passes": 25,
+        "violations": []
+      },
+      {
+        "id": "chrome-fa-390projects/hill/",
+        "passes": 22,
+        "violations": []
+      },
+      {
+        "id": "chrome-fa-390posts/rtl-spacing/",
+        "passes": 23,
+        "violations": []
+      },
+      {
+        "id": "chrome-fa-1440",
+        "passes": 25,
+        "violations": []
+      },
+      {
+        "id": "chrome-fa-1440-light",
+        "passes": 25,
+        "violations": []
+      },
+      {
+        "id": "chrome-fa-1440projects/karate-scoreboard/",
+        "passes": 25,
+        "violations": []
+      },
+      {
+        "id": "chrome-fa-1440projects/hill/",
+        "passes": 22,
+        "violations": []
+      },
+      {
+        "id": "chrome-fa-1440posts/rtl-spacing/",
+        "passes": 22,
+        "violations": []
+      },
+      {
+        "id": "chrome-en-390",
+        "passes": 25,
+        "violations": []
+      },
+      {
+        "id": "chrome-en-390-light",
+        "passes": 25,
+        "violations": []
+      },
+      {
+        "id": "chrome-en-390projects/karate-scoreboard/",
+        "passes": 25,
+        "violations": []
+      },
+      {
+        "id": "chrome-en-390projects/hill/",
+        "passes": 22,
+        "violations": []
+      },
+      {
+        "id": "chrome-en-390posts/rtl-spacing/",
+        "passes": 23,
+        "violations": []
+      },
+      {
+        "id": "chrome-en-1440",
+        "passes": 25,
+        "violations": []
+      },
+      {
+        "id": "chrome-en-1440-light",
+        "passes": 25,
+        "violations": []
+      },
+      {
+        "id": "chrome-en-1440projects/karate-scoreboard/",
+        "passes": 25,
+        "violations": []
+      },
+      {
+        "id": "chrome-en-1440projects/hill/",
+        "passes": 22,
+        "violations": []
+      },
+      {
+        "id": "chrome-en-1440posts/rtl-spacing/",
+        "passes": 22,
+        "violations": []
+      }
+    ]
+  }
+}
