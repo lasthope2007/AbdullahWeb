@@ -65,6 +65,9 @@ async function test(browser, name) {
       await page.goto(url)
       assert.equal(await page.getAttribute('html', 'dir'), en ? 'ltr' : 'rtl')
       await inspect(page, id)
+      assert.equal(await page.locator('#posts,a[href*="/posts/"],a[href$="#posts"]').count(), 0)
+      assert.equal(await page.locator('.social .metal-icon').count(), 3)
+      assert.equal(await page.locator('#contact .metal-icon').count(), 3)
       if (name === 'chrome') await page.screenshot({ path: '.qa/' + id + '.png' })
       if (width === 1440 || width === 390) {
         if (width === 390) {
@@ -75,7 +78,9 @@ async function test(browser, name) {
         }
         await page.click('#nav [href$="#projects"]')
         assert(page.url().endsWith('#projects'))
-        for (const [group, n] of Object.entries({ web: 2, shop: 1, app: 1, menu: 4, all: 7 })) {
+        await page.click('[data-apps]')
+        assert.equal(await page.locator('[data-kind="app"]:visible').count(), 2)
+        for (const [group, n] of Object.entries({ web: 2, shop: 1, app: 2, menu: 4, all: 8 })) {
           await page.click('[data-filter="' + group + '"]')
           assert.equal(await page.locator('[data-kind]:visible').count(), n)
         }
@@ -92,11 +97,18 @@ async function test(browser, name) {
           await page.click('#sound')
         }
       }
-      for (const route of ['projects/karate-scoreboard/', 'projects/hill/', 'posts/rtl-spacing/']) {
+      for (const route of ['projects/karate-scoreboard/', 'projects/hill/', 'projects/z-khat/']) {
         await page.goto(url + route)
         await inspect(page, id + route)
         if (width === 390 || width === 1440) {
           if (name === 'chrome') await audit(page, id + route)
+          if (route.includes('z-khat')) {
+            assert.equal(
+              await page.locator('a[href="https://lasthope2007.github.io/Z-KHAT/"]').count(),
+              1,
+            )
+            assert.equal(await page.locator('.zoom').count(), 2)
+          }
           if (route.includes('karate')) {
             assert.equal(
               await page.locator('#download a[href$=".apk"], #download a[href$=".aab"]').count(),

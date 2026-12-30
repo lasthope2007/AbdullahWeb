@@ -30,6 +30,7 @@ export const collections = {
     schema: z.object({
       ...common,
       kind: z.enum(['shop','web','app','menu']).default('web'),
+      icon: cover,
       en: z.object({title:text,summary:text,description:text,category:text,status:text}).optional(),
       visible,
       description: text,

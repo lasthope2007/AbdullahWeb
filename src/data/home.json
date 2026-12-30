@@ -35,7 +35,7 @@
   "posts": {
     "label": "نوشته‌ها",
     "title": "یادداشت‌های فنی",
-    "visible": true,
+    "visible": false,
     "description": ""
   },
   "achievements": {

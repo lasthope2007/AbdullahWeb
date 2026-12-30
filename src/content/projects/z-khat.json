@@ -1,0 +1,35 @@
+{
+  "slug": "z-khat",
+  "kind": "app",
+  "title": "زی‌خط",
+  "category": "وب‌اپ خیاطی و الگوسازی",
+  "summary": "کارگاه دیجیتال خیاطی برای ثبت اندازه‌ها، طراحی لباس و پیگیری سفارش‌ها.",
+  "description": "در زی‌خط می‌توانید اندازه‌های هر مشتری را ثبت کنید، از روی آن‌ها الگوی پایه بسازید و خروجی SVG بگیرید. در استودیوی طراحی لباس، تغییر یقه، آستین و رنگ را روی تن‌نما می‌بینید. برنامه پس از بارگذاری اولیه آفلاین هم کار می‌کند و داده‌ها را در مرورگر همان دستگاه نگه می‌دارد.",
+  "technologies": [
+    "JavaScript",
+    "SVG",
+    "IndexedDB",
+    "Service Worker"
+  ],
+  "icon": "/assets/uploads/z-khat-icon.webp",
+  "cover": "/assets/uploads/z-khat.webp",
+  "alt": "استودیوی طراحی لباس زی‌خط و پیش‌نمایش لباس روی تن‌نما",
+  "gallery": [
+    {
+      "image": "/assets/uploads/z-khat-mobile.webp",
+      "alt": "داشبورد موبایل زی‌خط"
+    }
+  ],
+  "github": "https://github.com/lasthope2007/Z-KHAT",
+  "live": "https://lasthope2007.github.io/Z-KHAT/",
+  "status": "آنلاین و آفلاین",
+  "order": 0,
+  "visible": true,
+  "en": {
+    "title": "Z-KHAT",
+    "summary": "A Persian tailoring workspace for measurements, garment design and order tracking.",
+    "description": "Record each client’s measurements, draft a pattern from them and export it as SVG. The garment studio previews changes to the neckline, sleeves and color on a dress form. After the first visit, Z-KHAT can work offline. Records stay in the browser on that device.",
+    "category": "Tailoring and pattern-making PWA",
+    "status": "Online and offline"
+  }
+}

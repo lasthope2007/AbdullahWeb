@@ -141,11 +141,13 @@ const { nav, projects, posts, experience, achievements } = await portfolio()
           </button>
           {profile.email && (
             <a class="inline" href={href('mailto:' + profile.email)}>
+              <Icon name="mail" />
               {profile.email}
             </a>
           )}
           {profile.social.map((s) => (
             <a href={href(s.url)} class="inline">
+              {s.icon === 'github' && <Icon name="github" />}
               {en && s.icon === 'github' ? 'GitHub' : s.label}
               <Icon name="open" size={17} />
             </a>

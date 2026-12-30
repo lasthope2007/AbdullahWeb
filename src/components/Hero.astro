@@ -49,14 +49,14 @@ const url = (value: string) => (value.startsWith('#') ? value : href(value))
     <div class="bottom">
       <div class="social">
         <a href={github} aria-label="GitHub">
-          <Icon name="github" size={22} />
+          <Icon name="github" />
         </a>
         <a href={contact} aria-label="Telegram">
-          <Icon name="plane" size={22} />
+          <Icon name="plane" />
         </a>
         {profile.email && (
           <a href={href('mailto:' + profile.email)} aria-label={l.t('ایمیل', 'Email')}>
-            <Icon name="mail" size={22} />
+            <Icon name="mail" />
           </a>
         )}
       </div>

@@ -406,16 +406,57 @@ nav a:hover:after {
   bottom: clamp(28px, 5vh, 62px);
 }
 .social {
-  gap: 8px;
+  gap: 12px;
+  --metal-size: clamp(44px, 3.7vw, 58px);
 }
 .social:before {
   margin-inline-end: 10px;
 }
 .social a {
-  width: 44px;
-  height: 44px;
+  width: var(--metal-size);
+  height: var(--metal-size);
   display: grid;
   place-items: center;
+}
+.metal-icon {
+  display: inline-block;
+  flex: none;
+  width: var(--metal-size, 29px);
+  aspect-ratio: 1;
+  background: url('../assets/social-metal.webp') no-repeat 0 50% / 300% 100%;
+  filter: drop-shadow(0 2px 2px #0006);
+}
+.metal-github {
+  background-position-x: 50%;
+  --lift: rotateY(-28deg) rotateZ(-7deg);
+}
+.metal-plane {
+  --lift: translate(3px, -2px) rotateZ(9deg);
+}
+.metal-mail {
+  background-position-x: 100%;
+  --lift: rotateX(-24deg) rotateZ(9deg);
+}
+#contact .actions {
+  --metal-size: 36px;
+}
+#contact .btn {
+  padding-block: 8px;
+  gap: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .metal-icon {
+    transition:
+      transform var(--motion),
+      filter var(--motion);
+  }
+  a:is(:hover, :focus-visible) .metal-icon {
+    transform: perspective(200px) translateY(-3px) var(--lift) scale(1.13);
+    filter: drop-shadow(0 6px 4px #0005) brightness(1.1);
+  }
+  a:active .metal-icon {
+    transform: scale(0.94);
+  }
 }
 .dive {
   position: absolute;
@@ -573,18 +614,10 @@ figcaption {
   font-size: 16px;
   color: var(--body);
 }
-.wide {
-  grid-column: 1/-1;
-}
-.wide .frame {
-  padding: 4% 12% 0;
-  aspect-ratio: 2.36;
-  background: var(--raised);
-  border: 1px solid var(--line);
-}
-.wide img {
-  box-shadow: var(--shadow);
-  border-radius: 10px;
+.works .frame img {
+  width: 100%;
+  aspect-ratio: 8/5;
+  object-fit: contain;
 }
 #menus {
   padding-top: var(--pad);
@@ -852,9 +885,6 @@ pre {
     text-decoration: underline;
     text-underline-offset: 6px;
   }
-  .social a:hover {
-    transform: translateY(-3px);
-  }
   .filters button:hover {
     border-color: var(--edge);
   }
@@ -874,8 +904,8 @@ pre {
 .missing {
   animation: enter 0.35s var(--ease);
 }
-.works .highlight {
-  grid-column: 1/-1;
+.works:not(:has(> .work:not([hidden]) ~ .work:not([hidden]))) {
+  grid-template-columns: 1fr;
   max-width: 980px;
 }
 .btn[aria-busy='true'] {
@@ -1099,11 +1129,6 @@ pre {
   }
   .works {
     gap: 42px;
-  }
-  .wide .frame {
-    aspect-ratio: auto;
-    padding: 0;
-    border: none;
   }
   .work .row {
     margin-top: 16px;
