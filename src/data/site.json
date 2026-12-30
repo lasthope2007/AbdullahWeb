@@ -1,9 +1,9 @@
 {
   "title": "عبدالله زارع | توسعه‌دهنده نرم‌افزار",
   "description": "وب‌سایت رسمی عبدالله زارع، توسعه‌دهنده نرم‌افزار و دانشجوی مهندسی کامپیوتر؛ معرفی پروژه‌های توسعه وب و اپلیکیشن، مهارت‌های TypeScript، Next.js و PostgreSQL و یادداشت‌های فنی.",
-  "logo": "/assets/brand/logo.png",
-  "accent": "#47deed",
-  "ocean": "/assets/uploads/ocean.webp",
-  "share": "/assets/uploads/ocean.webp",
+  "logo": "/assets/brand/az.svg",
+  "accent": "#f5f5f5",
+  "ocean": "/assets/uploads/wave.webp",
+  "share": "/assets/uploads/share.webp",
   "footer": "دانشجوی مهندسی کامپیوتر و توسعه‌دهنده نرم‌افزار"
 }

@@ -1,0 +1,171 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import Hero from '../../components/Hero.astro'
+import Work from '../../components/Work.astro'
+import Tags from '../../components/Tags.astro'
+import Icon from '../../components/Icon.astro'
+import { profile, home, portfolio, href, groups, format } from '../../lib/site'
+import { locale, languages, contact, telegram, github } from '../../lib/locale'
+import { notes } from '../../data/notes'
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }))
+}
+const en = Astro.params.lang === 'en'
+const l = locale(en)
+const { nav, projects, posts, experience, achievements } = await portfolio()
+---
+
+<Layout en={en}>
+  <Hero en={en} />
+  {projects.length > 0 && <Work en={en} items={projects.map((p) => p.data)} />}
+  <div class="wrap">
+    {nav.includes('about') && (
+      <section class="block split" id="about">
+        <div>
+          <h2>{l.t(home.about.title, 'About me')}</h2>
+          {profile.photo && (
+            <img src={href(profile.photo)} alt={l.name} class="portrait" loading="lazy" />
+          )}
+        </div>
+        <div>
+          {(en
+            ? [
+                'I study computer engineering in Iran. I like to understand how each part of a product works, from the interface to the application logic and data model.',
+                'I explore how AI can simplify tasks for people. Analyzing market data is one example I’ve worked on.',
+              ]
+            : profile.bio
+          ).map((p) => (
+            <p>{p}</p>
+          ))}
+          <h3>{l.t('شیوهٔ کار من', 'How I work')}</h3>
+          <p>
+            {l.t(
+              'از کاری شروع می‌کنم که کاربر می‌خواهد انجام بدهد. مسیرهای مختلف را امتحان می‌کنم، قدم‌های اضافی را کنار می‌گذارم و جزئیات را روی گوشی هم می‌سنجم. برایم مهم است که صفحه سریع باز شود و تغییر بعدی در کد ساده باشد.',
+              'I start with the task someone wants to finish. I try different paths, remove unnecessary steps and check the details on a phone. Fast pages and code that is easy to change matter to me.',
+            )}
+          </p>
+        </div>
+      </section>
+    )}
+    {nav.includes('skills') && (
+      <section class="block split" id="skills">
+        <h2>{l.skills}</h2>
+        <div>
+          {groups.map((g, i) => (
+            <div class="skill">
+              <h3>
+                {en ? ['Languages', 'Web & UI', 'Mobile', 'Data & tools'][i] || g.title : g.title}
+              </h3>
+              <Tags items={g.items} />
+            </div>
+          ))}
+          <a class="inline" href={github}>
+            <Icon name="github" />
+            {l.t('مخزن‌های عمومی من در گیت‌هاب', 'My public repositories on GitHub')}
+            <Icon name="open" size={17} />
+          </a>
+        </div>
+      </section>
+    )}
+    {experience.length > 0 && (
+      <section class="block" id="experience">
+        <h2>{l.t(home.experience.title, 'Experience')}</h2>
+        {experience.map(({ data: p }) => (
+          <article>
+            <h3>
+              {p.position} · {p.organization}
+            </h3>
+            <small>
+              {l.date(p.start)}{' '}
+              {p.current ? l.t('تا امروز', '– present') : p.end ? l.date(p.end) : ''}
+            </small>
+            <p>{p.description}</p>
+            <Tags items={p.technologies} />
+          </article>
+        ))}
+      </section>
+    )}
+    {achievements.length > 0 && (
+      <section class="block" id="achievements">
+        <h2>{l.t(home.achievements.title, 'Achievements')}</h2>
+        {achievements.map(({ data: p }) => (
+          <article>
+            <h3>{p.title}</h3>
+            <small>{format(p.date)}</small>
+            <p>{p.description}</p>
+            {p.certificate && <a href={p.certificate}>{l.t('گواهی', 'Certificate')}</a>}
+          </article>
+        ))}
+      </section>
+    )}
+    {nav.includes('posts') && (
+      <section id="posts" class="block split">
+        <h2>{l.notes}</h2>
+        <div>
+          {posts.map(({ data: p }) => {
+            const post = (en && notes[p.slug]) || p
+            return (
+              <a class="note" href={l.link('posts/' + p.slug + '/')}>
+                <small>
+                  {post.category} · {l.date(p.date)}
+                </small>
+                <h3>
+                  {post.title} <Icon name="open" size={18} />
+                </h3>
+                <p>{post.summary}</p>
+              </a>
+            )
+          })}
+        </div>
+      </section>
+    )}
+    {nav.includes('contact') && (
+      <section class="block" id="contact">
+        <h2>{l.collab}</h2>
+        <p>{l.message}</p>
+        <div class="actions">
+          <a href={contact} class="btn primary">
+            <Icon name="plane" />
+            <bdi>{telegram}</bdi>
+          </a>
+          <button
+            id="copy"
+            class="circle"
+            aria-label={l.copy}
+            title={l.copy}
+            data-username={telegram}
+            data-done={l.done}
+            data-error={l.failed}
+          >
+            <Icon name="copy" />
+          </button>
+          {profile.email && (
+            <a class="inline" href={href('mailto:' + profile.email)}>
+              {profile.email}
+            </a>
+          )}
+          {profile.social.map((s) => (
+            <a href={href(s.url)} class="inline">
+              {en && s.icon === 'github' ? 'GitHub' : s.label}
+              <Icon name="open" size={17} />
+            </a>
+          ))}
+        </div>
+        <span class="feedback" role="status"></span>
+      </section>
+    )}
+  </div>
+</Layout>
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('#copy')
+  if (copy)
+    copy.onclick = async () => {
+      const status = document.querySelector('.feedback')!
+      try {
+        await navigator.clipboard.writeText(copy.dataset.username!)
+        status.textContent = copy.dataset.done!
+      } catch {
+        status.textContent = copy.dataset.error!
+      }
+    }
+</script>

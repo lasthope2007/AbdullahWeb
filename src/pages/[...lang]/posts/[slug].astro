@@ -1,0 +1,95 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import Tags from '../../../components/Tags.astro'
+import { render, type CollectionEntry } from 'astro:content'
+import { portfolio, href, minutes } from '../../../lib/site'
+import { languages, locale } from '../../../lib/locale'
+import { notes } from '../../../data/notes'
+export async function getStaticPaths() {
+  const { posts } = await portfolio()
+  return posts.flatMap((post, i) =>
+    languages.map((lang) => ({
+      params: { lang, slug: post.data.slug },
+      props: { post, previous: posts[i + 1]?.data.slug, next: posts[i - 1]?.data.slug },
+    })),
+  )
+}
+interface Props {
+  post: CollectionEntry<'posts'>
+  previous?: string
+  next?: string
+}
+const { post, previous, next } = Astro.props
+const en = Astro.params.lang === 'en'
+const l = locale(en)
+const p = post.data
+const text = (en && notes[p.slug]) || p
+const { Content } = await render(post)
+const url = encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href)
+---
+
+<Layout
+  en={en}
+  title={text.title}
+  description={en ? text.summary : p.seo || p.summary}
+  cover={p.cover}
+  published={p.date}
+  updated={p.updated}
+>
+  <article class="reading wrap detail">
+    <a class="inline" href={l.link('#posts')}>
+      {l.notes}
+    </a>
+    <h1>{text.title}</h1>
+    <small>
+      {text.category} · {l.date(p.date)} ·{' '}
+      {en
+        ? Number(p.minutes || Math.ceil((post.body || '').split(/\s+/).length / 200)) + ' min read'
+        : minutes(post) + ' دقیقه مطالعه'}
+    </small>
+    {p.cover && <img src={href(p.cover)} alt={p.alt || p.title} />}
+    {en && p.slug === 'rtl-spacing' ? (
+      <div>
+        <p>
+          Imagine a short rule beside each section title. In Persian it belongs on the right, and in
+          English on the left. With <code>border-right</code>, switching languages requires another
+          rule.
+        </p>
+        <h2>Where does the line start?</h2>
+        <p>
+          CSS logical properties follow the direction of the text. In horizontal writing,
+          inline-start is the side where you start reading.
+        </p>
+        <pre
+          tabindex="0"
+          dir="ltr"
+        ><code>{'.section-title {\n  border-inline-start: 3px solid currentColor;\n  padding-inline-start: 1rem;\n  margin-block: 2rem 1rem;\n}'}</code></pre>
+        <p>
+          Both the rule and the gap follow the text direction. The space above and below stays the
+          same.
+        </p>
+        <h2>Try it</h2>
+        <p>
+          Change the parent’s dir attribute from rtl to ltr. If the rule switches sides but the gap
+          stays put, look for a physical padding-right or margin-left declaration.
+        </p>
+        <p>
+          Physical positioning still makes sense for an element anchored to a fixed corner of a
+          picture. Ask whether its position should change with the reading direction.
+        </p>
+      </div>
+    ) : (
+      <Content />
+    )}
+    <Tags items={p.tags} />
+    <div class="row endlinks">
+      {l.t('اشتراک‌گذاری', 'Share')}
+      <a href={'https://t.me/share/url?url=' + url + '&text=' + encodeURIComponent(text.title)}>
+        Telegram
+      </a>
+      <a href={'https://www.linkedin.com/sharing/share-offsite/?url=' + url}>LinkedIn</a>
+      {previous && <a href={l.link('posts/' + previous + '/')}>{l.t('نوشتهٔ قبلی', 'Previous')}</a>}
+      {next && <a href={l.link('posts/' + next + '/')}>{l.t('نوشتهٔ بعدی', 'Next')}</a>}
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,147 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import Icon from '../../../components/Icon.astro'
+import Downloads from '../../../components/Downloads.astro'
+import Tags from '../../../components/Tags.astro'
+import { href, portfolio, home } from '../../../lib/site'
+import { locale, languages, localized, type Project } from '../../../lib/locale'
+import { release, assetURL } from '../../../data/release'
+import { existsSync } from 'node:fs'
+export async function getStaticPaths() {
+  const { projects } = await portfolio()
+  return projects.flatMap(({ data }, i) =>
+    languages.map((lang) => ({
+      params: { lang, slug: data.slug },
+      props: { project: data, next: projects[(i + 1) % projects.length].data },
+    })),
+  )
+}
+interface Props {
+  project: Project
+  next: Project
+}
+const en = Astro.params.lang === 'en'
+const l = locale(en)
+const p = localized(Astro.props.project, en)
+const next = localized(Astro.props.next, en)
+const app = p.slug === release.slug
+const share = '/assets/uploads/share-' + p.slug + '.webp'
+const software =
+  app && p.github
+    ? {
+        '@type': 'SoftwareApplication',
+        name: p.title,
+        operatingSystem: 'Android',
+        applicationCategory: 'SportsApplication',
+        softwareVersion: release.version,
+        datePublished: release.date,
+        downloadUrl: assetURL(p.github, 'apk'),
+        image: new URL(href(release.icon), Astro.site),
+      }
+    : undefined
+const gallery = [
+  ...(p.cover ? [{ image: p.cover, alt: app ? l.banner : l.desktop }] : []),
+  ...p.gallery.map((g, i) => ({ ...g, alt: i === 0 && !app ? l.mobile : g.alt })),
+]
+---
+
+<Layout
+  en={en}
+  title={p.title}
+  description={p.summary}
+  cover={existsSync('public' + share) ? share : p.cover}
+  software={software}
+>
+  <article class="wrap detail">
+    <a href={l.link(app ? '#apps' : p.kind === 'menu' ? '#menus' : '#projects')} class="inline">
+      <Icon name={en ? 'arrow' : 'right'} />
+      {l.work}
+    </a>
+    <div class="block split overview">
+      <div>
+        <small>
+          {p.category} {p.status && ' / ' + p.status}
+        </small>
+        <h1>
+          {app && <img src={href(release.icon)} width="72" height="72" alt="" />}
+          <bdi>{p.title}</bdi>
+        </h1>
+        <Tags items={p.technologies} />
+      </div>
+      <div>
+        <p>{p.description}</p>
+        <div class="actions">
+          {app && (
+            <a href="#download" class="btn primary">
+              {l.download}
+              <Icon name="download" size={18} />
+            </a>
+          )}
+          {p.live && (
+            <a class="btn primary" href={p.live}>
+              {l.live}
+              <Icon name="open" size={16} />
+            </a>
+          )}
+          {p.github && (
+            <a class="inline" href={p.github}>
+              <Icon name="github" />
+              {l.source}
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+    {gallery.length > 0 && (
+      <div class:list={['gallery', { single: gallery.length === 1 }]}>
+        {gallery.map(({ image, alt }, i) => (
+          <figure>
+            <a href={href(image)} class:list={['zoom', { phone: i === 1 && !app }]}>
+              <img src={href(image)} alt={alt + ' · ' + p.title} />
+              <Icon name="expand" />
+            </a>
+            <figcaption>{alt}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+    {app && p.github && <Downloads en={en} repo={p.github} />}
+    <div class="row endlinks">
+      {p.slug !== next.slug && (
+        <a class="inline" href={l.link('projects/' + next.slug + '/')}>
+          {l.related} <bdi>{next.title}</bdi>
+          <Icon name="open" />
+        </a>
+      )}
+      {home.contact.visible && (
+        <a class="inline" href={l.link('#contact')}>
+          {l.contact}
+          <Icon name="open" />
+        </a>
+      )}
+    </div>
+  </article>
+  <dialog aria-label={l.details}>
+    <button class="circle" aria-label={l.close}>
+      <Icon name="close" />
+    </button>
+    <img alt="" />
+  </dialog>
+</Layout>
+<script>
+  const dialog = document.querySelector('dialog')!
+  const image = dialog.querySelector('img')!
+  document.querySelectorAll<HTMLAnchorElement>('.zoom').forEach(
+    (a) =>
+      (a.onclick = (e) => {
+        if (e.ctrlKey || e.metaKey) return
+        e.preventDefault()
+        image.src = a.href
+        image.alt = a.querySelector('img')!.alt
+        dialog.showModal()
+      }),
+  )
+  dialog.onclick = (e) => {
+    if (e.target !== image) dialog.close()
+  }
+</script>

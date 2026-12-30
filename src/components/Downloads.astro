@@ -1,0 +1,64 @@
+---
+import { locale } from '../lib/locale'
+import Icon from './Icon.astro'
+import { assetURL, release } from '../data/release'
+interface Props {
+  en: boolean
+  repo: string
+}
+const { en, repo } = Astro.props
+const l = locale(en)
+---
+
+<section id="download" class="block">
+  <h2>{l.download}</h2>
+  <p>
+    <bdi>
+      Android · API 24+ · v{release.version} ({release.build})
+    </bdi>
+      /  <time datetime={release.date}>{l.date(new Date(release.date))}</time>
+  </p>
+  <div class="downloads">
+    {release.files.map(({ type, bytes, sha256 }) => (
+      <article>
+        <h3 dir="ltr">
+          {type.toUpperCase()} <small>{(bytes / 1048576).toFixed(2)} MiB</small>
+        </h3>
+        <p>{type === 'apk' ? l.apkText : l.aabText}</p>
+        <a class:list={['btn', { primary: type === 'apk' }]} href={assetURL(repo, type)}>
+          <span>{l[type]}</span>
+          <Icon name="download" size={18} />
+        </a>
+        <details>
+          <summary>SHA-256</summary>
+          <code dir="ltr">{sha256}</code>
+          <p dir="ltr">{bytes.toLocaleString('en')} bytes</p>
+        </details>
+      </article>
+    ))}
+  </div>
+  <details open>
+    <summary>{l.guide}</summary>
+    <ol>
+      {l.steps.map((s) => (
+        <li>{s}</li>
+      ))}
+    </ol>
+  </details>
+  <details>
+    <summary>{l.changes}</summary>
+    <p>{l.releaseNote}</p>
+    <a class="inline" href={repo + '/releases/tag/v' + release.version}>
+      GitHub · v{release.version}
+      <Icon name="open" size={16} />
+    </a>
+  </details>
+</section>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.downloads a').forEach((a) =>
+    a.addEventListener('click', () => {
+      a.setAttribute('aria-busy', 'true')
+      setTimeout(() => a.removeAttribute('aria-busy'), 1600)
+    }),
+  )
+</script>
