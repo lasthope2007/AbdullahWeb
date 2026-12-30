@@ -1,0 +1,33 @@
+{
+  "slug": "arta-zar",
+  "kind": "web",
+  "title": "آرتا زر",
+  "summary": "ویترینی برای طلا و زیورآلات ایرانی، با الهام از نقوش معماری اصفهان.",
+  "description": "قاب‌های طاقی، نقش‌های هندسی و ترکیب سبز و طلایی، مجموعه‌های نمونه را به هم پیوند می‌دهند. بازدیدکننده از دسته‌بندی به جزئیات قطعه و درخواست مشاوره می‌رسد. محتوای کاتالوگ و راهنماها با Pages CMS ویرایش می‌شود.",
+  "category": "وب‌سایت",
+  "cover": "/assets/uploads/arta-zar.webp",
+  "alt": "صفحهٔ نخست آرتا زر",
+  "gallery": [
+    {
+      "image": "/assets/uploads/arta-zar-mobile.webp",
+      "alt": "نمای موبایل آرتا زر"
+    }
+  ],
+  "technologies": [
+    "Astro",
+    "TypeScript",
+    "Pages CMS"
+  ],
+  "github": "https://github.com/lasthope2007/arta-zar",
+  "live": "https://lasthope2007.github.io/arta-zar/",
+  "status": "نمونهٔ نمایشی",
+  "order": 2,
+  "visible": true,
+  "en": {
+    "title": "Arta Zar",
+    "summary": "A jewelry catalog inspired by the architecture of Isfahan.",
+    "description": "Arched frames, geometric ornament and a green and gold palette connect the sample collections. Visitors can go from category to piece to consultation. The catalog and buying guides are edited through Pages CMS.",
+    "category": "Website",
+    "status": "Demo"
+  }
+}

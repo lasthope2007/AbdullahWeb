@@ -1,19 +1,28 @@
 {
   "slug": "karate-scoreboard",
-  "title": "امتیازشمار کاراته",
-  "category": "موبایل",
-  "summary": "ثبت امتیاز، زمان و جریمه‌های مسابقهٔ کومیته در اندروید.",
-  "description": "در Z-Score هر ورزشکار پنل امتیاز جداگانه دارد. داور می‌تواند زمان مبارزه را متوقف کند، آخرین تغییر را برگرداند و نتیجه را در تاریخچهٔ مسابقات نگه دارد.",
+  "title": "Z Scoreboard",
+  "category": "اپلیکیشن اندروید",
+  "summary": "امتیاز، زمان و جریمه‌های مبارزهٔ کومیته، در یک نمای افقی برای اندروید.",
+  "description": "برای ثبت یک مبارزه، نام ورزشکارها را وارد کنید. در دو پنل قرمز و آبی، امتیازهای یک، دو و سه‌تایی را ثبت کنید. اگر تصمیم داور تغییر کرد، زمان را نگه دارید، آخرین تغییر را برگردانید و مبارزه را ادامه دهید. تاریخچهٔ رویدادها برای مرور روند مسابقه در دسترس است.",
   "technologies": [
     "Flutter",
     "Dart",
     "Android"
   ],
-  "cover": "/assets/uploads/z-score-banner.webp",
-  "alt": "نمای برنامهٔ امتیازشمار کاراته",
+  "cover": "/assets/uploads/score.webp",
+  "alt": "بنر رسمی امتیازشمار کاراته",
   "gallery": [],
   "github": "https://github.com/lasthope2007/karate-scoreboard",
   "featured": true,
   "order": 2,
-  "visible": true
+  "visible": true,
+  "kind": "app",
+  "status": "منتشرشده",
+  "en": {
+    "title": "Z Scoreboard",
+    "category": "Android app",
+    "status": "Released",
+    "summary": "Track points, time and penalties for a kumite bout in one landscape view on Android.",
+    "description": "Enter the athletes’ names and use the red and blue panels to award one, two or three points. If a call changes, pause the timer, undo the last action and resume the bout. Review the event history to follow how the score evolved."
+  }
 }

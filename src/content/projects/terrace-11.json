@@ -1,0 +1,34 @@
+{
+  "slug": "terrace-11",
+  "kind": "menu",
+  "title": "تراس ۱۱",
+  "summary": "منوی انگلیسی کافه روی بام با عکس تمام‌صفحه و تایپ سریف.",
+  "description": "از روی تصویر ورودی می‌توان مستقیماً به منو یا اطلاعات بازدید رفت. انتخاب هر دسته نشانی صفحه را به‌روز می‌کند تا بتوان همان بخش منو را برای دیگران فرستاد.",
+  "category": "منوی دیجیتال",
+  "cover": "/assets/uploads/terrace-11.webp",
+  "alt": "صفحهٔ نخست تراس ۱۱",
+  "gallery": [
+    {
+      "image": "/assets/uploads/terrace-11-mobile.webp",
+      "alt": "نمای موبایل تراس ۱۱"
+    }
+  ],
+  "technologies": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Vite"
+  ],
+  "github": "https://github.com/lasthope2007/test4menu",
+  "live": "https://lasthope2007.github.io/test4menu/",
+  "status": "نمونهٔ نمایشی",
+  "order": 6,
+  "visible": true,
+  "en": {
+    "title": "Terrace 11",
+    "summary": "An English rooftop café menu with full-bleed photography and serif type.",
+    "description": "The opening photograph leads directly to the menu or visitor information. Selecting a category updates the URL so guests can share a link to that part of the menu.",
+    "category": "Digital menu",
+    "status": "Demo"
+  }
+}

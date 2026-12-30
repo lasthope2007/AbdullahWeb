@@ -101,6 +101,7 @@ content:
             required: true
             options:
               values:
+                - {value: '#f5f5f5', label: سفید}
                 - {value: '#47deed', label: فیروزه‌ای}
                 - {value: '#74c7ff', label: آبی آسمانی}
                 - {value: '#89f2ce', label: سبز دریایی}
@@ -136,6 +137,25 @@ content:
     view: {fields: [title, category, visible, order], primary: title}
     fields:
       - {name: title, type: string, label: نام پروژه, required: true}
+      - name: kind
+        label: گروه
+        type: select
+        default: web
+        options:
+          values:
+            - {value: web, label: وب‌سایت}
+            - {value: shop, label: فروشگاه}
+            - {value: app, label: برنامه}
+            - {value: menu, label: منو}
+      - name: en
+        label: ترجمهٔ انگلیسی
+        type: object
+        fields:
+          - {name: title, type: string, label: عنوان}
+          - {name: summary, type: text, label: معرفی}
+          - {name: description, type: text, label: شرح}
+          - {name: category, type: string, label: دسته}
+          - {name: status, type: string, label: وضعیت}
       - {name: slug, component: slug}
       - {name: summary, type: text, label: معرفی کوتاه, required: true}
       - {name: description, type: text, label: شرح کامل, required: true}

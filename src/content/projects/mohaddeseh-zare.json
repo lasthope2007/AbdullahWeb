@@ -1,0 +1,33 @@
+{
+  "slug": "mohaddeseh-zare",
+  "kind": "web",
+  "title": "محدثه زارع",
+  "summary": "وب‌سایت شخصی و مجلهٔ آموزشی حقوق برای کارآموز وکالت در شیراز.",
+  "description": "در صفحهٔ نخست، معرفی محدثه زارع در کنار دو مسیر مطالعه و تماس قرار دارد. فهرست موضوعی و جست‌وجو به خواننده کمک می‌کنند به یادداشت مرتبط برسد. نوشته‌ها به صورت صفحه‌های ایستا روی GitHub Pages منتشر می‌شوند.",
+  "category": "وب‌سایت حقوقی و وکالت",
+  "cover": "/assets/uploads/mohaddeseh-zare.webp",
+  "alt": "صفحهٔ نخست محدثه زارع",
+  "gallery": [
+    {
+      "image": "/assets/uploads/mohaddeseh-zare-mobile.webp",
+      "alt": "نمای موبایل محدثه زارع"
+    }
+  ],
+  "technologies": [
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS"
+  ],
+  "github": "https://github.com/lasthope2007/mohaddeseh-zare-lawyer",
+  "live": "https://mohaddesehzare.ir/",
+  "status": "آنلاین",
+  "order": 3,
+  "visible": true,
+  "en": {
+    "title": "Mohaddeseh Zare",
+    "summary": "A personal site and legal education journal for a trainee lawyer in Shiraz.",
+    "description": "The introduction gives readers two paths, reading an article or making contact. Topic navigation and search help readers find relevant notes. The journal is exported as static pages for GitHub Pages.",
+    "category": "Legal website",
+    "status": "Live"
+  }
+}
