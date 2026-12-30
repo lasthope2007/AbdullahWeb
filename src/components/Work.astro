@@ -1,0 +1,171 @@
+---
+import { href } from '../lib/site'
+import { locale, localized, type Project } from '../lib/locale'
+import { release } from '../data/release'
+import Icon from './Icon.astro'
+import { existsSync } from 'node:fs'
+interface Props {
+  en: boolean
+  items: Project[]
+}
+const { en, items } = Astro.props
+const l = locale(en)
+const projects = items.map((p) => localized(p, en))
+const featured = projects.find((p) => p.slug === release.slug)
+const filters = Object.entries(l.categories).filter(
+  ([key]) => key === 'all' || items.some((p) => p.kind === key),
+)
+const link = (p: Project) => l.link('projects/' + p.slug + '/')
+function sources(p: Project) {
+  const small = '/assets/uploads/' + p.slug + '-small.webp'
+  if (p.cover === '/assets/uploads/' + p.slug + '.webp' && existsSync('public' + small))
+    return href(small) + ' 720w, ' + href(p.cover) + ' 1440w'
+}
+---
+
+<div id="featured" class="wrap">
+  {featured && (
+    <section id="apps" class="feature block">
+      <div>
+        <div class="eyebrow">{l.feature}</div>
+        <h2 dir="ltr">
+          <img width="58" height="58" loading="lazy" src={href(release.icon)} alt="" />Z Scoreboard
+        </h2>
+        <p>{featured.summary}</p>
+        <div class="meta">
+          <bdi>Android</bdi>  /  <bdi>v{release.version}</bdi>
+        </div>
+        <div class="actions">
+          <a href={link(featured)} class="btn primary">
+            {l.more}
+            <Icon name="download" size={18} />
+          </a>
+        </div>
+      </div>
+      {featured.cover && (
+        <a class="art" href={link(featured)}>
+          <img
+            src={href(featured.cover)}
+            srcset={
+              featured.cover.endsWith('/score.webp')
+                ? href('assets/uploads/score-small.webp') +
+                  ' 720w, ' +
+                  href(featured.cover) +
+                  ' 1440w'
+                : undefined
+            }
+            sizes="(max-width:740px) 90vw, 50vw"
+            width="1440"
+            height="810"
+            loading="lazy"
+            alt={l.banner + ' · Z Scoreboard'}
+          />
+        </a>
+      )}
+    </section>
+  )}
+  <section id="projects" class="block">
+    <h2>{l.selected}</h2>
+    <div class="filters" role="group" aria-label={l.work}>
+      {filters.map(([key, label]) => (
+        <button data-filter={key} aria-pressed={key === 'all'}>
+          {label}
+        </button>
+      ))}
+    </div>
+    <span id="count" class="sr" aria-live="polite" data-label={l.work}></span>
+    <div class="works">
+      {projects
+        .filter((p) => p.kind !== 'menu')
+        .map((p) => (
+          <article
+            class:list={['work', { wide: p.kind === 'shop', highlight: p === featured }]}
+            data-kind={p.kind}
+            hidden={p === featured}
+          >
+            <a class="worklink" href={link(p)}>
+              {p.cover && (
+                <div class="frame">
+                  <img
+                    loading="lazy"
+                    width="1440"
+                    height={p === featured ? 810 : 900}
+                    alt=""
+                    src={href(p.cover)}
+                    srcset={sources(p)}
+                    sizes={
+                      p.kind === 'shop'
+                        ? '(max-width:740px) 90vw, 70vw'
+                        : '(max-width:740px) 90vw, 45vw'
+                    }
+                  />
+                </div>
+              )}
+              <div class="row">
+                <h3>{p.title}</h3>
+                <Icon name="open" />
+              </div>
+              <small>{p.category}</small>
+            </a>
+            <p>{p.summary}</p>
+          </article>
+        ))}
+    </div>
+    <section id="menus" hidden={!items.some((p) => p.kind === 'menu')}>
+      <h2>{l.categories.menu}</h2>
+      <div class="menus">
+        {projects
+          .filter((p) => p.kind === 'menu')
+          .map((p) => (
+            <article class="work" data-kind="menu">
+              <a class="worklink" href={link(p)}>
+                {(p.gallery[0] || p.cover) && (
+                  <div class="phone">
+                    <img
+                      loading="lazy"
+                      width="390"
+                      height="844"
+                      alt={p.title}
+                      src={href(p.gallery[0]?.image || p.cover!)}
+                    />
+                  </div>
+                )}
+                <div class="row">
+                  <h3>{p.title}</h3>
+                  <Icon name="open" size={18} />
+                </div>
+              </a>
+              <p>{p.summary}</p>
+              {p.live && (
+                <a class="inline" href={p.live}>
+                  {l.live}
+                  <Icon name="open" size={16} />
+                </a>
+              )}
+            </article>
+          ))}
+      </div>
+    </section>
+  </section>
+</div>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]')
+  const cards = document.querySelectorAll<HTMLElement>('[data-kind]')
+  const count = document.querySelector<HTMLElement>('#count')!
+  const menus = document.querySelector<HTMLElement>('#menus')!
+  function filter(key: string) {
+    let total = 0
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)))
+    cards.forEach((card) => {
+      card.hidden = key === 'all' ? card.classList.contains('highlight') : card.dataset.kind !== key
+      if (!card.hidden) total++
+    })
+    menus.hidden = !menus.querySelector('article:not([hidden])')
+    count.textContent =
+      count.dataset.label + ' ' + total.toLocaleString(document.documentElement.lang)
+  }
+  buttons.forEach((b) => (b.onclick = () => filter(b.dataset.filter!)))
+  document
+    .querySelectorAll('a[href$="#menus"],a[href$="#projects"]')
+    .forEach((a) => a.addEventListener('click', () => filter('all')))
+</script>

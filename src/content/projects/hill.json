@@ -1,0 +1,34 @@
+{
+  "slug": "hill",
+  "kind": "menu",
+  "title": "کافه هیل",
+  "summary": "قهوه، نوشیدنی و دسر در منویی روشن با رنگ‌های گرم.",
+  "description": "تب‌های افقی روی موبایل بین گروه‌ها جابه‌جا می‌شوند. عکس هر نوشیدنی کنار قیمت تومانی قرار دارد و با باز کردن آن می‌توان مواد اولیه و وضعیت موجودی را دید.",
+  "category": "منوی دیجیتال",
+  "cover": "/assets/uploads/hill.webp",
+  "alt": "صفحهٔ نخست کافه هیل",
+  "gallery": [
+    {
+      "image": "/assets/uploads/hill-mobile.webp",
+      "alt": "نمای موبایل کافه هیل"
+    }
+  ],
+  "technologies": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS"
+  ],
+  "github": "https://github.com/lasthope2007/test9menu",
+  "live": "https://lasthope2007.github.io/test9menu/",
+  "status": "نمونهٔ نمایشی",
+  "order": 4,
+  "visible": true,
+  "en": {
+    "title": "Hill Café",
+    "summary": "Coffee, drinks and desserts in a warm, light menu.",
+    "description": "Horizontal tabs let mobile visitors switch categories. Each drink pairs a photo with its price in tomans. Opening an item reveals ingredients and availability.",
+    "category": "Digital menu",
+    "status": "Demo"
+  }
+}

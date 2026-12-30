@@ -1,0 +1,34 @@
+{
+  "slug": "menuverse",
+  "kind": "menu",
+  "title": "منوورس",
+  "summary": "منوی تیره با عکس‌های پرکنتراست و مرور سه‌بعدی دسته‌ها.",
+  "description": "با لمس، کشیدن یا کلیدهای جهت می‌توان دسته‌ها را مرور کرد. جست‌وجوی فارسی و فیلتر علاقه‌مندی‌ها فهرست غذاها را کوتاه‌تر می‌کنند. رنگ نارنجی روی پس‌زمینهٔ تیره، مسیر ورود به منو را مشخص می‌کند.",
+  "category": "منوی دیجیتال",
+  "cover": "/assets/uploads/menuverse.webp",
+  "alt": "صفحهٔ نخست منوورس",
+  "gallery": [
+    {
+      "image": "/assets/uploads/menuverse-mobile.webp",
+      "alt": "نمای موبایل منوورس"
+    }
+  ],
+  "technologies": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "JSON"
+  ],
+  "github": "https://github.com/lasthope2007/test2menu",
+  "live": "https://lasthope2007.github.io/test2menu/",
+  "status": "نمونهٔ نمایشی",
+  "order": 7,
+  "visible": true,
+  "en": {
+    "title": "Menuverse",
+    "summary": "A dark menu with high-contrast photography and a 3D category carousel.",
+    "description": "Guests can browse categories by touch, drag or arrow keys. Persian search and a favorites filter narrow the selection. Orange accents on a dark background guide the eye to the menu.",
+    "category": "Digital menu",
+    "status": "Demo"
+  }
+}

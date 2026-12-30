@@ -1,0 +1,34 @@
+{
+  "slug": "saven-store",
+  "kind": "shop",
+  "title": "ساون استور",
+  "summary": "مقایسهٔ کالاهای دیجیتال، بررسی قیمت و انتخاب قطعات کامپیوتر.",
+  "description": "در ساون، جست‌وجو نقطهٔ شروع انتخاب است. دسته‌های تصویری، مقایسهٔ مشخصات و سابقهٔ قیمت به خریدار کمک می‌کنند گزینه‌ها را کنار هم ببیند. ابزار ساخت سیستم هم انتخاب قطعه‌ها را مرحله‌به‌مرحله پیش می‌برد. خرید و پرداخت در خود سایت انجام نمی‌شود.",
+  "category": "فروشگاه اینترنتی",
+  "cover": "/assets/uploads/saven-store.webp",
+  "alt": "صفحهٔ نخست ساون استور",
+  "gallery": [
+    {
+      "image": "/assets/uploads/saven-store-mobile.webp",
+      "alt": "نمای موبایل ساون استور"
+    }
+  ],
+  "technologies": [
+    "Next.js",
+    "TypeScript",
+    "Prisma",
+    "PostgreSQL"
+  ],
+  "github": "https://github.com/lasthope2007/saven",
+  "live": "https://savenstore.ir/",
+  "status": "آنلاین",
+  "order": 1,
+  "visible": true,
+  "en": {
+    "title": "Saven Store",
+    "summary": "Compare electronics, check prices and choose PC components.",
+    "description": "Search leads into a visual catalog. Shoppers can compare specifications and price history or assemble a PC one part at a time. The site supports purchase decisions without handling checkout or payment.",
+    "category": "Online store",
+    "status": "Live"
+  }
+}

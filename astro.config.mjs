@@ -11,7 +11,7 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (url) => !url.endsWith('/404/') })],
   devToolbar: { enabled: false },
   markdown: {
     processor: unified({

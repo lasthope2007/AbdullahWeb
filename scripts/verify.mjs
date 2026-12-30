@@ -16,17 +16,33 @@ function scan(node, ids, url) {
     ids.add(a.id)
   }
   if (node.tagName === 'img') assert('alt' in a)
+  if (a.property === 'og:image') refs.push(new URL(a.content, url))
+  if (a.srcset)
+    for (const item of a.srcset.split(',')) refs.push(new URL(item.trim().split(' ')[0], url))
   for (const k of ['href', 'src']) if (a[k]) refs.push(new URL(a[k], url))
   for (const child of node.childNodes || []) scan(child, ids, url)
 }
 for (const path of globSync('**/*.html', { cwd: 'dist' })) {
   const url = new URL(base + path.replaceAll('\\', '/').replace(/index\.html$/, ''), site)
   const html = read('dist/' + path)
+  assert(html.includes('Content-Security-Policy'))
+  assert(
+    !/-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{32,}|github_pat_[a-zA-Z0-9_]{40,}/.test(
+      html,
+    ),
+  )
   const ids = new Set()
   pages.set(url.pathname, ids)
   scan(parse(html), ids, url)
-  assert(html.includes('lang="fa"') && html.includes('dir="rtl"'))
+  const en = url.pathname.startsWith(base + 'en/')
+  assert(html.includes(en ? 'lang="en" dir="ltr"' : 'lang="fa-IR" dir="rtl"'), url.href)
   assert.equal(html.match(/<h1\b/g)?.length, 1)
+  if (url.pathname.endsWith('/404.html') || url.pathname.endsWith('/404/')) {
+    assert(html.includes('noindex'))
+    continue
+  }
+  for (const lang of ['fa-IR', 'en', 'x-default']) assert(html.includes('hreflang="' + lang + '"'))
+  assert(html.includes('application/ld+json'))
   assert(html.includes('rel="canonical" href="' + url.href + '"'), url.href)
   assert(sitemap.includes('<loc>' + url.href + '</loc>'))
 }
@@ -35,7 +51,8 @@ for (const url of refs) {
   if (url.origin !== site.origin) continue
   assert(url.pathname.startsWith(base), url.href)
   if (pages.has(url.pathname)) {
-    if (url.hash) assert(pages.get(url.pathname).has(decodeURIComponent(url.hash.slice(1))), url.href)
+    if (url.hash)
+      assert(pages.get(url.pathname).has(decodeURIComponent(url.hash.slice(1))), url.href)
   } else assert(existsSync('dist/' + decodeURIComponent(url.pathname.slice(base.length))), url.href)
 }
 const home = JSON.parse(read('src/data/home.json'))

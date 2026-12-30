@@ -29,6 +29,8 @@ export const collections = {
     loader: loader('projects'),
     schema: z.object({
       ...common,
+      kind: z.enum(['shop','web','app','menu']).default('web'),
+      en: z.object({title:text,summary:text,description:text,category:text,status:text}).optional(),
       visible,
       description: text,
       technologies: tech,

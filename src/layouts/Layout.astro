@@ -1,154 +1,236 @@
 ---
 import '@fontsource-variable/vazirmatn'
+import '@fontsource-variable/manrope'
 import '../styles/site.css'
-import { site, profile, home, href, portfolio, fa } from '../lib/site'
+import { href, base, profile, portfolio, site } from '../lib/site'
+import { locale, contact, github } from '../lib/locale'
 import Icon from '../components/Icon.astro'
-import Social from '../components/Social.astro'
+import { release } from '../data/release'
 interface Props {
+  en?: boolean
   title?: string
   description?: string
   cover?: string
-  article?: boolean
-  publishedTime?: Date
-  modifiedTime?: Date
+  published?: Date
+  updated?: Date
+  software?: object
+  error?: boolean
 }
-const { title, description = site.description, cover, article, publishedTime, modifiedTime } = Astro.props
-const { nav } = await portfolio()
-const fullTitle = title ? title + ' | ' + profile.name : site.title
-const canonical = new URL(Astro.url.pathname, Astro.site)
-const image = new URL(href(cover || site.share || site.ocean), Astro.site)
+const { en = false, title, description, cover, published, updated, software, error } = Astro.props
+const l = locale(en)
+const { projects, nav } = await portfolio()
+const full = title ? title + ' | ' + l.name : l.title
+const desc = description || l.desc
+const abs = (path: string) => new URL(path, Astro.site).href
+const path = Astro.url.pathname.slice(base.length).replace(/^en\//, '')
+const fa = href(path),
+  eng = href('en/' + path)
+const canonical = abs(error && !en ? href('404.html') : en ? eng : fa)
+const image = abs(href(cover || site.share || site.ocean))
 const person = {
   '@type': 'Person',
-  name: profile.name,
-  url: new URL(href(''), Astro.site),
-  sameAs: profile.social?.map((s) => s.url),
-  jobTitle: profile.role,
-  description: profile.bio.join(' '),
-  knowsAbout: [profile.focus, profile.interests, profile.learning].filter(Boolean),
+  name: l.name,
+  url: abs(l.link()),
+  sameAs: [github, contact],
+  jobTitle: l.t(profile.role, 'Software developer'),
 }
-const structured = article
-  ? {
-      '@type': 'BlogPosting',
-      headline: title,
-      description,
-      image,
-      author: person,
-      url: canonical,
-      datePublished: publishedTime?.toISOString(),
-      dateModified: (modifiedTime || publishedTime)?.toISOString(),
-    }
-  : person
-const accent = /^#[0-9a-f]{6}$/i.test(site.accent) ? site.accent : '#47deed'
+const graph: object[] = [
+  person,
+  { '@type': 'WebSite', url: abs(l.link()), name: l.title, inLanguage: l.lang },
+]
+if (software) graph.push(software)
+if (published)
+  graph.push({
+    '@type': 'BlogPosting',
+    headline: title,
+    description: desc,
+    author: person,
+    image,
+    url: canonical,
+    datePublished: published,
+    dateModified: updated || published,
+  })
+if (title && !error)
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [l.home, title].map((name, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item: i ? canonical : abs(l.link()),
+    })),
+  })
+const links = [
+  ['home', l.home],
+  ...(nav.includes('projects') ? [['projects', l.work]] : []),
+  ...(projects.some((p) => p.data.slug === release.slug) ? [['apps', l.categories.app]] : []),
+  ...(projects.some((p) => p.data.kind === 'menu') ? [['menus', l.categories.menu]] : []),
+  ...(nav.includes('about') ? [['about', l.about]] : []),
+]
 ---
 
 <!doctype html>
-<html lang="fa" dir="rtl" style={'--accent:' + accent}>
+<html lang={l.lang} dir={en ? 'ltr' : 'rtl'} data-entry={!title && !en ? 'yes' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content={profile.name} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#080808" />
+    {error && <meta name="robots" content="noindex" />}
+    <title>{full}</title>
+    <meta name="description" content={desc} />
+    <meta name="author" content={l.name} />
     <link rel="canonical" href={canonical} />
-    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-    <link rel="icon" href={href('/favicon.ico')} sizes="any" />
-    <link rel="icon" href={href('/favicon-32x32.png')} sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
-    <meta name="theme-color" content="#030d1c" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content={article ? 'article' : 'website'} />
-    {article && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
-    {article && (modifiedTime || publishedTime) && <meta property="article:modified_time" content={(modifiedTime || publishedTime)!.toISOString()} />}
-    <meta property="og:locale" content="fa_IR" />
-    <meta property="og:image" content={image} />
+    {!error &&
+      [
+        ['fa-IR', fa],
+        ['en', eng],
+        ['x-default', fa],
+      ].map(([lang, url]) => <link rel="alternate" hreflang={lang} href={abs(url)} />)}
+    <link rel="sitemap" href={href('sitemap-index.xml')} type="application/xml" />
+    <link rel="icon" href={href('favicon-32x32.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={href('apple-touch-icon.png')} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    <meta property="og:locale" content={en ? 'en_US' : 'fa_IR'} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={full} />
+    <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={image} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {published && (
+      <meta property="article:modified_time" content={(updated || published).toISOString()} />
+    )}
     <script
       type="application/ld+json"
-      set:html={JSON.stringify({ '@context': 'https://schema.org', ...structured }).replace(
+      set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
         /</g,
         '\\u003c',
       )}
     />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('az-theme') === 'light')
+          document.documentElement.dataset.theme = 'light'
+        if (
+          localStorage.getItem('az-lang') === 'en' &&
+          document.documentElement.dataset.entry === 'yes'
+        )
+          location.replace(new URL('en/', location.href).pathname + location.search + location.hash)
+      } catch {}
+    </script>
   </head>
-  <body id="top" class:list={{ detail: !!title }}>
+  <body
+    id="top"
+    style={{ '--accent': /^#[\da-f]{6}$/i.test(site.accent) ? site.accent : '#f5f5f5' }}
+  >
     <a class="skip" href="#main">
-      رفتن به محتوای اصلی
+      {l.skip}
     </a>
-    <header>
+    <header class="header">
       <div class="wrap bar">
-        <a
-          class="logo"
-          style={{ '--mark': 'url(' + JSON.stringify(href(site.logo)) + ')' }}
-          href={href('#home')}
-          aria-label={profile.name}
-        >
-          <img src={href(site.logo)} alt={profile.name} width="70" height="70" />
+        <a class="logo" href={l.link('#home')} aria-label={l.name}>
+          <img src={href(site.logo)} alt="" width="68" height="38" />
         </a>
-        <button id="toggle" aria-label="فهرست" aria-controls="nav" aria-expanded="false">
-          <Icon name="menu" size={27} />
-          <Icon name="close" size={27} />
+        <button id="toggle" aria-expanded="false" aria-controls="nav" aria-label={l.nav}>
+          <Icon name="menu" />
+          <Icon name="close" />
         </button>
-        <nav id="nav" aria-label="فهرست اصلی">
-          <a href={href('#home')} aria-current={!title ? 'location' : undefined}>
-            {home.home}
-          </a>
-          {nav
-            .filter((s) => s !== 'contact')
-            .map((s) => (
-              <a href={href('#' + s)}>{home[s].label}</a>
-            ))}
+        <nav id="nav" aria-label={l.nav}>
+          {links.map(([key, label]) => (
+            <a href={l.link('#' + key)}>{label}</a>
+          ))}
+          {nav.includes('contact') && (
+            <a class="compact" href={l.link('#contact')}>
+              {l.contact}
+            </a>
+          )}
         </nav>
-        {nav.includes('contact') ? (
-          <a class="connect btn" href={href('#contact')}>
-            {home.contact.label}
-            <Icon name="plane" size={18} />
+        <div class="tools">
+          <button id="theme" aria-label={l.theme} aria-pressed="false" title={l.theme}>
+            <Icon name="sun" />
+            <Icon name="moon" />
+          </button>
+          <a
+            class="lang"
+            href={error ? (en ? href('404.html') : href('en/404/')) : en ? fa : eng}
+            lang={en ? 'fa' : 'en'}
+            aria-label={en ? 'فا — فارسی' : 'EN — English'}
+            dir="ltr"
+          >
+            <Icon name="globe" size={18} />
+            {en ? 'فا' : 'EN'}
           </a>
-        ) : (
-          <span />
-        )}
+          {nav.includes('contact') && (
+            <a class="btn headbtn" href={l.link('#contact')}>
+              {l.contact}
+              <Icon name="open" size={17} />
+            </a>
+          )}
+        </div>
       </div>
+      <div class="progress"></div>
     </header>
     <main id="main">
       <slot />
     </main>
-    <footer class="wrap">
-      <div class="row">
-        <a
-          class="logo"
-          style={{ '--mark': 'url(' + JSON.stringify(href(site.logo)) + ')' }}
-          href={href('#home')}
-        >
-          <img src={href(site.logo)} alt={profile.name} height="64" width="64" />
-        </a>
-        <p>{site.footer}</p>
-        <a class="top" href="#top" aria-label="بازگشت به بالا">
-          <Icon name="up" />
-        </a>
-      </div>
-      <div class="row footnav">
-        {nav.map((s) => (
-          <a href={href('#' + s)}>{home[s].label}</a>
-        ))}
-      </div>
-      <div class="row small">
-        <span>
-          © {fa(new Date().getFullYear())} {profile.name}
-        </span>
-        <Social />
+    <footer>
+      <div class="wrap">
+        <div class="row">
+          <a class="logo" href={l.link()}>
+            <img src={href(site.logo)} alt={l.name} width="68" height="38" />
+          </a>
+          <strong>{l.name}</strong>
+          <span>{l.footer}</span>
+          <a class="circle" aria-label={l.top} href="#top">
+            <Icon name="up" />
+          </a>
+        </div>
+        <div class="row footlinks">
+          {links.map(([key, label]) => (
+            <a href={l.link('#' + key)}>{label}</a>
+          ))}
+          {nav.includes('posts') && <a href={l.link('#posts')}>{l.notes}</a>}
+          <a href={contact}>Telegram</a>
+          <a href={github}>GitHub</a>
+          <span>
+            © {new Date().getFullYear().toLocaleString(l.lang, { useGrouping: false })} {l.name}
+          </span>
+        </div>
       </div>
     </footer>
     <script>
       const header = document.querySelector('header')!
+      const theme = document.querySelector<HTMLButtonElement>('#theme')!
+      const html = document.documentElement
+      function setTheme(light: boolean) {
+        html.dataset.theme = light ? 'light' : 'dark'
+        theme.setAttribute('aria-pressed', String(light))
+        document
+          .querySelector('meta[name=theme-color]')!
+          .setAttribute('content', light ? '#fafafa' : '#080808')
+      }
+      setTheme(html.dataset.theme === 'light')
+      theme.onclick = () => {
+        setTheme(html.dataset.theme !== 'light')
+        try {
+          localStorage.setItem('az-theme', html.dataset.theme!)
+        } catch {}
+      }
+      const lang = document.querySelector<HTMLAnchorElement>('.lang')!
+      lang.onclick = () => {
+        lang.hash = location.hash
+        try {
+          localStorage.setItem('az-lang', lang.lang)
+        } catch {}
+      }
       const toggle = document.querySelector<HTMLButtonElement>('#toggle')!
-      const links = [...header.querySelectorAll<HTMLAnchorElement>('a:not(.logo)')]
       function menu(open: boolean) {
-        toggle.setAttribute('aria-expanded', String(open))
         header.classList.toggle('open', open)
+        toggle.setAttribute('aria-expanded', String(open))
       }
       toggle.onclick = () => menu(!header.classList.contains('open'))
       document.addEventListener('click', (e) => {
@@ -163,19 +245,26 @@ const accent = /^#[0-9a-f]{6}$/i.test(site.accent) ? site.accent : '#47deed'
       header.addEventListener('focusout', (e) => {
         if (!header.contains(e.relatedTarget as Node)) menu(false)
       })
+      const anchors = Array.from(document.querySelectorAll<HTMLAnchorElement>('#nav a')).map(
+        (a) => ({ a, node: document.querySelector(a.hash) }),
+      )
+      const progress = document.querySelector<HTMLElement>('.progress')!
       function track() {
-        header.classList.toggle('solid', window.scrollY > 35)
-        if (!document.querySelector('#home')) return
-        const current = links
-          .filter(
-            (a) =>
-              (document.querySelector(a.hash)?.getBoundingClientRect().top ?? Infinity) <=
-              innerHeight * 0.35,
-          )
-          .pop()
-        for (const a of links)
-          if (a === current) a.setAttribute('aria-current', 'location')
+        let best = -Infinity,
+          active
+        for (const { a, node } of anchors)
+          if (node) {
+            const top = node.getBoundingClientRect().top
+            if (top <= innerHeight * 0.32 && top > best) {
+              best = top
+              active = a
+            }
+          }
+        for (const { a } of anchors)
+          if (a === active) a.setAttribute('aria-current', 'location')
           else a.removeAttribute('aria-current')
+        progress.style.transform =
+          'scaleX(' + scrollY / Math.max(1, html.scrollHeight - innerHeight) + ')'
       }
       track()
       window.addEventListener('scroll', track, { passive: true })
