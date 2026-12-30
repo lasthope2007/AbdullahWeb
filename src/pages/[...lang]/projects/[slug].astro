@@ -25,6 +25,8 @@ const l = locale(en)
 const p = localized(Astro.props.project, en)
 const next = localized(Astro.props.next, en)
 const app = p.slug === release.slug
+const icon = app ? release.icon : p.icon
+const webApp = !app && p.kind === 'app' && p.live
 const share = '/assets/uploads/share-' + p.slug + '.webp'
 const software =
   app && p.github
@@ -38,7 +40,16 @@ const software =
         downloadUrl: assetURL(p.github, 'apk'),
         image: new URL(href(release.icon), Astro.site),
       }
-    : undefined
+    : webApp
+      ? {
+          '@type': 'WebApplication',
+          name: p.title,
+          url: p.live,
+          description: p.summary,
+          applicationCategory: 'BusinessApplication',
+          inLanguage: 'fa-IR',
+        }
+      : undefined
 const gallery = [
   ...(p.cover ? [{ image: p.cover, alt: app ? l.banner : l.desktop }] : []),
   ...p.gallery.map((g, i) => ({ ...g, alt: i === 0 && !app ? l.mobile : g.alt })),
@@ -63,7 +74,7 @@ const gallery = [
           {p.category} {p.status && ' / ' + p.status}
         </small>
         <h1>
-          {app && <img src={href(release.icon)} width="72" height="72" alt="" />}
+          {icon && <img src={href(icon)} width="72" height="72" alt="" />}
           <bdi>{p.title}</bdi>
         </h1>
         <Tags items={p.technologies} />
@@ -79,7 +90,7 @@ const gallery = [
           )}
           {p.live && (
             <a class="btn primary" href={p.live}>
-              {l.live}
+              {webApp ? l.t('اجرای برنامه', 'Open app') : l.live}
               <Icon name="open" size={16} />
             </a>
           )}

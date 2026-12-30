@@ -40,6 +40,12 @@ function sources(p: Project) {
             {l.more}
             <Icon name="download" size={18} />
           </a>
+          {projects.some((p) => p.kind === 'app' && p !== featured) && (
+            <a class="inline" href="#projects" data-apps>
+              {l.t('همهٔ اپلیکیشن‌ها', 'All apps')}
+              <Icon name="down" size={17} />
+            </a>
+          )}
         </div>
       </div>
       {featured.cover && (
@@ -79,7 +85,7 @@ function sources(p: Project) {
         .filter((p) => p.kind !== 'menu')
         .map((p) => (
           <article
-            class:list={['work', { wide: p.kind === 'shop', highlight: p === featured }]}
+            class:list={['work', { highlight: p === featured }]}
             data-kind={p.kind}
             hidden={p === featured}
           >
@@ -93,11 +99,7 @@ function sources(p: Project) {
                     alt=""
                     src={href(p.cover)}
                     srcset={sources(p)}
-                    sizes={
-                      p.kind === 'shop'
-                        ? '(max-width:740px) 90vw, 70vw'
-                        : '(max-width:740px) 90vw, 45vw'
-                    }
+                    sizes="(max-width:740px) 90vw, 45vw"
                   />
                 </div>
               )}
@@ -167,5 +169,7 @@ function sources(p: Project) {
   buttons.forEach((b) => (b.onclick = () => filter(b.dataset.filter!)))
   document
     .querySelectorAll('a[href$="#menus"],a[href$="#projects"]')
-    .forEach((a) => a.addEventListener('click', () => filter('all')))
+    .forEach((a) =>
+      a.addEventListener('click', () => filter(a.hasAttribute('data-apps') ? 'app' : 'all')),
+    )
 </script>

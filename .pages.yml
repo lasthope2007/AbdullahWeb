@@ -137,6 +137,7 @@ content:
     view: {fields: [title, category, visible, order], primary: title}
     fields:
       - {name: title, type: string, label: نام پروژه, required: true}
+      - {name: icon, component: mediaImage, label: نشان برنامه}
       - name: kind
         label: گروه
         type: select

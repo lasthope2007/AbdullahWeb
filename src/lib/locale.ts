@@ -30,7 +30,7 @@ export function locale(en: boolean) {
     title: t(site.title, 'Abdullah Zare | Software developer'),
     desc: t(
       site.description,
-      'Web and Android projects by Abdullah Zare, software developer and computer engineering student. Explore Z Scoreboard, digital menus and technical notes.',
+      'Web and Android projects by Abdullah Zare, software developer and computer engineering student. Explore Z Scoreboard, Z-KHAT, websites and digital menus.',
     ),
     home: t(home.home, 'Home'),
     work: t(home.projects.label, 'Projects'),

@@ -56,6 +56,10 @@ for (const url of refs) {
   } else assert(existsSync('dist/' + decodeURIComponent(url.pathname.slice(base.length))), url.href)
 }
 const home = JSON.parse(read('src/data/home.json'))
+if (!home.posts.visible) {
+  assert(!sitemap.includes('/posts/'))
+  for (const path of pages.keys()) assert(!path.includes('/posts/'), path)
+}
 for (const file of globSync('src/content/posts/*.md')) {
   const post = yaml(read(file).split(/^---\s*$/m)[1])
   assert.equal(
