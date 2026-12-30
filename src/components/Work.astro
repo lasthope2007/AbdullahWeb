@@ -17,8 +17,9 @@ const filters = Object.entries(l.categories).filter(
 )
 const link = (p: Project) => l.link('projects/' + p.slug + '/')
 function sources(p: Project) {
-  const small = '/assets/uploads/' + p.slug + '-small.webp'
-  if (p.cover === '/assets/uploads/' + p.slug + '.webp' && existsSync('public' + small))
+  if (!p.cover || !/^\/assets\/uploads\/[a-z0-9-]+\.webp$/.test(p.cover)) return
+  const small = p.cover.replace(/\.webp$/, '-small.webp')
+  if (existsSync('public' + small))
     return href(small) + ' 720w, ' + href(p.cover) + ' 1440w'
 }
 ---
